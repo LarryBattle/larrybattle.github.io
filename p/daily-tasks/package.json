@@ -1,0 +1,1 @@
+{ "name": "daily-tasks", "private": true, "type": "module", "scripts": { "test": "node tests/parse.test.js && node tests/presets.test.js" } }

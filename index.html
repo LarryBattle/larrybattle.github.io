@@ -1,864 +1,452 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Larry Battle — Lead Infrastructure Engineer. 12+ years building scalable systems, cloud architecture, and high-performance applications.">
-    <meta name="author" content="Larry Battle">
-    <title>Larry Battle | Lead Infrastructure Engineer</title>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Vue 3 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.3.4/vue.global.prod.min.js"></script>
-
-    <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-        :root {
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #12121a;
-            --bg-card: #16161f;
-            --bg-card-hover: #1c1c28;
-            --border: #1e1e2e;
-            --border-accent: #2a2a3d;
-            --text-primary: #e4e4e7;
-            --text-secondary: #9191a4;
-            --text-muted: #5a5a72;
-            --accent: #22d3ee;
-            --accent-dim: rgba(34, 211, 238, 0.12);
-            --accent-glow: rgba(34, 211, 238, 0.25);
-            --accent-secondary: #a78bfa;
-            --accent-warm: #f59e0b;
-            --gradient-hero: linear-gradient(135deg, #0a0a0f 0%, #0f172a 50%, #0a0a0f 100%);
-            --font-display: 'Outfit', sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --glow: 0 0 20px rgba(34, 211, 238, 0.15);
+  <head>
+    <meta charset="utf-8" />
+    <title>Larry Battle | Senior Software Engineer in Dallas-Fort Worth</title>
+    <meta
+      name="claude:search"
+      content="Personal website of Larry Battle, a senior software engineer in Dallas-Fort Worth, that opens with Monolith, a playable 3D comic book. Read the panels, learn to play in a short practice round, then fight a giant monster made of 14 services with a pickleball paddle. Experience, skills and links sit below. Cel-shaded, built with Vue 3 and three.js."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Larry Battle, senior software engineer in Dallas-Fort Worth. Java, AWS, Kubernetes. Play Monolith, a free 3D comic book about the time he merged 14 services into 7."
+    />
+    <link rel="canonical" href="https://larrybattle.me/" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="author" content="Larry Battle" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Larry Battle" />
+    <meta property="og:title" content="Larry Battle, Senior Software Engineer in Dallas-Fort Worth" />
+    <meta
+      property="og:description"
+      content="Play Monolith, a 3D comic book boss fight, then see 14 years of Java, Spring Boot, AWS and Kubernetes."
+    />
+    <meta property="og:url" content="https://larrybattle.me/" />
+    <meta property="og:image" content="https://larrybattle.me/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cover of the Monolith comic: a pickleball player on a rooftop with a giant monster behind"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e6ff3f'/%3E%3Cg fill='%237f9a00'%3E%3Ccircle cx='16' cy='16' r='2.4'/%3E%3Ccircle cx='8' cy='12' r='2.4'/%3E%3Ccircle cx='24' cy='12' r='2.4'/%3E%3Ccircle cx='10' cy='22' r='2.4'/%3E%3Ccircle cx='22' cy='22' r='2.4'/%3E%3Ccircle cx='16' cy='7' r='2.4'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://larrybattle.me/",
+        "dateModified": "2026-12-26",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Larry Battle",
+          "url": "https://larrybattle.me/",
+          "jobTitle": "Senior Software Engineer",
+          "description": "Senior software engineer with 14 years building enterprise systems in Java, Spring Boot, AWS and Kubernetes.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dallas-Fort Worth",
+            "addressRegion": "TX",
+            "addressCountry": "US"
+          },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Texas at Arlington" },
+          "knowsAbout": [
+            "Java",
+            "Spring Boot",
+            "Microservices",
+            "Apache Kafka",
+            "AWS",
+            "Kubernetes",
+            "Terraform",
+            "CI/CD",
+            "Test automation",
+            "React",
+            "Angular",
+            "Vue.js"
+          ],
+          "hasCredential": {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AWS Certified Cloud Practitioner",
+            "recognizedBy": { "@type": "Organization", "name": "Amazon Web Services" }
+          },
+          "sameAs": [
+            "https://linkedin.com/in/larry-battle",
+            "https://github.com/LarryBattle",
+            "https://stackoverflow.com/users/527776/larry-battle"
+          ]
         }
-
-        .light-mode {
-            --bg-primary: #fafafa;
-            --bg-secondary: #f0f0f3;
-            --bg-card: #ffffff;
-            --bg-card-hover: #f5f5f8;
-            --border: #e2e2ea;
-            --border-accent: #d0d0de;
-            --text-primary: #18181b;
-            --text-secondary: #52525b;
-            --text-muted: #a1a1aa;
-            --accent: #0891b2;
-            --accent-dim: rgba(8, 145, 178, 0.08);
-            --accent-glow: rgba(8, 145, 178, 0.15);
-            --accent-secondary: #7c3aed;
-            --accent-warm: #d97706;
-            --gradient-hero: linear-gradient(135deg, #fafafa 0%, #e8f4f8 50%, #fafafa 100%);
-            --glow: 0 0 20px rgba(8, 145, 178, 0.1);
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Monolith",
+        "url": "https://larrybattle.me/",
+        "genre": ["Sports", "Action"],
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "author": { "@type": "Person", "name": "Larry Battle" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
         }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--font-display);
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.7;
-            overflow-x: hidden;
-            transition: background var(--transition), color var(--transition);
-        }
-
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
-        ::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-
-        /* ========== NAVIGATION ========== */
-        .nav-bar {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            padding: 1rem 2rem;
-            display: flex; align-items: center; justify-content: space-between;
-            background: transparent;
-            transition: background var(--transition), box-shadow var(--transition), backdrop-filter var(--transition);
-        }
-        .nav-bar.scrolled {
-            background: rgba(10, 10, 15, 0.85);
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 1px 0 var(--border);
-        }
-        .light-mode .nav-bar.scrolled { background: rgba(250, 250, 250, 0.88); }
-
-        .nav-logo {
-            font-family: var(--font-mono); font-weight: 700; font-size: 1.1rem;
-            color: var(--accent); text-decoration: none; letter-spacing: -0.02em;
-        }
-        .nav-logo span { color: var(--text-muted); }
-
-        .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
-        .nav-links a {
-            color: var(--text-secondary); text-decoration: none; font-size: 0.85rem;
-            font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
-            transition: color var(--transition); position: relative;
-        }
-        .nav-links a::after {
-            content: ''; position: absolute; bottom: -4px; left: 0;
-            width: 0; height: 2px; background: var(--accent); transition: width var(--transition);
-        }
-        .nav-links a:hover { color: var(--accent); }
-        .nav-links a:hover::after { width: 100%; }
-
-        .theme-toggle {
-            background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary);
-            width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
-            transition: all var(--transition);
-        }
-        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--glow); }
-
-        .nav-mobile-toggle {
-            display: none; background: none; border: none;
-            color: var(--text-primary); font-size: 1.4rem; cursor: pointer;
-        }
-
-        /* ========== HERO ========== */
-        .hero {
-            min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            background: var(--gradient-hero); position: relative; overflow: hidden; padding: 2rem;
-        }
-        .hero-grid-bg {
-            position: absolute; inset: 0;
-            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
-            background-size: 60px 60px; opacity: 0.3;
-            mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 20%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 20%, transparent 100%);
-        }
-        .hero-glow {
-            position: absolute; width: 500px; height: 500px; border-radius: 50%;
-            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-            top: 20%; left: 50%; transform: translate(-50%, -50%);
-            filter: blur(80px); pointer-events: none;
-        }
-        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; }
-
-        /* ========== AVATAR — CARTOONY SLIDE-IN ========== */
-        .hero-avatar {
-            width: 130px; height: 130px; border-radius: 50%; overflow: visible;
-            margin: 0 auto 0.75rem; border: 3px solid var(--accent);
-            box-shadow: 0 0 30px var(--accent-glow); cursor: pointer; position: relative;
-            opacity: 0; transform: translateX(-120vw) rotate(-20deg);
-        }
-        .hero-avatar img {
-            width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%;
-        }
-
-        .hero-avatar.animate-in {
-            animation: slideInBounce 1s cubic-bezier(0.22, 1.5, 0.36, 1) forwards;
-        }
-        .hero-avatar.replay {
-            animation: wiggleJump 0.6s ease forwards;
-        }
-
-        /* Dust puff emoji */
-        .hero-avatar.animate-in::after {
-            content: '\01F4A8'; position: absolute; left: -20px; top: 50%;
-            transform: translateY(-50%); font-size: 1.5rem; opacity: 0;
-            animation: dustPuff 0.9s ease forwards 0.15s; pointer-events: none;
-        }
-
-        @keyframes slideInBounce {
-            0%   { opacity: 1; transform: translateX(-120vw) rotate(-20deg) scale(0.7); }
-            50%  { opacity: 1; transform: translateX(30px) rotate(8deg) scale(1.12); }
-            70%  { transform: translateX(-12px) rotate(-4deg) scale(0.95); }
-            85%  { transform: translateX(5px) rotate(1deg) scale(1.02); }
-            100% { opacity: 1; transform: translateX(0) rotate(0deg) scale(1); }
-        }
-        @keyframes dustPuff {
-            0%   { opacity: 0.9; left: -10px; font-size: 1.5rem; }
-            50%  { opacity: 0.4; left: -55px; font-size: 2.2rem; }
-            100% { opacity: 0; left: -100px; font-size: 2.8rem; }
-        }
-        @keyframes wiggleJump {
-            0%   { transform: translateY(0) rotate(0deg) scale(1); }
-            15%  { transform: translateY(6px) rotate(0deg) scale(0.9, 1.1); }
-            30%  { transform: translateY(-35px) rotate(-10deg) scale(1.1, 0.9); }
-            50%  { transform: translateY(-38px) rotate(12deg) scale(1.05); }
-            70%  { transform: translateY(5px) rotate(-3deg) scale(0.95, 1.05); }
-            85%  { transform: translateY(-5px) rotate(1deg) scale(1.02); }
-            100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
-        }
-
-        .hero-avatar-hint {
-            font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted);
-            margin-bottom: 1rem; opacity: 0; animation: fadeUp 0.5s ease forwards 1.6s;
-        }
-
-        .hero-label {
-            font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent);
-            letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem;
-            opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s;
-        }
-        .hero-name {
-            font-size: clamp(3rem, 8vw, 6rem); font-weight: 800;
-            letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 1rem;
-            opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s;
-        }
-        .hero-name .accent { color: var(--accent); }
-        .hero-title {
-            font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--text-secondary);
-            font-weight: 400; margin-bottom: 2rem;
-            opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s;
-        }
-        .hero-tagline {
-            font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);
-            max-width: 550px; margin: 0 auto 2.5rem;
-            opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s;
-        }
-        .hero-actions {
-            display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
-            opacity: 0; animation: fadeUp 0.8s ease forwards 1s;
-        }
-
-        .btn {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.75rem 1.75rem; border-radius: 8px;
-            font-family: var(--font-display); font-size: 0.9rem; font-weight: 600;
-            text-decoration: none; transition: all var(--transition); cursor: pointer; border: none;
-        }
-        .btn-primary { background: var(--accent); color: var(--bg-primary); }
-        .btn-primary:hover {
-            box-shadow: var(--glow), 0 4px 20px rgba(34, 211, 238, 0.3); transform: translateY(-2px);
-        }
-        .btn-ghost { background: transparent; color: var(--text-primary); border: 1px solid var(--border-accent); }
-        .btn-ghost:hover {
-            border-color: var(--accent); color: var(--accent);
-            box-shadow: var(--glow); transform: translateY(-2px);
-        }
-
-        /* ========== SOCIAL PILLS (hero — labeled + visible) ========== */
-        .hero-socials {
-            display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
-            margin-top: 3rem; opacity: 0; animation: fadeUp 0.8s ease forwards 1.2s;
-        }
-        .social-pill {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.5rem 1rem; border: 1px solid var(--border-accent); border-radius: 100px;
-            color: var(--text-secondary); font-size: 0.8rem; font-weight: 500;
-            text-decoration: none; transition: all var(--transition); position: relative;
-        }
-        .social-pill i { font-size: 1rem; transition: color var(--transition); }
-        .social-pill:hover {
-            color: var(--accent); border-color: var(--accent);
-            box-shadow: var(--glow); transform: translateY(-3px);
-        }
-        .social-pill:hover i { color: var(--accent); }
-
-        /* One-time ping on first pill to draw the eye */
-        .social-pill.ping::before {
-            content: ''; position: absolute; inset: -3px; border-radius: 100px;
-            border: 2px solid var(--accent); opacity: 0;
-            animation: socialPing 2s ease-out 2.2s forwards; pointer-events: none;
-        }
-        @keyframes socialPing {
-            0%   { opacity: 0.7; transform: scale(1); }
-            100% { opacity: 0; transform: scale(1.3); }
-        }
-
-        /* Footer circles */
-        .social-link {
-            width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
-            border: 1px solid var(--border); border-radius: 50%; color: var(--text-muted);
-            font-size: 1.1rem; transition: all var(--transition); text-decoration: none;
-        }
-        .social-link:hover {
-            color: var(--accent); border-color: var(--accent);
-            box-shadow: var(--glow); transform: translateY(-3px);
-        }
-
-        /* ========== SECTIONS ========== */
-        .section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
-        .section-header { margin-bottom: 4rem; }
-        .section-label {
-            font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);
-            letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem;
-        }
-        .section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; }
-        .section-divider { width: 40px; height: 3px; background: var(--accent); margin-top: 1rem; border-radius: 2px; }
-
-        /* Stats */
-        .stats-strip {
-            background: var(--bg-secondary); border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border); padding: 3rem 2rem;
-        }
-        .stats-grid {
-            max-width: 1100px; margin: 0 auto;
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
-        }
-        .stat-item { text-align: center; }
-        .stat-value {
-            font-family: var(--font-mono); font-size: clamp(2rem, 4vw, 2.8rem);
-            font-weight: 700; color: var(--accent); letter-spacing: -0.03em;
-        }
-        .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.08em; }
-
-        /* About */
-        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-        .about-text { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.85; }
-        .about-text strong { color: var(--text-primary); font-weight: 600; }
-        .about-details { display: grid; gap: 1.25rem; }
-        .about-detail-row {
-            display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem;
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
-            transition: all var(--transition); text-decoration: none; color: inherit;
-        }
-        .about-detail-row:hover { border-color: var(--accent); background: var(--bg-card-hover); box-shadow: var(--glow); }
-        .about-detail-icon {
-            width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
-            background: var(--accent-dim); border-radius: 8px; color: var(--accent); font-size: 0.9rem; flex-shrink: 0;
-        }
-        .about-detail-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
-        .about-detail-value { font-size: 0.95rem; font-weight: 500; color: var(--text-primary); }
-
-        /* Timeline */
-        .timeline { position: relative; padding-left: 2.5rem; }
-        .timeline::before {
-            content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px;
-            width: 2px; background: var(--border);
-        }
-        .timeline-item { position: relative; margin-bottom: 3rem; padding-left: 2rem; }
-        .timeline-item:last-child { margin-bottom: 0; }
-        .timeline-dot {
-            position: absolute; left: -2.5rem; top: 8px; width: 16px; height: 16px;
-            border-radius: 50%; background: var(--bg-primary); border: 3px solid var(--accent);
-            z-index: 2; transition: all var(--transition);
-        }
-        .timeline-item:hover .timeline-dot { box-shadow: 0 0 12px var(--accent-glow); background: var(--accent); }
-        .timeline-item.current .timeline-dot { background: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
-        .timeline-header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
-        .timeline-role { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
-        .timeline-company { font-size: 1rem; color: var(--accent); font-weight: 500; }
-        .timeline-date { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; }
-        .timeline-bullets { list-style: none; margin-top: 0.75rem; }
-        .timeline-bullets li {
-            position: relative; padding-left: 1.25rem; margin-bottom: 0.5rem;
-            font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;
-        }
-        .timeline-bullets li::before { content: '\25B8'; position: absolute; left: 0; color: var(--accent); font-size: 0.85rem; }
-
-        /* Skills */
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
-        .skill-group {
-            padding: 1.75rem; background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: 12px; transition: all var(--transition);
-        }
-        .skill-group:hover { border-color: var(--accent); box-shadow: var(--glow); transform: translateY(-4px); }
-        .skill-group-icon {
-            width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
-            background: var(--accent-dim); border-radius: 10px; color: var(--accent); font-size: 1.1rem; margin-bottom: 1rem;
-        }
-        .skill-group-title { font-weight: 700; font-size: 1rem; margin-bottom: 1rem; color: var(--text-primary); }
-        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .skill-tag {
-            font-family: var(--font-mono); font-size: 0.75rem; padding: 0.35rem 0.75rem;
-            background: var(--accent-dim); color: var(--accent); border-radius: 6px;
-            border: 1px solid transparent; transition: all var(--transition);
-        }
-        .skill-tag:hover { border-color: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
-
-        /* Certs */
-        .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-        .cert-card {
-            display: flex; align-items: center; gap: 1.25rem; padding: 1.5rem;
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-            transition: all var(--transition);
-        }
-        .cert-card:hover { border-color: var(--accent-warm); box-shadow: 0 0 20px rgba(245, 158, 11, 0.1); transform: translateY(-2px); }
-        .cert-icon {
-            width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
-            background: rgba(245, 158, 11, 0.1); border-radius: 12px; color: var(--accent-warm);
-            font-size: 1.3rem; flex-shrink: 0;
-        }
-        .cert-title { font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
-        .cert-issuer { font-size: 0.8rem; color: var(--text-muted); }
-
-        /* ========== INTERESTS & GOALS ========== */
-        .interests-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
-        .interests-card {
-            display: flex; align-items: center; gap: 2rem; padding: 2rem;
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
-        }
-        .interests-emoji { font-size: 3.5rem; flex-shrink: 0; }
-        .interests-text { color: var(--text-secondary); font-size: 1rem; line-height: 1.7; }
-        .interests-text a { color: var(--accent); text-decoration: none; font-weight: 600; transition: color var(--transition); }
-        .interests-text a:hover { text-decoration: underline; }
-
-        .goals-panel {
-            padding: 2rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
-        }
-        .goals-title {
-            font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent);
-            letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.25rem;
-        }
-        .goal-item {
-            display: flex; gap: 1rem; align-items: flex-start;
-            padding: 0.9rem 0; border-bottom: 1px solid var(--border);
-        }
-        .goal-item:last-child { border-bottom: none; }
-        .goal-icon {
-            width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
-            border-radius: 8px; font-size: 0.9rem; flex-shrink: 0; margin-top: 2px;
-        }
-        .goal-icon.cert { background: rgba(245, 158, 11, 0.12); color: var(--accent-warm); }
-        .goal-icon.book { background: rgba(167, 139, 250, 0.12); color: var(--accent-secondary); }
-        .goal-icon.race { background: rgba(34, 197, 94, 0.12); color: #22c55e; }
-        .goal-name { font-weight: 600; font-size: 0.92rem; color: var(--text-primary); line-height: 1.4; }
-        .goal-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
-        .goal-meta a { color: var(--accent-secondary); text-decoration: none; }
-        .goal-meta a:hover { text-decoration: underline; }
-
-        /* Footer */
-        /* PROJECTS CARD */
-        .projects-section { padding-top: 2rem; padding-bottom: 2rem; }
-        .projects-card {
-            display: block; max-width: 500px; text-decoration: none; color: inherit;
-            padding: 1.5rem 1.75rem; background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: 14px; transition: all var(--transition);
-        }
-        .projects-card:hover { border-color: var(--accent); box-shadow: var(--glow); transform: translateY(-2px); }
-        .projects-card-inner { display: flex; align-items: center; gap: 1.25rem; }
-        .projects-icon {
-            width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
-            background: var(--accent-dim); border-radius: 10px; color: var(--accent); font-size: 1.15rem; flex-shrink: 0;
-        }
-        .projects-card-title { font-weight: 700; font-size: 1rem; color: var(--text-primary); }
-        .projects-card-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
-        .projects-arrow { margin-left: auto; color: var(--text-muted); font-size: 1rem; transition: all var(--transition); }
-        .projects-card:hover .projects-arrow { color: var(--accent); transform: translateX(4px); }
-
-        .site-footer { border-top: 1px solid var(--border); padding: 3rem 2rem; text-align: center; }
-        .footer-socials { display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem; }
-        .footer-text { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
-        .footer-text a { color: var(--accent); text-decoration: none; }
-
-        /* Reveal */
-        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(25px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ========== RESPONSIVE ========== */
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .nav-mobile-toggle { display: block; }
-            .nav-links.open {
-                display: flex; flex-direction: column; position: absolute;
-                top: 100%; left: 0; right: 0; background: var(--bg-secondary);
-                border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; gap: 1rem;
-            }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-            .about-content { grid-template-columns: 1fr; gap: 2rem; }
-            .interests-grid { grid-template-columns: 1fr; }
-            .timeline { padding-left: 2rem; }
-            .timeline-dot { left: -2rem; }
-            .hero-name { font-size: clamp(2.2rem, 10vw, 3.5rem); }
-            .section { padding: 4rem 1.25rem; }
-            .interests-card { flex-direction: column; text-align: center; }
-            .hero-socials { gap: 0.5rem; }
-            .social-pill { padding: 0.4rem 0.75rem; font-size: 0.75rem; }
-        }
-        @media (max-width: 480px) {
-            .stats-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
-            .hero-actions { flex-direction: column; align-items: center; }
-            .social-pill .pill-label { display: none; }
-        }
-    </style>
-</head>
-
-<body>
-<div id="app">
-
-    <!-- NAV -->
-    <nav class="nav-bar" :class="{ scrolled: scrolled }">
-        <a href="#hero" class="nav-logo">larry<span>.battle</span></a>
-        <ul class="nav-links" :class="{ open: mobileNavOpen }">
-            <li v-for="link in navLinks" :key="link.id">
-                <a :href="link.href || ('#' + link.id)" @click="mobileNavOpen = false">{{ link.label }}</a>
-            </li>
-        </ul>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <button class="theme-toggle" @click="toggleTheme" :title="darkMode ? 'Switch to light' : 'Switch to dark'">
-                <i :class="darkMode ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
-            </button>
-            <button class="nav-mobile-toggle" @click="mobileNavOpen = !mobileNavOpen">
-                <i :class="mobileNavOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'"></i>
-            </button>
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&family=Comic+Neue:wght@700&display=swap"
+    />
+    <link rel="stylesheet" href="css/homepage/style.css" />
+  </head>
+  <body>
+    <div class="game-shell">
+      <div id="game" inert></div>
+      <section id="boot" class="boot" aria-label="Monolith">
+        <p class="name">MONOLITH</p>
+        <div class="loading-stripes" hidden></div>
+        <div role="status" aria-atomic="true">
+          <h2 hidden>The Monolith broke the game.</h2>
+          <p id="boot-message">The 3D game needs JavaScript. Larry’s portfolio is available below.</p>
         </div>
-    </nav>
-
-    <!-- HERO -->
-    <section class="hero" id="hero">
-        <div class="hero-grid-bg"></div>
-        <div class="hero-glow"></div>
-        <div class="hero-content">
-            <div class="hero-avatar" :class="avatarAnimClass" v-if="profileImage" @click="replayAvatar" title="Click me!">
-                <img :src="profileImage" alt="Larry Battle" />
-            </div>
-            <div class="hero-avatar-hint" v-if="profileImage">&uarr; click the photo</div>
-            <div class="hero-label" v-if="showAvailableBanner">// available for opportunities</div>
-            <h1 class="hero-name">Larry <span class="accent">Battle</span></h1>
-            <p class="hero-title">Lead Infrastructure Engineer</p>
-            <p class="hero-tagline">12+ years building high-performance systems, cloud infrastructure, and the teams behind them. Currently at J.P. Morgan.</p>
-            <div class="hero-actions">
-                <a href="#experience" class="btn btn-primary"><i class="fa-solid fa-arrow-down"></i> View My Work</a>
-                <a href="/p" class="btn btn-ghost"><i class="fa-solid fa-flask"></i> Projects</a>
-                <a :href="resumePdfUrl" class="btn btn-ghost"><i class="fa-solid fa-file-pdf"></i> Resume PDF</a>
-            </div>
-            <div class="hero-socials">
-                <a v-for="(s, i) in socials" :key="s.icon" :href="s.url" :title="s.label"
-                   target="_blank" rel="noopener" class="social-pill" :class="{ ping: i === 0 }">
-                    <i :class="s.icon"></i>
-                    <span class="pill-label">{{ s.label }}</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- STATS -->
-    <div class="stats-strip">
-        <div class="stats-grid">
-            <div class="stat-item reveal" v-for="(stat, i) in stats" :key="i" :style="{ transitionDelay: (i * 0.1) + 's' }">
-                <div class="stat-value">{{ stat.value }}</div>
-                <div class="stat-label">{{ stat.label }}</div>
-            </div>
-        </div>
+        <button type="button" hidden>Try again</button>
+        <a href="#about">Skip to my work</a>
+      </section>
     </div>
+    <main>
+      <section class="about" id="about">
+        <div class="wrap split">
+          <div>
+            <h1>Larry Battle, senior software engineer in <span>Dallas-Fort Worth</span></h1>
+            <p class="cta">
+              <a class="main" href="https://linkedin.com/in/larry-battle">Message me on LinkedIn</a
+              ><a href="https://larrybattle.me/pdf/larry_battle_resume.pdf">Resume (PDF)</a>
+            </p>
+          </div>
+          <div>
+            <p>
+              14 years building and running enterprise systems in Java, Spring Boot, AWS and Kubernetes.
+              The monster up there is based on a real problem I fixed.
+            </p>
+            <p>
+              I'm a hands-on technical lead. About 90% of my time goes into code: APIs, integrations,
+              cloud services and databases, from design review through production.
+            </p>
+            <p>
+              I spent six years at J.P. Morgan building risk and resilience systems under strict
+              financial controls, and six at Spireon connecting vehicles. I'm known for fixing production
+              problems at the cause, automating tests and releases, and mentoring engineers.
+            </p>
+            <p>
+              I also founded Brave Learner LLC, which builds educational software for K-12 students. The
+              pickleball is real too.
+              <a href="https://www.youtube.com/shorts/5gAlaBHEXrA">Watch a point</a>.
+            </p>
+          </div>
+        </div>
+      </section>
 
-    <!-- ABOUT -->
-    <section class="section" id="about">
-        <div class="section-header reveal">
-            <div class="section-label">// 01. who i am</div>
-            <h2 class="section-title">About Me</h2>
-            <div class="section-divider"></div>
+      <section class="results" aria-labelledby="rh">
+        <div class="wrap">
+          <h2 id="rh">The real results behind the comic</h2>
+          <details name="r">
+            <summary><b>60 s to 3 s</b> worst-case API latency</summary>
+            <p>
+              At J.P. Morgan I traced the slowest calls to an unstable outside service and took it out of
+              the request path.
+            </p>
+          </details>
+          <details name="r">
+            <summary><b>100K+</b> events a day</summary>
+            <p>
+              I designed, built and ran a three-service event-driven platform on Kubernetes, on call
+              included.
+            </p>
+          </details>
+          <details name="r">
+            <summary><b>Weekly</b> releases, not every 1-2 months</summary>
+            <p>I merged 14-16 microservices into 7 when running them cost more than it was worth.</p>
+          </details>
+          <details name="r">
+            <summary><b>5+</b> engineers mentored, 2 promoted</summary>
+            <p>I also built a command-line tool that cut onboarding from 3-5 days to about 2 hours.</p>
+          </details>
+          <details name="r">
+            <summary><b>1M+</b> connected vehicles</summary>
+            <p>At Spireon I built the Kafka pipelines carrying their live data.</p>
+          </details>
         </div>
-        <div class="about-content">
-            <div class="about-text reveal">
-                <p>I'm a <strong>Lead Software Engineer at J.P. Morgan</strong> with a deep focus on infrastructure modernization, cloud architecture, and making systems faster and more reliable.</p>
-                <br>
-                <p>I've cut service latencies by 60%, maintained 99.9% uptime on critical services, and won firm-wide hackathons along the way. I'm ranked in the <strong>top 100 of 30,000+ users</strong> on our internal StackOverflow — mentorship and knowledge-sharing are core to how I work.</p>
-                <br>
-                <p>Outside of JP Morgan, I founded <strong>Brave Learner LLC</strong>, building educational software for K-12 students. I also happen to be a Pickleball addict.</p>
-            </div>
-            <div class="about-details reveal" style="transition-delay: 0.15s;">
-                <template v-for="d in aboutDetails" :key="d.label">
-                    <a v-if="d.href" :href="d.href" class="about-detail-row">
-                        <div class="about-detail-icon"><i :class="d.icon"></i></div>
-                        <div>
-                            <div class="about-detail-label">{{ d.label }}</div>
-                            <div class="about-detail-value">{{ d.value }}</div>
-                        </div>
-                    </a>
-                    <div v-else class="about-detail-row">
-                        <div class="about-detail-icon"><i :class="d.icon"></i></div>
-                        <div>
-                            <div class="about-detail-label">{{ d.label }}</div>
-                            <div class="about-detail-value">{{ d.value }}</div>
-                        </div>
-                    </div>
-                </template>
-            </div>
+      </section>
+      <section class="work" id="experience">
+        <div class="wrap split">
+          <div class="skills">
+            <h2>Experience</h2>
+            <p id="hint">Skills I work with</p>
+            <h3>Languages</h3>
+            <ul>
+              <li>Java</li>
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+              <li>SQL</li>
+              <li>Python</li>
+              <li>Groovy</li>
+            </ul>
+            <h3>Backend</h3>
+            <ul>
+              <li>Spring Boot</li>
+              <li>Microservices</li>
+              <li>REST APIs</li>
+              <li>Apache Kafka</li>
+              <li>Node.js</li>
+            </ul>
+            <h3>Cloud</h3>
+            <ul>
+              <li>AWS</li>
+              <li>Kubernetes</li>
+              <li>Docker</li>
+              <li>Terraform</li>
+            </ul>
+            <h3>Data</h3>
+            <ul>
+              <li>Oracle</li>
+              <li>MySQL</li>
+              <li>PostgreSQL</li>
+              <li>SQL Server</li>
+              <li>MongoDB</li>
+              <li>DynamoDB</li>
+              <li>Redis</li>
+            </ul>
+            <h3>Delivery and testing</h3>
+            <ul>
+              <li>Jenkins</li>
+              <li>GitHub Actions</li>
+              <li>Maven</li>
+              <li>Karate</li>
+              <li>JUnit</li>
+              <li>Playwright</li>
+              <li>Cypress</li>
+              <li>Selenium</li>
+            </ul>
+            <h3>Observability</h3>
+            <ul>
+              <li>Grafana</li>
+              <li>Prometheus</li>
+              <li>Splunk</li>
+              <li>OpenTelemetry</li>
+            </ul>
+            <h3>Frontend</h3>
+            <ul>
+              <li>React</li>
+              <li>Angular</li>
+              <li>Vue.js</li>
+            </ul>
+            <h3>AI-assisted development</h3>
+            <ul>
+              <li>Claude Code</li>
+              <li>GitHub Copilot</li>
+            </ul>
+          </div>
+          <div class="jobs">
+            <p class="found" role="status" hidden><span></span><button type="button">Clear</button></p>
+            <article>
+              <h3>J.P. Morgan</h3>
+              <p><b>Senior Full Stack Software Engineer</b><br />Aug 2020 to Nov 2026, Dallas, TX</p>
+              <ul>
+                <li data-s="Java,Spring Boot,Kubernetes,Apache Kafka,REST APIs,React,Microservices">
+                  Designed, built and ran a three-service event-driven platform on Kubernetes that takes
+                  in 100K+ events a day and serves risk, compliance and product teams. Java, Spring Boot,
+                  Kafka and React.
+                </li>
+                <li data-s="REST APIs">
+                  Cut worst-case API latency from about 60 seconds to under 3 by moving calls to an
+                  unstable service out of the request path.
+                </li>
+                <li data-s="Microservices">
+                  Merged 14-16 microservices into 7. Releases went from every 1-2 months to weekly, and
+                  security patches from 2+ weeks to 1 day.
+                </li>
+                <li data-s="Grafana,Prometheus,Splunk">
+                  Built Grafana dashboards, Prometheus metrics and Splunk alerts, and turned past
+                  incidents into tools that cut diagnosis from hours or days to about an hour.
+                </li>
+                <li data-s="Jenkins,Maven,Karate">
+                  Wrote the Jenkins and Maven quality gates, and set up Karate API and end-to-end test
+                  suites for 4-6 teams.
+                </li>
+                <li data-s="AWS,Terraform">
+                  Designed a config-driven connector framework, with AWS Glue jobs in Terraform. Every
+                  internal app moved onto it.
+                </li>
+                <li data-s="Node.js,TypeScript">
+                  Mentored 5+ engineers, 2 of them promoted, and built a Node.js and TypeScript CLI that
+                  cut onboarding from 3-5 days to about 2 hours.
+                </li>
+              </ul>
+            </article>
+            <article>
+              <h3>Spireon</h3>
+              <p><b>Senior Full Stack Developer</b><br />Jul 2014 to Aug 2020, Dallas, TX</p>
+              <ul>
+                <li data-s="Apache Kafka">
+                  Built Kafka producers and consumers for live telemetry from 1M+ fleet-tracking devices.
+                </li>
+                <li data-s="AWS,DynamoDB,Node.js">
+                  Built AWS serverless workflows (IoT, Lambda, DynamoDB) that repair broken vehicle
+                  devices remotely, plus Node.js APIs to troubleshoot them.
+                </li>
+                <li data-s="Angular">
+                  Led the frontend of an Angular app that unblocked order fulfillment and lifted revenue
+                  by 10%+.
+                </li>
+                <li data-s="Java,Spring Boot,Microservices,Redis,Docker,JUnit">
+                  Rewrote a geolocation plugin as a stateless Java Spring Boot microservice with Redis
+                  and Docker, at 70%+ JUnit coverage.
+                </li>
+                <li data-s="Karate,Jenkins,MySQL,PostgreSQL">
+                  Introduced Karate API testing, sped up the Jenkins pipeline, and tuned MySQL and
+                  PostgreSQL queries.
+                </li>
+              </ul>
+            </article>
+            <article>
+              <h3>Blue Cross Blue Shield</h3>
+              <p><b>Web Application Developer</b><br />Apr 2012 to Jun 2014, Texas</p>
+              <ul>
+                <li data-s="Java,SQL Server">
+                  Maintained and extended a Java and SQL Server enrollment system used by thousands of
+                  employees and outside agents.
+                </li>
+              </ul>
+            </article>
+            <article>
+              <h3>University of Texas at Arlington</h3>
+              <p><b>B.S. Computer Science &amp; Engineering</b><br />2011</p>
+            </article>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-        <div class="section-header reveal">
-            <div class="section-label">// 02. where i've worked</div>
-            <h2 class="section-title">Experience</h2>
-            <div class="section-divider"></div>
+      <section class="made" id="projects">
+        <div class="wrap">
+          <h2>Things I've made</h2>
+          <ul>
+            <li>
+              <h3><a href="https://github.com/LarryBattle/envtally">envtally</a></h3>
+              <p>
+                An open-source Go command-line tool. It asks every running copy of an app for its health
+                and version, then tells you what is in sync, drifting or down.
+              </p>
+            </li>
+            <li>
+              <h3><a href="https://larrybattle.me/p/daily-tasks/">My Daily Checklist</a></h3>
+              <p>
+                An installable, mobile-first routine checklist with history and export. Angular 19 and
+                TypeScript.
+              </p>
+            </li>
+            <li>
+              <h3><a href="https://larrybattle.me/p">28 small apps</a></h3>
+              <p>Math, spelling, Chinese lessons and everyday tools, made for myself and my family.</p>
+            </li>
+          </ul>
         </div>
-        <div class="timeline">
-            <div class="timeline-item reveal" v-for="(job, i) in experience" :key="i" :class="{ current: job.current }" :style="{ transitionDelay: (i * 0.1) + 's' }">
-                <div class="timeline-dot"></div>
-                <div class="timeline-header">
-                    <span class="timeline-role">{{ job.role }}</span>
-                    <span class="timeline-company">@ {{ job.company }}</span>
-                </div>
-                <div class="timeline-date">{{ job.date }} · {{ job.location }}</div>
-                <ul class="timeline-bullets">
-                    <li v-for="(bullet, j) in job.bullets" :key="j">{{ bullet }}</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+      </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-        <div class="section-header reveal">
-            <div class="section-label">// 03. what i use</div>
-            <h2 class="section-title">Skills & Tools</h2>
-            <div class="section-divider"></div>
+      <section class="wins" id="goals">
+        <div class="wrap halves">
+          <div>
+            <h2>Wins</h2>
+            <ul>
+              <li><b>1st place, firm-wide hackathon</b>J.P. Morgan, 2022</li>
+              <li><b>4th place, firm-wide hackathon</b>J.P. Morgan, 2023</li>
+              <li><b>AWS DeepRacer AI/ML finalist</b>J.P. Morgan and AWS</li>
+              <li><b>AWS Certified Cloud Practitioner</b>Amazon, 2023</li>
+            </ul>
+          </div>
+          <div>
+            <h2>2027 goals</h2>
+            <ul>
+              <li><b>AWS Certified Solutions Architect</b>By February 2027</li>
+              <li>
+                <b><a href="https://dallasmarathon.com/">Run the BMW Dallas Marathon</a></b
+                >26.2 miles, December 2027
+              </li>
+            </ul>
+          </div>
         </div>
-        <div class="skills-grid">
-            <div class="skill-group reveal" v-for="(group, i) in skillGroups" :key="i" :style="{ transitionDelay: (i * 0.08) + 's' }">
-                <div class="skill-group-icon"><i :class="group.icon"></i></div>
-                <div class="skill-group-title">{{ group.title }}</div>
-                <div class="skill-tags">
-                    <span class="skill-tag" v-for="skill in group.skills" :key="skill">{{ skill }}</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CERTS -->
-    <section class="section" id="certs">
-        <div class="section-header reveal">
-            <div class="section-label">// 04. credentials</div>
-            <h2 class="section-title">Certifications & Awards</h2>
-            <div class="section-divider"></div>
-        </div>
-        <div class="certs-grid">
-            <div class="cert-card reveal" v-for="(cert, i) in certifications" :key="i" :style="{ transitionDelay: (i * 0.08) + 's' }">
-                <div class="cert-icon"><i :class="cert.icon"></i></div>
-                <div>
-                    <div class="cert-title">{{ cert.title }}</div>
-                    <div class="cert-issuer">{{ cert.issuer }}</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- INTERESTS & GOALS -->
-    <section class="section" id="interests">
-        <div class="section-header reveal">
-            <div class="section-label">// 05. off the clock & what's next</div>
-            <h2 class="section-title">Interests & 2026 Goals</h2>
-            <div class="section-divider"></div>
-        </div>
-        <div class="interests-grid">
-            <div class="interests-card reveal">
-                <div class="interests-emoji">🏓</div>
-                <div class="interests-text">
-                    When I'm not shipping infrastructure, I'm a <strong>Pickleball addict</strong>. Seriously.
-                    <a href="https://www.youtube.com/shorts/rdaL3YxE4RQ" target="_blank" rel="noopener">See for yourself →</a>
-                </div>
-            </div>
-            <div class="goals-panel reveal" style="transition-delay: 0.12s;">
-                <div class="goals-title"><i class="fa-solid fa-crosshairs" style="margin-right: 0.4rem;"></i>2026 Goals</div>
-                <div class="goal-item" v-for="(g, i) in goals" :key="i">
-                    <div class="goal-icon" :class="g.type"><i :class="g.icon"></i></div>
-                    <div>
-                        <div class="goal-name">{{ g.name }}</div>
-                        <div class="goal-meta" v-html="g.meta"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section projects-section" id="projects">
-        <a href="/p" class="projects-card reveal">
-            <div class="projects-card-inner">
-                <div class="projects-icon"><i class="fa-solid fa-flask"></i></div>
-                <div>
-                    <div class="projects-card-title">Personal Projects</div>
-                    <div class="projects-card-desc">Side builds, experiments, and things I tinker with.</div>
-                </div>
-                <div class="projects-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-            </div>
-        </a>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="footer-socials">
-            <a v-for="s in socials" :key="s.icon" :href="s.url" :title="s.label" target="_blank" rel="noopener" class="social-link">
-                <i :class="s.icon"></i>
-            </a>
-        </div>
-        <div class="footer-text">
-            Built with <a href="https://vuejs.org" target="_blank">Vue 3</a> · © {{ new Date().getFullYear() }} Larry Battle
-        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Your serve</h2>
+        <p>Hiring in Dallas-Fort Worth? LinkedIn is the best way to reach me.</p>
+        <p class="reach"><a href="https://linkedin.com/in/larry-battle">Message me on LinkedIn</a></p>
+        <form id="write" action="https://api.web3forms.com/submit" method="POST">
+          <h3>Not on LinkedIn? Write here</h3>
+          <input type="hidden" name="access_key" value="670c6458-a5a2-4636-be6d-d4c029025311" /><input
+            type="hidden"
+            name="subject"
+            value="New message from larrybattle.me"
+          />
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="trap"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+          <label
+            >Your name<input
+              type="text"
+              name="name"
+              id="w-name"
+              autocomplete="name"
+              maxlength="100"
+              required
+          /></label>
+          <label
+            >Your email<input
+              type="email"
+              name="email"
+              id="w-email"
+              autocomplete="email"
+              maxlength="200"
+              required
+          /></label>
+          <label class="full"
+            >Message<textarea
+              name="message"
+              id="w-message"
+              rows="5"
+              maxlength="4000"
+              required
+            ></textarea>
+          </label>
+          <button type="submit">Send message</button>
+          <p role="status" id="w-status"></p>
+        </form>
+        <ul>
+          <li><a href="https://larrybattle.me/pdf/larry_battle_resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://github.com/LarryBattle">GitHub</a></li>
+          <li><a href="https://stackoverflow.com/users/527776/larry-battle">Stack Overflow</a></li>
+        </ul>
+      </div>
     </footer>
-
-</div>
-
-<script>
-const { createApp, ref, onMounted, onUnmounted } = Vue;
-
-createApp({
-    setup() {
-        const darkMode = ref(true);
-        const scrolled = ref(false);
-        const mobileNavOpen = ref(false);
-
-        // ========== EASY CONFIG — edit these ==========
-        const showAvailableBanner = ref(true);
-        const resumePdfUrl = ref('pdf/larry_battle_resume.pdf');
-        const profileImage = ref('img/profile.jpg');
-        // ================================================
-
-        const avatarAnimClass = ref('');
-
-        function replayAvatar() {
-            avatarAnimClass.value = '';
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    avatarAnimClass.value = 'replay';
-                });
-            });
-        }
-
-        const navLinks = [
-            { id: 'about', label: 'About' },
-            { id: 'experience', label: 'Experience' },
-            { id: 'skills', label: 'Skills' },
-            { id: 'certs', label: 'Certs' },
-            { id: 'interests', label: 'Interests' },
-            { id: 'projects', label: 'Projects', href: '/p' },
-        ];
-
-        const socials = [
-            { icon: 'fa-brands fa-linkedin', url: 'https://linkedin.com/in/larry-battle', label: 'LinkedIn' },
-            { icon: 'fa-brands fa-github', url: 'https://github.com/LarryBattle', label: 'GitHub' },
-            { icon: 'fa-brands fa-stack-overflow', url: 'https://stackoverflow.com/users/527776/larry-battle', label: 'Stack Overflow' }
-        ];
-
-        const stats = [
-            { value: '12+', label: 'Years Experience' },
-            { value: '60%', label: 'Latency Reduction' },
-            { value: '99.9%', label: 'Uptime Achieved' },
-            { value: 'Top 100', label: 'of 30K+ on Internal SO' },
-        ];
-
-        const aboutDetails = [
-            { icon: 'fa-solid fa-location-dot', label: 'Location', value: 'Plano, TX' },
-            { icon: 'fa-solid fa-building', label: 'Company', value: 'J.P. Morgan' },
-            { icon: 'fa-solid fa-graduation-cap', label: 'Education', value: 'B.S. CS — UT Arlington' },
-            { icon: 'fa-solid fa-rocket', label: 'Side Project', value: 'Brave Learner LLC' },
-            { icon: 'fa-solid fa-flask', label: 'Projects', value: 'View all projects →', href: '/p' },
-        ];
-
-        const experience = [
-            {
-                role: 'Lead Software Engineer', company: 'J.P. Morgan',
-                date: 'Aug 2020 – Present', location: 'Dallas, TX', current: true,
-                bullets: [
-                    'Reduced service response times by 60% (5s → <2s) through caching, parallel processing, and architectural redesign.',
-                    'Architected AWS infrastructure: load balancers, failover systems, and CI/CD migration to cloud-native buildpacks.',
-                    'Led Quick Drop feature end-to-end — API design, UI integration, and production deployment.',
-                    'Automated PDF generation eliminating 5+ hrs/week of manual reporting; maintained 99.9% uptime.',
-                    'Mentored engineers via daily code reviews; ranked top 100 of 30K+ on internal StackOverflow.',
-                    'Won 1st place (2022) and 4th place (2023) in firm-wide hackathons; AWS DeepRacer AI/ML finalist.',
-                ],
-            },
-            {
-                role: 'Founder', company: 'Brave Learner LLC',
-                date: 'May 2015 – Present', location: 'Dallas, TX', current: true,
-                bullets: ['Building educational software for K-12 students.'],
-            },
-            {
-                role: 'Senior Full Stack Developer', company: 'Spireon',
-                date: 'Apr 2017 – Aug 2020', location: 'Dallas, TX', current: false,
-                bullets: [
-                    'Rewrote geo-location Grails plugin to Java Spring Boot microservice with 70%+ test coverage, scaled via Redis/Docker.',
-                    'Built Angular 4 SPA for sales data imports, increasing revenue 10%+ by unblocking order fulfillment.',
-                    'Created Vue.js Webhook editor reducing config updates from a 4-person process to 1; repaired IoT devices via AWS Serverless.',
-                ],
-            },
-            {
-                role: 'Full Stack Developer', company: 'Spireon',
-                date: 'Jul 2014 – Apr 2017', location: 'Dallas, TX', current: false,
-                bullets: [
-                    'Delivered features and bug fixes across multiple SPAs on agile teams; increased test coverage from 0% to 30%+.',
-                    'Developed internal tools and APIs for telecom providers and IoT device troubleshooting.',
-                ],
-            },
-            {
-                role: 'Web Application Developer', company: 'Blue Cross Blue Shield TX',
-                date: 'Apr 2012 – Jun 2014', location: 'Texas', current: false,
-                bullets: [
-                    'Maintained enterprise enrollment system for thousands of employees; built multi-file upload manager.',
-                    'Rewrote frontend for cross-browser support and improved UX; streamlined multi-page registration flow.',
-                ],
-            },
-        ];
-
-        const skillGroups = [
-            { icon: 'fa-solid fa-code', title: 'Languages', skills: ['Java', 'Python', 'TypeScript', 'JavaScript', 'Groovy', 'SQL'] },
-            { icon: 'fa-solid fa-display', title: 'Frontend', skills: ['Vue.js', 'Angular', 'HTML5', 'CSS3', 'Sass'] },
-            { icon: 'fa-solid fa-server', title: 'Backend & Data', skills: ['Spring Boot', 'MySQL', 'Cassandra', 'Redis'] },
-            { icon: 'fa-solid fa-cloud', title: 'Cloud & Infra', skills: ['AWS', 'Kubernetes', 'Docker', 'CI/CD', 'Nginx'] },
-            { icon: 'fa-solid fa-chart-line', title: 'Observability', skills: ['Splunk', 'Datadog'] },
-            { icon: 'fa-solid fa-arrows-spin', title: 'Workflow', skills: ['Agile / Scrum', 'Code Review', 'Mentoring', 'TDD'] },
-        ];
-
-        const certifications = [
-            { icon: 'fa-brands fa-aws', title: 'AWS Cloud Practitioner', issuer: 'Amazon · 2023' },
-            { icon: 'fa-solid fa-brain', title: 'Machine Learning', issuer: 'Coursera · 2016' },
-            { icon: 'fa-solid fa-trophy', title: '1st Place — Firm-wide Hackathon', issuer: 'J.P. Morgan · 2022' },
-            { icon: 'fa-solid fa-trophy', title: '4th Place — Firm-wide Hackathon', issuer: 'J.P. Morgan · 2023' },
-            { icon: 'fa-solid fa-car', title: 'AWS DeepRacer AI/ML Finalist', issuer: 'J.P. Morgan / AWS' },
-        ];
-
-        const goals = [
-            {
-                type: 'book', icon: 'fa-solid fa-book',
-                name: 'Reading "The First-Time Manager"',
-                meta: 'Jim McCormick &middot; Q2 2026 &middot; <a href="https://www.amazon.com/The-First-Time-Manager/dp/B08GTMPLXF/" target="_blank" rel="noopener">Amazon &rarr;</a>',
-            },
-            {
-                type: 'cert', icon: 'fa-brands fa-aws',
-                name: 'AWS Solutions Architect — Associate',
-                meta: 'Target: Q2 2026',
-            },
-            {
-                type: 'race', icon: 'fa-solid fa-person-running',
-                name: 'BMW Dallas Marathon',
-                meta: 'Dec 13, 2026 &middot; 26.2 mi &middot; <a href="https://dallasmarathon.com/" target="_blank" rel="noopener">dallasmarathon.com &rarr;</a>',
-            },
-        ];
-
-        function toggleTheme() {
-            darkMode.value = !darkMode.value;
-            document.body.classList.toggle('light-mode', !darkMode.value);
-        }
-
-        function onScroll() { scrolled.value = window.scrollY > 50; }
-
-        function setupReveal() {
-            const obs = new IntersectionObserver(
-                (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-                { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-            );
-            document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
-        }
-
-        onMounted(() => {
-            window.addEventListener('scroll', onScroll, { passive: true });
-            setTimeout(setupReveal, 100);
-            // Trigger the cartoony slide-in
-            setTimeout(() => { avatarAnimClass.value = 'animate-in'; }, 350);
-        });
-
-        onUnmounted(() => { window.removeEventListener('scroll', onScroll); });
-
-        return {
-            darkMode, scrolled, mobileNavOpen, navLinks, socials,
-            stats, aboutDetails, experience, skillGroups, certifications, goals,
-            toggleTheme, showAvailableBanner, resumePdfUrl, profileImage,
-            avatarAnimClass, replayAvatar,
-        };
-    },
-}).mount('#app');
-</script>
-
-</body>
+    <script src="js/homepage/page.js"></script>
+    <script src="js/homepage/boot.js"></script>
+  </body>
 </html>

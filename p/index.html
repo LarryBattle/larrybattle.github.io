@@ -1,262 +1,277 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Tools</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family toolbox · Larry Battle</title>
+  <meta name="description" content="Search Larry Battle’s family tools for math and language practice, games, planning, meals and workouts.">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #faf9f7;
-      --surface: #ffffff;
-      --border: #e8e4dd;
-      --border-hover: #d0cac0;
-      --text: #2c2825;
-      --text-2: #7a7268;
-      --text-3: #a39e95;
-      --accent: #c47a3a;
-      --accent-soft: #f5ebe0;
-      --tag-bg: #f0ece6;
-      --shadow-sm: 0 1px 2px rgba(44,40,37,0.04);
-      --shadow-md: 0 4px 12px rgba(44,40,37,0.06);
-      --radius: 10px;
-    }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
-    }
-
-    header { margin-bottom: 2rem; }
-
-    header h1 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.25rem;
-    }
-
-    header .subtitle {
-      color: var(--text-2);
-      font-size: 0.92rem;
-    }
-
-    .meta {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-top: 0.75rem;
-      font-size: 0.75rem;
-      color: var(--text-3);
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .meta .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    /* Search */
-    .search-wrap {
-      position: relative;
-      margin-bottom: 1.5rem;
-    }
-
-    .search-wrap input {
-      width: 100%;
-      padding: 0.6rem 1rem 0.6rem 2.4rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.88rem;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s;
-    }
-
-    .search-wrap input::placeholder { color: var(--text-3); }
-    .search-wrap input:focus { border-color: var(--accent); }
-
-    .search-wrap .icon {
-      position: absolute;
-      left: 0.8rem;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.85rem;
-      pointer-events: none;
-      color: var(--text-3);
-    }
-
-    /* List */
-    .project-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .project-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.85rem 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      text-decoration: none;
-      color: inherit;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.15s ease;
-    }
-
-    .project-link:hover {
-      border-color: var(--border-hover);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-1px);
-    }
-
-    .project-link .name {
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .project-link .arrow {
-      color: var(--text-3);
-      font-size: 1rem;
-      flex-shrink: 0;
-      transition: transform 0.15s ease;
-    }
-
-    .project-link:hover .arrow {
-      transform: translateX(3px);
-      color: var(--accent);
-    }
-
-    /* States */
-    .state-msg {
-      text-align: center;
-      padding: 3rem 1rem;
-      color: var(--text-2);
-      font-size: 0.9rem;
-    }
-
-    .state-msg.error { color: #b44; }
-
-    @media (max-width: 500px) {
-      .container { padding: 2rem 1rem 3rem; }
-      header h1 { font-size: 1.35rem; }
+    * { box-sizing: border-box }
+    body { margin:0; background:#f6f7fb; color:#18223c; font:16px/1.5 system-ui,sans-serif }
+    main { width:min(1060px,92%); margin:48px auto }
+    header, nav, .toolbar, .summary, .title, button, label { display:flex; align-items:center; gap:10px }
+    header, .summary { justify-content:space-between }
+    header { margin-bottom:28px }
+    h1 { font-size:clamp(32px,5vw,46px); letter-spacing:-.05em; line-height:1.15; margin:0 0 8px }
+    p { margin:0; color:#56627a }
+    .brand, th { font-weight:700; font-size:12px; letter-spacing:.1em; text-transform:uppercase }
+    .brand { color:#5144bd; margin-bottom:12px; display:inline-block; text-decoration:none }
+    .brand:hover { text-decoration:underline }
+    button, input, select { font:inherit; color:inherit; background:white; border:1px solid #d6dbe7; border-radius:10px }
+    button, select { cursor:pointer; padding:10px 14px; font-size:14px; font-weight:600 }
+    button:hover, select:hover { border-color:#584aca }
+    :focus-visible { outline:3px solid #7162de; outline-offset:3px }
+    label { flex:1; position:relative; min-width:0 }
+    label svg { position:absolute; left:16px; color:#596681 }
+    input { width:100%; padding:14px 16px 14px 48px }
+    select { height:54px }
+    nav { margin:16px 0 26px; flex-wrap:wrap; gap:8px }
+    nav button { border-radius:30px; padding:8px 14px; gap:8px }
+    nav span { font-weight:400; opacity:.82 }
+    [aria-pressed=true] { background:#5144bd; border-color:#5144bd; color:white }
+    .summary { font-size:14px; margin-bottom:10px; color:#56627a }
+    #reset { padding:3px; border:0; background:none; color:#5144bd }
+    [hidden] { display:none }
+    section { background:white; border:1px solid #dfe3ee; border-radius:16px; overflow:hidden; box-shadow:0 5px 20px #27336206 }
+    table { width:100%; border-collapse:collapse; text-align:left }
+    th { background:#edf0f7; color:#51607a; padding:13px 20px }
+    th:first-child { width:32% }
+    th:last-child { width:18% }
+    td { border-top:1px solid #e7eaf2; padding:18px 20px; font-size:15px; color:#505d75 }
+    tr { position:relative }
+    tbody tr:hover, tr:focus-within { background:#f6f5ff }
+    .title { font-weight:650; color:#192342; text-decoration:none; font-size:16px; gap:14px }
+    .title::after { content:""; position:absolute; inset:0 }
+    tr:hover .title { color:#5144bd }
+    .icon, .badge { color:var(--ink); background:var(--tint); font-weight:650; display:inline-grid; place-items:center }
+    .icon { width:40px; height:40px; flex:none; border-radius:12px; font-size:18px }
+    .badge { padding:4px 10px; font-size:13px; border-radius:7px }
+    td:last-child { white-space:nowrap }
+    td:last-child::after { content:"→"; float:right; color:#687592; margin-left:14px; font-size:18px }
+    #message { text-align:center; padding:46px 16px }
+    #message button { margin:14px auto 0 }
+    footer { margin-top:20px; font-size:13px; color:#626e85 }
+    @media(max-width:760px) {
+      main { margin:26px auto }
+      header svg { display:none }
+      .toolbar { flex-wrap:wrap }
+      label { flex-basis:100% }
+      select { height:40px; padding:6px 10px }
+      nav { margin:12px 0 18px }
+      nav button { padding:7px 11px }
+      thead { position:absolute; clip-path:inset(100%) }
+      table,tbody,td { display:block }
+      tr { display:flex; flex-direction:column; padding:16px 36px 16px 66px; gap:6px; border-top:1px solid #e7eaf2 }
+      tbody tr:first-child { border:0 }
+      td { padding:0; border:0 }
+      .icon { position:absolute; top:16px; left:14px }
+      td:last-child::after { position:absolute; top:14px; right:14px }
+      .badge { font-size:12px; padding:2px 7px }
     }
   </style>
 </head>
 <body>
-  <div id="app">
-    <div class="container">
-      <header>
-        <h1>🧰 My Tools</h1>
-        <p class="subtitle">Handy apps for myself and family.</p>
-        <div class="meta" v-if="data">
-          <span class="dot"></span>
-          <span>{{ data.total }} tool{{ data.total !== 1 ? 's' : '' }}</span>
-          <span>·</span>
-          <span>last scanned {{ formatDate(data.generated_at) }}</span>
-        </div>
-      </header>
-
-      <div v-if="loading" class="state-msg">Loading…</div>
-
-      <div v-else-if="error" class="state-msg error">
-        <p>Couldn't load projects.</p>
-        <p style="font-size:0.8rem;margin-top:0.4rem">{{ error }}</p>
-      </div>
-
-      <template v-else-if="data">
-        <div class="search-wrap" v-if="data.total > 5">
-          <span class="icon">🔍</span>
-          <input v-model="search" type="text" placeholder="Search…">
-        </div>
-
-        <div class="project-list">
-          <a
-            v-for="p in filtered"
-            :key="p.path"
-            :href="p.path + '/'"
-            class="project-link"
-          >
-            <span class="name">{{ p.name }}</span>
-            <span class="arrow">→</span>
-          </a>
-        </div>
-
-        <div v-if="!filtered.length" class="state-msg">
-          No matches.
-        </div>
-      </template>
+<main>
+  <header>
+    <div>
+      <a class="brand" href="../">← Larry Battle</a>
+      <h1>Family toolbox</h1>
+      <p>Tools for learning, playing and planning your day.</p>
     </div>
+    <svg aria-hidden="true" width="210" height="128" viewBox="0 0 210 128">
+      <ellipse cx="109" cy="116" rx="88" ry="6" fill="#e4e5f4"/>
+      <g stroke="#282653" stroke-width="3" stroke-linejoin="round">
+        <path fill="#9387ff" d="M41 53h46l10 12h75v48H41z"/>
+        <g transform="rotate(-18 75 68)">
+          <rect x="54" y="15" width="34" height="78" rx="4" fill="#ffc35f"/>
+          <path d="M54 27h16m-16 10h9m-9 10h16m-16 10h9" fill="none"/>
+        </g>
+        <rect x="93" y="22" width="57" height="68" rx="7" fill="#fff" transform="rotate(8 121 56)"/>
+        <path d="M106 38l31 4m-33 7 25 3" fill="none"/>
+        <path fill="#65d7bc" d="M140 72l23-48 13-8 1 16-23 48z"/>
+        <path fill="#6759da" d="M30 60h62l10 10h80l-10 39q-1 6-8 6H48q-6 0-8-6z"/>
+        <path stroke="white" d="M94 90h23m-11-11v22" stroke-width="5"/>
+        <path stroke="#6759da" d="M19 26v16m-8-8h16m165 5v12m-6-6h12"/>
+      </g>
+    </svg>
+  </header>
+  <div class="toolbar">
+    <label>
+      <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+      <input type="search" aria-label="Search tools" placeholder="Search tools, topics or skills…" disabled>
+    </label>
+    <select aria-label="Sort tools" disabled>
+      <option value="name">Name A–Z</option>
+      <option value="reverse">Name Z–A</option>
+      <option value="category">Category</option>
+    </select>
   </div>
+  <nav aria-label="Filter by category"></nav>
+  <div class="summary">
+    <span role="status"></span>
+    <button id="reset" hidden>Clear filters</button>
+  </div>
+  <section>
+    <table aria-label="Family tools" hidden>
+      <thead><tr><th>Tool</th><th>What you can do</th><th>Category</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="message">Loading tools…</div>
+  </section>
+  <footer></footer>
+</main>
+<script>
+  // projects.json is generated. Keep editorial details keyed by folder here.
+  // Each entry contains a symbol, display name, description and search aliases.
+  const groups = {
+    Math: {
+      '2nd_math': ['±', 'Elementary Math Quiz', 'Choose a difficulty and try a quiz with or without a timer.', '2nd 3rd second third grade arithmetic'],
+      borrowing: ['−', 'Subtraction with Borrowing', 'Work through subtraction one column at a time.', 'regrouping tutorial'],
+      cash: ['$', 'Counting Money', 'Count cash or make a target amount with coins and bills.', 'dollars cents change'],
+      clock: ['◷', 'Read the Clock', 'Tell time on a random analog clock with adjustable minute intervals.', 'hours hands'],
+      div: ['÷', 'Division Practice', 'Find the quotient and remainder and track your score.', 'divide'],
+      fractions2: ['½', 'Fraction Bake-Off', 'Build fractions to match Charlie’s bakery orders.', 'baking numerator denominator game'],
+      math: ['x', 'Mixed Math Quiz', 'Practice arithmetic, comparisons, clocks and basic algebra.', 'addition subtraction time equations functions'],
+      multiply: ['×', 'Times Tables', 'Study multiplication by row or take a quiz up to 15 × 15.', 'products'],
+      perimeter: ['▱', 'Perry’s Perimeter Path', 'Help Perry the ant measure the distance around shapes.', 'geometry length'],
+      pre_5th_grade_math: ['5', '5th Grade Math Check-Up', 'Take a 10-question quiz before or after fifth grade.', 'review assessment']
+    },
+    Language: {
+      learn_chinese: ['中', 'Intermediate Chinese', 'Learn to express completed actions, direction and results.', 'mandarin lessons grammar complements'],
+      learn_chinese_2: ['文', 'Advanced Chinese', 'Study conjunctions, potential complements and formal structures.', 'mandarin grammar lessons'],
+      speak: ['Aa', 'Speech Recognition', 'Say preset phrases and see what the microphone picks up.', 'voice english spanish chinese japanese korean'],
+      speak2: ['♪', 'Pronunciation Quiz', 'Choose a language and practice saying quiz phrases aloud.', 'speech english spanish chinese japanese korean'],
+      spell: ['Ab', 'Spelling Drill', 'Listen to words and practice spelling your own list.', 'dictation audio import export'],
+      stories: ['¶', 'Story Reader', 'Choose a story and read it sentence by sentence.', 'reading stories'],
+      verbs: ['V', 'Verb Quiz', 'Identify the tense or pick the correct verb form.', 'english grammar'],
+      verbs2: ['V²', 'Verb Tense Practice', 'Study one verb, a group or ten random verbs.', 'english grammar quiz'],
+      verbs3: ['V³', 'Verb Reference', 'Look up tenses and browse verb groups and a cheat sheet.', 'english grammar']
+    },
+    Planning: {
+      'daily-tasks': ['✓', 'Daily Tasks', 'Build a daily checklist and work through your routine.', 'chores habits todo'],
+      'monthly-todo': ['31', 'Monthly To-Do List', 'Generate a Markdown checklist with entries for each day.', 'tasks calendar'],
+      schedule: ['▦', 'Calendar Picker', 'Select multiple dates and copy them together.', 'scheduling days'],
+      resume_builder: ['≡', 'Résumé Builder', 'Edit JSON and preview your résumé in different templates.', 'cv career job']
+    },
+    Games: {
+      memory: ['◇', '3D Memory Game', 'Flip cards to find matching pairs.', 'concentration'],
+      game_show: ['?', 'Trivia Game Show', 'Choose from four answers to general knowledge questions.', 'quiz millionaire'],
+      iq_digits: ['↶', 'Reverse Digit Span', 'Recall a sequence of numbers backwards by sight or sound.', 'working memory test audio']
+    },
+    Fitness: {
+      meals: ['≋', 'Bulking Meal Plan', 'Browse daily meals or filter by ingredient.', 'food nutrition diet'],
+      weights: ['↔', 'Push Pull Legs Tracker', 'Track weight training across push, pull and leg workouts.', 'gym exercise strength ppl']
+    }
+  };
 
-  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-  <script>
-    const { createApp, ref, computed, onMounted } = Vue;
+  const colors = {
+    Math: ['#493bb2','#efedff'], Language: ['#096957','#dbf6ee'],
+    Planning: ['#2659a1','#e4efff'], Games: ['#9c4308','#fff0d8'],
+    Fitness: ['#a32c58','#ffe6ef'], Other: ['#48546d','#edf0f7']
+  };
+  const $ = selector => document.querySelector(selector);
+  const search = $('input');
+  const sort = $('select');
+  const reset = $('#reset');
+  const message = $('#message');
+  const normalize = text => text.normalize('NFD').replace(/\p{M}/gu,'')
+    .toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 
-    createApp({
-      setup() {
-        const data = ref(null);
-        const loading = ref(true);
-        const error = ref(null);
-        const search = ref('');
+  function element(tag, text, className = '') {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    node.className = className;
+    return node;
+  }
 
-        onMounted(async () => {
-          try {
-            const res = await fetch('projects.json');
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            data.value = await res.json();
-          } catch (e) {
-            error.value = e.message;
-          } finally {
-            loading.value = false;
-          }
-        });
+  function describe(project) {
+    const category = Object.keys(groups).find(key => Object.hasOwn(groups[key], project.path)) || 'Other';
+    const [symbol, name, description, aliases] = groups[category]?.[project.path]
+      || ['↗', project.name, '', ''];
+    return {
+      category, symbol, name, description, path: project.path,
+      keywords: normalize([project.name, project.path, category, name, description, aliases].join(' '))
+    };
+  }
 
-        const filtered = computed(() => {
-          if (!data.value) return [];
-          const q = search.value.toLowerCase().trim();
-          if (!q) return data.value.projects;
-          return data.value.projects.filter(p =>
-            p.name.toLowerCase().includes(q) ||
-            p.path.toLowerCase().includes(q)
-          );
-        });
+  function row(tool) {
+    const tr = document.createElement('tr');
+    const [ink, tint] = colors[tool.category];
+    tr.style.setProperty('--ink', ink);
+    tr.style.setProperty('--tint', tint);
+    const link = element('a', tool.name, 'title');
+    link.href = './' + encodeURIComponent(tool.path) + '/';
+    const icon = element('span', tool.symbol, 'icon');
+    icon.setAttribute('aria-hidden', 'true');
+    link.prepend(icon);
+    tr.insertCell().append(link);
+    tr.insertCell().textContent = tool.description;
+    tr.insertCell().append(element('span', tool.category, 'badge'));
+    return tr;
+  }
 
-        function formatDate(iso) {
-          const d = new Date(iso);
-          return d.toLocaleDateString('en-US', {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric',
-            hour: 'numeric',
-            minute: '2-digit',
-            timeZoneName: 'short'
-          });
-        }
+  function setup({projects, generated_at}) {
+    const tools = projects.map(describe);
+    let category = 'All';
+    const buttons = new Map();
 
-        return { data, loading, error, search, filtered, formatDate };
+    function render() {
+      const terms = normalize(search.value).split(' ');
+      const matches = tools.filter(tool => terms.every(term => tool.keywords.includes(term)));
+      for (const [key, button] of buttons) {
+        button.setAttribute('aria-pressed', key === category);
+        button.lastChild.textContent = key === 'All' ? matches.length :
+          matches.filter(tool => tool.category === key).length;
       }
-    }).mount('#app');
-  </script>
+      const visible = matches.filter(tool => category === 'All' || tool.category === category);
+      visible.sort((a,b) => {
+        const byName = a.name.localeCompare(b.name, 'en', {numeric:true});
+        if (sort.value === 'category') return a.category.localeCompare(b.category) || byName;
+        return sort.value === 'reverse' ? -byName : byName;
+      });
+      $('tbody').replaceChildren(...visible.map(row));
+      $('table').hidden = !visible.length;
+      reset.hidden = !search.value && category === 'All';
+      $('[role=status]').textContent = `${visible.length} of ${tools.length} tools`;
+      message.hidden = !!visible.length;
+      message.textContent = tools.length ? 'No matching tools. Try another topic or clear the filters.' : 'No tools available.';
+    }
+
+    for (const key of ['All', ...Object.keys(colors)]) {
+      if (key !== 'All' && !tools.some(tool => tool.category === key)) continue;
+      const button = element('button', key);
+      button.append(element('span', ''));
+      button.onclick = () => { category = key; render(); };
+      buttons.set(key, button);
+      $('nav').append(button);
+    }
+    search.disabled = sort.disabled = false;
+    search.oninput = sort.onchange = render;
+    reset.onclick = () => {
+      category = 'All';
+      search.value = '';
+      render();
+      search.focus();
+    };
+    $('footer').textContent = 'Last scanned ' + new Date(generated_at).toLocaleDateString('en-US', {dateStyle:'medium'});
+    render();
+  }
+
+  async function load() {
+    message.textContent = 'Loading tools…';
+    try {
+      const response = await fetch('projects.json');
+      if (!response.ok) throw new Error(response.status);
+      setup(await response.json());
+    } catch (error) {
+      console.error(error);
+      message.textContent = 'Couldn’t load the tool directory.';
+      const retry = element('button', 'Try again');
+      retry.onclick = load;
+      message.append(retry);
+    }
+  }
+  load();
+</script>
 </body>
 </html>
