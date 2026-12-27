@@ -1,524 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Intermediate Chinese Lessons</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            background-color: #f0f2f5;
-            color: #333;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        header {
-            background-color: #d9534f;
-            color: white;
-            text-align: center;
-            padding: 1rem 0;
-            margin-bottom: 20px;
-            border-radius: 8px;
-        }
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        nav button {
-            background-color: #5bc0de;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: background-color 0.3s, transform 0.2s;
-        }
-        nav button:hover {
-            background-color: #31b0d5;
-            transform: translateY(-2px);
-        }
-        nav button.active {
-            background-color: #0275d8;
-            box-shadow: 0 0 10px rgba(0,0,0,0.2);
-        }
-        .lesson {
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        h2 {
-            color: #d9534f;
-            border-bottom: 2px solid #f0f2f5;
-            padding-bottom: 10px;
-        }
-        .explanation, .vocabulary, .sentence-generator, .quiz {
-            margin-bottom: 20px;
-        }
-        .vocab-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .vocab-table th, .vocab-table td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: left;
-        }
-        .vocab-table th {
-            background-color: #f7f7f7;
-        }
-        .pinyin {
-            color: #555;
-            font-size: 0.9em;
-        }
-        .sentence-output {
-            background-color: #e9ecef;
-            padding: 15px;
-            border-radius: 5px;
-            margin-top: 10px;
-            font-weight: bold;
-            font-size: 1.1em;
-        }
-        .quiz-question {
-            margin-bottom: 15px;
-        }
-        .quiz-options label {
-            display: block;
-            margin-bottom: 5px;
-            padding: 8px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .quiz-options label:hover {
-            background-color: #f5f5f5;
-        }
-        .quiz-results {
-            margin-top: 15px;
-            font-weight: bold;
-            padding: 10px;
-            border-radius: 5px;
-            background-color: #dff0d8;
-            color: #3c763d;
-        }
-        button {
-            background-color: #5cb85c;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-        button:hover {
-            background-color: #449d44;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese grammar practice: 了, 把, 被, 比 with audio</title>
+<meta name="description" content="Practise 20 Mandarin grammar patterns: hear natural sentences, put the words in order, and see why each answer is right or wrong. Free, with daily review.">
+<link rel="canonical" href="https://larrybattle.me/p/learn_chinese/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Larry Battle">
+<meta name="theme-color" content="#edf1ef">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ink &amp; Tone: Chinese grammar practice with audio">
+<meta property="og:description" content="Practise 20 Mandarin grammar patterns: hear natural sentences, put the words in order, and see why each answer is right or wrong. Free, with daily review.">
+<meta property="og:url" content="https://larrybattle.me/p/learn_chinese/">
+<meta property="og:image" content="https://larrybattle.me/p/learn_chinese/og.png">
+<meta property="og:image:alt" content="Ink-wash mountains with a crane, and the sentence 我会说中文 built from word tiles">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='10' fill='%23b3261e'/%3E%3Cpath d='M14 40C24 18 32 18 38 30s10 8 14-6' fill='none' stroke='%23fff' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"vue":"https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/state.js">
+<link rel="modulepreload" href="js/content.js">
+<link rel="modulepreload" href="js/parts.js">
+<link rel="modulepreload" href="js/questions.js">
+<link rel="modulepreload" href="js/views.js">
+<link rel="modulepreload" href="js/tones.js">
+<link rel="modulepreload" href="js/logic.js">
+<link rel="modulepreload" href="js/pinyin.js">
+<link rel="modulepreload" href="js/audio.js">
+<link rel="modulepreload" href="js/data/level1.js">
+<link rel="modulepreload" href="js/data/level2.js">
+<link rel="modulepreload" href="js/data/drills.js">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700;800&display=swap"></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://larrybattle.me/p/learn_chinese/#course","name":"Ink & Tone: Chinese grammar practice","description":"Practise 20 Mandarin grammar patterns: hear natural sentences, put the words in order, and see why each answer is right or wrong. Free, with daily review.","url":"https://larrybattle.me/p/learn_chinese/","inLanguage":"en","about":"Mandarin Chinese grammar","educationalLevel":"Intermediate","isAccessibleForFree":true,"author":{"@type":"Person","name":"Larry Battle","url":"https://larrybattle.me"},"provider":{"@type":"Person","name":"Larry Battle","url":"https://larrybattle.me"},"hasPart":[{"@type":"LearningResource","name":"会, 能 and 可以: three kinds of “can”","position":1,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"比: saying one thing is more than another","position":2,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"了 after a verb: it got done","position":3,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"How long: 等了二十分钟","position":4,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"如果…就…: if this, then that","position":5,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"找到, 听懂, 写完: what came of the action","position":6,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"进来 or 进去: toward me or away from me","position":7,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"看得懂, 看不懂: can the result be reached?","position":8,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"把: what you did with it","position":9,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"被: what happened to it","position":10,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"过 or 了: been there, or went there","position":11,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"不但…而且…: not only, but also","position":12,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"连…都… and 甚至: even","position":13,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"不管…都…: no matter what","position":14,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"买不起, 拿不动, 去不了: what stops you","position":15,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"以便 and 以…为…: 以 in notices and at work","position":16,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"为…所…: 被 in formal writing","position":17,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"之: the old 的 that is still at work","position":18,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"Four idioms about getting things done","position":19,"learningResourceType":"Lesson"},{"@type":"LearningResource","name":"Four idioms about people and situations","position":20,"learningResourceType":"Lesson"}]},{"@type":"LearningResource","name":"Ink & Tone","url":"https://larrybattle.me/p/learn_chinese/","learningResourceType":["Practice problem","Lesson"],"teaches":"Mandarin Chinese grammar patterns","educationalLevel":"Intermediate","inLanguage":["en","zh-Hans"],"isAccessibleForFree":true,"isPartOf":{"@id":"https://larrybattle.me/p/learn_chinese/#course"},"author":{"@type":"Person","name":"Larry Battle","url":"https://larrybattle.me"}}]}</script>
+<link rel="stylesheet" href="../shared/projects.css">
+<script defer src="../../js/ads/consent.js"></script>
 </head>
 <body>
+<div class="lb-projects" role="navigation" aria-label="Portfolio"><a href="../"><span aria-hidden="true">←</span> All projects</a></div>
 
-    <div class="container">
-        <header>
-            <h1>Intermediate Chinese Grammar</h1>
-        </header>
-
-        <nav id="lesson-nav"></nav>
-
-        <main id="lesson-content"></main>
-    </div>
-
-    <script>
-        const lessonsData = [
-            {
-                id: 1,
-                title: "Lesson 1: Completed Actions with '了' (le)",
-                explanation: "The particle '了' (le) is one of the most important concepts. It's often placed after a verb to indicate that an action is completed or that a new situation has occurred. It doesn't strictly mean past tense, but signifies a completed action in a specific context.",
-                vocabulary: [
-                    { pinyin: "le", character: "了", translation: "completed action particle" },
-                    { pinyin: "mǎi", character: "买", translation: "to buy" },
-                    { pinyin: "kàn", character: "看", translation: "to see, to watch, to read" },
-                    { pinyin: "diànyǐng", character: "电影", translation: "movie" },
-                    { pinyin: "zuótiān", character: "昨天", translation: "yesterday" }
-                ],
-                sentenceGenerator: {
-                    parts: [
-                        { type: "Subject", items: ["我 (wǒ)", "他 (tā)"] },
-                        { type: "Time", items: ["昨天 (zuótiān)"] },
-                        { type: "Verb", items: ["看 (kàn)了", "买 (mǎi)了"] },
-                        { type: "Object", items: ["一个苹果 (yí ge píngguǒ)", "那部电影 (nà bù diànyǐng)"] }
-                    ]
-                },
-                quiz: [
-                    { question: "How do you say 'I bought a book'?", options: ["我买书 (wǒ mǎi shū)", "我买了书 (wǒ mǎi le shū)", "我了买书 (wǒ le mǎi shū)"], answer: "我买了书 (wǒ mǎi le shū)" },
-                    { question: "What is the primary function of '了' (le) in a sentence like '他来了 (tā lái le)'?", options: ["Indicates future tense", "Indicates a new situation or completed action", "Makes the sentence negative"], answer: "Indicates a new situation or completed action" },
-                    { question: "'电影 (diànyǐng)' means:", options: ["television", "book", "movie"], answer: "movie" }
-                ]
-            },
-            {
-                id: 2,
-                title: "Lesson 2: Directional Complements '来/去' (lái/qù)",
-                explanation: "Verbs can be combined with '来' (lái, to come) or '去' (qù, to go) to show the direction of the action relative to the speaker. If the action moves towards the speaker, use '来'. If it moves away, use '去'. For example, 'jìn' (to enter) becomes 'jìnlái' (come in) or 'jìnqù' (go in).",
-                vocabulary: [
-                    { pinyin: "lái", character: "来", translation: "to come (directional)" },
-                    { pinyin: "qù", character: "去", translation: "to go (directional)" },
-                    { pinyin: "jìn", character: "进", translation: "to enter" },
-                    { pinyin: "chū", character: "出", translation: "to exit" },
-                    { pinyin: "shàng", character: "上", translation: "to go up" },
-                    { pinyin: "xià", character: "下", translation: "to go down" }
-                ],
-                sentenceGenerator: {
-                    parts: [
-                        { type: "Subject", items: ["老师 (lǎoshī)", "学生 (xuéshēng)"] },
-                        { type: "Verb+Direction", items: ["走进来了 (zǒu jìnlái le)", "跑出去了 (pǎo chūqù le)", "拿上来了 (ná shànglái le)"] },
-                        { type: "Object", items: ["教室 (jiàoshì)", "一本书 (yì běn shū)"] }
-                    ]
-                },
-                quiz: [
-                    { question: "If a friend is outside your room and you want them to enter, you say:", options: ["进来 (jìnlái)!", "进去 (jìnqù)!", "出去 (chūqù)!"], answer: "进来 (jìnlái)!" },
-                    { question: "He ran downstairs (away from me).", options: ["他跑下来了 (tā pǎo xiàlái le)", "他跑下去了 (tā pǎo xiàqù le)", "他跑上了 (tā pǎo shàng le)"], answer: "他跑下去了 (tā pǎo xiàqù le)" },
-                    { question: "The verb 'chū' (出) means:", options: ["to enter", "to exit", "to go up"], answer: "to exit" }
-                ]
-            },
-            {
-                id: 3,
-                title: "Lesson 3: Resultative Complements",
-                explanation: "A second verb can be attached to a main verb to show the result. Common results include '完' (wán - to finish), '到' (dào - to attain/succeed), '见' (jiàn - to perceive), '懂' (dǒng - to understand). For example, '看' (kàn) is 'to look', but '看见' (kànjiàn) is 'to see'.",
-                vocabulary: [
-                    { pinyin: "wán", character: "完", translation: "to finish (result)" },
-                    { pinyin: "dào", character: "到", translation: "to succeed in (result)" },
-                    { pinyin: "jiàn", character: "见", translation: "to perceive (result)" },
-                    { pinyin: "dǒng", character: "懂", translation: "to understand (result)" },
-                    { pinyin: "tīng", character: "听", translation: "to listen" },
-                    { pinyin: "zuò", character: "做", translation: "to do" }
-                ],
-                sentenceGenerator: {
-                    parts: [
-                        { type: "Subject", items: ["我 (wǒ)", "你 (nǐ)"] },
-                        { type: "Verb+Result", items: ["听懂了 (tīng dǒng le)", "做完了 (zuò wán le)", "找到了 (zhǎo dào le)"] },
-                        { type: "Object", items: ["作业 (zuòyè)", "你的钥匙 (nǐ de yàoshi)", "老师的话 (lǎoshī de huà)"] }
-                    ]
-                },
-                quiz: [
-                    { question: "What is the difference between '听' (tīng) and '听懂' (tīng dǒng)?", options: ["No difference", "'tīng' is listen, 'tīng dǒng' is listen and understand", "'tīng' is formal, 'tīng dǒng' is informal"], answer: "'tīng' is listen, 'tīng dǒng' is listen and understand" },
-                    { question: "How do you say 'I have finished eating'?", options: ["我吃饭了 (wǒ chīfàn le)", "我吃完饭了 (wǒ chī wán fàn le)", "我饭吃了 (wǒ fàn chī le)"], answer: "我吃完饭了 (wǒ chī wán fàn le)" },
-                    { question: "'找到' (zhǎo dào) means:", options: ["to look for", "to lose", "to find (succeed in looking)"], answer: "to find (succeed in looking)" }
-                ]
-            },
-            {
-                id: 4,
-                title: "Lesson 4: The '把' (bǎ) Sentence",
-                explanation: "The '把' (bǎ) structure (Subject + 把 + Object + Verb + Other element) is used to show what someone does to something, emphasizing the disposal of the object. It's very common but requires a result or some complexity after the verb.",
-                vocabulary: [
-                    { pinyin: "bǎ", character: "把", translation: "disposal marker" },
-                    { pinyin: "fàng", character: "放", translation: "to put" },
-                    { pinyin: "zài", character: "在", translation: "at, in" },
-                    { pinyin: "zhuōzi", character: "桌子", translation: "table" },
-                    { pinyin: "gěi", character: "给", translation: "to give" }
-                ],
-                sentenceGenerator: {
-                    parts: [
-                        { type: "Subject", items: ["请你 (qǐng nǐ)", "我 (wǒ)"] },
-                        { type: "Marker", items: ["把 (bǎ)"] },
-                        { type: "Object", items: ["那本书 (nà běn shū)", "这个杯子 (zhè ge bēizi)"] },
-                        { type: "Verb+Complement", items: ["放在桌子上 (fàng zài zhuōzi shang)", "给我 (gěi wǒ)"] }
-                    ]
-                },
-                quiz: [
-                    { question: "Which sentence correctly means 'He ate the apple'?", options: ["他吃苹果了 (tā chī píngguǒ le)", "他把苹果吃了 (tā bǎ píngguǒ chī le)", "Both are correct, but the second emphasizes the action on the apple."], answer: "Both are correct, but the second emphasizes the action on the apple." },
-                    { question: "Rearrange into a correct sentence: (我 wǒ, 作业 zuòyè, 做完了 zuò wán le, 把 bǎ)", options: ["我做完了把作业", "我把作业做完了", "作业我把做完了"], answer: "我把作业做完了" },
-                    { question: "The '把' sentence structure is:", options: ["S + V + 把 + O", "S + 把 + O + V", "S + O + 把 + V"], answer: "S + 把 + O + V" }
-                ]
-            },
-            {
-                id: 5,
-                title: "Lesson 5: Comparisons with '比' (bǐ)",
-                explanation: "To compare two things, use the structure: A + 比 + B + Adjective. For example, '我比他高' (wǒ bǐ tā gāo) means 'I am taller than him'. You cannot use adverbs like '很' (hěn) before the adjective in this structure.",
-                vocabulary: [
-                    { pinyin: "bǐ", character: "比", translation: "to compare; than" },
-                    { pinyin: "gāo", character: "高", translation: "tall" },
-                    { pinyin: "dà", character: "大", translation: "big" },
-                    { pinyin: "piàoliang", character: "漂亮", translation: "beautiful" },
-                    { pinyin: "gèng", character: "更", translation: "even more" },
-                    { pinyin: "yīdiǎnr", character: "一点儿", translation: "a little bit" }
-                ],
-                sentenceGenerator: {
-                    parts: [
-                        { type: "Noun A", items: ["哥哥 (gēge)", "这个房间 (zhè ge fángjiān)"] },
-                        { type: "Marker", items: ["比 (bǐ)"] },
-                        { type: "Noun B", items: ["弟弟 (dìdi)", "那个房间 (nà ge fángjiān)"] },
-                        { type: "Adjective", items: ["高一点儿 (gāo yīdiǎnr)", "更干净 (gèng gānjìng)"] }
-                    ]
-                },
-                quiz: [
-                    { question: "How do you say 'China is bigger than the USA'?", options: ["中国比美国大 (Zhōngguó bǐ Měiguó dà)", "中国很大比美国 (Zhōngguó hěn dà bǐ Měiguó)", "中国大比美国 (Zhōngguó dà bǐ Měiguó)"], answer: "中国比美国大 (Zhōngguó bǐ Měiguó dà)" },
-                    { question: "Which sentence is grammatically INCORRECT?", options: ["他比我跑得快 (tā bǐ wǒ pǎo de kuài)", "今天比昨天很冷 (jīntiān bǐ zuótiān hěn lěng)", "苹果比西瓜便宜 (píngguǒ bǐ xīguā piányi)"], answer: "今天比昨天很冷 (jīntiān bǐ zuótiān hěn lěng)" },
-                    { question: "'更' (gèng) is used to mean:", options: ["not", "also", "even more"], answer: "even more" }
-                ]
-            },
-            {
-                id: 6,
-                title: "Lesson 6: Modal Verbs (会, 能, 可以)",
-                explanation: "These three words all translate to 'can', but have different nuances. '会' (huì) is for a learned skill (I can speak Chinese). '能' (néng) is for physical ability or possibility (I'm busy, I can't go). '可以' (kěyǐ) is for permission (Can I come in?).",
-                vocabulary: [
-                    { pinyin: "huì", character: "会", translation: "can (learned skill)" },
-                    { pinyin: "néng", character: "能", translation: "can (ability, possibility)" },
-                    { pinyin: "kěyǐ", character: "可以", translation: "can (permission)" },
-                    { pinyin: "shuō", character: "说", translation: "to speak" },
-                    { pinyin: "kāi chē", character: "开车", translation: "to drive a car" }
-                ],
-                sentenceGenerator: {
-                    parts: [
-                        { type: "Subject", items: ["我 (wǒ)", "你 (nǐ)"] },
-                        { type: "Modal Verb", items: ["会 (huì)", "能 (néng)", "可以 (kěyǐ)"] },
-                        { type: "Verb Phrase", items: ["说中文 (shuō Zhōngwén)", "帮我吗 (bāng wǒ ma)?", "用你的电脑吗 (yòng nǐ de diànnǎo ma)?"] }
-                    ]
-                },
-                quiz: [
-                    { question: "To ask 'Can you drive?' (as in, do you have the skill), you should use:", options: ["你会开车吗 (nǐ huì kāichē ma)?", "你能开车吗 (nǐ néng kāichē ma)?", "你可以开车吗 (nǐ kěyǐ kāichē ma)?"], answer: "你会开车吗 (nǐ huì kāichē ma)?" },
-                    { question: "To ask for permission, 'Can I sit here?', you should use:", options: ["我能坐这里吗 (wǒ néng zuò zhèlǐ ma)?", "我可以坐这里吗 (wǒ kěyǐ zuò zhèlǐ ma)?", "我会坐这里吗 (wǒ huì zuò zhèlǐ ma)?"], answer: "我可以坐这里吗 (wǒ kěyǐ zuò zhèlǐ ma)?" },
-                    { question: "'我今天很忙，不___去' (I'm busy today, I can't go). Fill in the blank.", options: ["会 (huì)", "可以 (kěyǐ)", "能 (néng)"], answer: "能 (néng)" }
-                ]
-            },
-            {
-                id: 7,
-                title: "Lesson 7: The Passive '被' (bèi) Sentence",
-                explanation: "The '被' (bèi) sentence is the passive voice, counterpart to the active '把' sentence. The structure is: Receiver + 被 + Agent + Verb + Other Element. It's often used for unfortunate events. For example, '我的钱包被偷了' (My wallet was stolen).",
-                vocabulary: [
-                    { pinyin: "bèi", character: "被", translation: "passive voice marker" },
-                    { pinyin: "qiánbāo", character: "钱包", translation: "wallet" },
-                    { pinyin: "tōu", character: "偷", translation: "to steal" },
-                    { pinyin: "pīpíng", character: "批评", translation: "to criticize" },
-                    { pinyin: "bēizi", character: "杯子", translation: "cup" },
-                    { pinyin: "dǎ pò le", character: "打破了", translation: "smashed" }
-                ],
-                sentenceGenerator: {
-                    parts: [
-                        { type: "Receiver", items: ["那个杯子 (nà ge bēizi)", "他 (tā)"] },
-                        { type: "Marker", items: ["被 (bèi)"] },
-                        { type: "Agent", items: ["弟弟 (dìdi)", "老师 (lǎoshī)"] },
-                        { type: "Action", items: ["打破了 (dǎ pò le)", "批评了 (pīpíng le)"] }
-                    ]
-                },
-                quiz: [
-                    { question: "How would you say 'My homework was eaten by the dog'?", options: ["狗被我的作业吃了 (gǒu bèi wǒ de zuòyè chī le)", "我的作业被狗吃了 (wǒ de zuòyè bèi gǒu chī le)", "我被狗吃作业了 (wǒ bèi gǒu chī zuòyè le)"], answer: "我的作业被狗吃了 (wǒ de zuòyè bèi gǒu chī le)" },
-                    { question: "The '被' (bèi) structure is often associated with:", options: ["Happy events", "Unfortunate or negative events", "Formal requests"], answer: "Unfortunate or negative events" },
-                    { question: "'The cake was eaten.' In Chinese, this can be expressed as:", options: ["蛋糕吃了 (dàngāo chī le)", "蛋糕被吃了 (dàngāo bèi chī le)", "吃了蛋糕 (chī le dàngāo)"], answer: "蛋糕被吃了 (dàngāo bèi chī le)" }
-                ]
-            },
-            {
-                id: 8,
-                title: "Lesson 8: Expressing Duration",
-                explanation: "To express the duration of an action, the structure is: Verb + (了) + Duration + (的) + Object. For example, '我学了一年的中文' (wǒ xué le yì nián de Zhōngwén) - I studied Chinese for one year. If there is no object, it's simpler: Verb + 了 + Duration.",
-                vocabulary: [
-                    { pinyin: "nián", character: "年", translation: "year" },
-                    { pinyin: "xiǎoshí", character: "小时", translation: "hour" },
-                    { pinyin: "fēnzhōng", character: "分钟", translation: "minute" },
-                    { pinyin: "děng", character: "等", translation: "to wait" },
-                    { pinyin: "zhù", character: "住", translation: "to live" }
-                ],
-                sentenceGenerator: {
-                    parts: [
-                        { type: "Subject", items: ["我 (wǒ)", "他 (tā)"] },
-                        { type: "Verb+Duration+Object", items: ["学了三年的中文 (xué le sān nián de Zhōngwén)", "等了二十分钟的朋友 (děng le èrshí fēnzhōng de péngyou)"] }
-                    ]
-                },
-                quiz: [
-                    { question: "How do you say 'I watched TV for two hours'?", options: ["我看了两个小时电视 (wǒ kàn le liǎng ge xiǎoshí diànshì)", "我看了电视两个小时 (wǒ kàn le diànshì liǎng ge xiǎoshí)", "我两个小时看了电视 (wǒ liǎng ge xiǎoshí kàn le diànshì)"], answer: "我看了两个小时电视 (wǒ kàn le liǎng ge xiǎoshí diànshì)" },
-                    { question: "'He lived in Beijing for five years.' Which is correct?", options: ["他在北京住了五年 (tā zài Běijīng zhù le wǔ nián)", "他住了五年在北京 (tā zhù le wǔ nián zài Běijīng)", "他住了北京五年 (tā zhù le Běijīng wǔ nián)"], answer: "他在北京住了五年 (tā zài Běijīng zhù le wǔ nián)" },
-                    { question: "'小时 (xiǎoshí)' means:", options: ["minute", "hour", "second"], answer: "hour" }
-                ]
-            },
-            {
-                id: 9,
-                title: "Lesson 9: 'If... then...' (如果...就...)",
-                explanation: "'如果...就...' (rúguǒ...jiù...) is the most common way to form conditional 'if...then...' sentences. The structure is: 如果 + Condition, (那/那么) + Subject + 就 + Result.",
-                vocabulary: [
-                    { pinyin: "rúguǒ", character: "如果", translation: "if" },
-                    { pinyin: "jiù", character: "就", translation: "then (connects condition and result)" },
-                    { pinyin: "yàoshi", character: "要是", translation: "if (more informal)" },
-                    { pinyin: "xià yǔ", character: "下雨", translation: "to rain" },
-                    { pinyin: "dài sǎn", character: "带伞", translation: "to bring an umbrella" }
-                ],
-                sentenceGenerator: {
-                    parts: [
-                        { type: "Condition", items: ["如果明天天气好 (rúguǒ míngtiān tiānqì hǎo)", "要是你不想去 (yàoshi nǐ bù xiǎng qù)"] },
-                        { type: "Result", items: ["我们就去公园 (wǒmen jiù qù gōngyuán)", "就在家休息吧 (jiù zài jiā xiūxi ba)"] }
-                    ]
-                },
-                quiz: [
-                    { question: "Translate: 'If you are tired, then go to sleep.'", options: ["如果你累了，就睡觉吧 (rúguǒ nǐ lèi le, jiù shuìjiào ba)", "就你累了，如果睡觉吧 (jiù nǐ lèi le, rúguǒ shuìjiào ba)", "如果你睡觉吧，就累了 (rúguǒ nǐ shuìjiào ba, jiù lèi le)"], answer: "如果你累了，就睡觉吧 (rúguǒ nǐ lèi le, jiù shuìjiào ba)" },
-                    { question: "In the '如果...就...' structure, where does '就' go?", options: ["Before the condition", "At the very end of the sentence", "Before the result/consequence"], answer: "Before the result/consequence" },
-                    { question: "'下雨 (xià yǔ)' means:", options: ["sunny", "windy", "to rain"], answer: "to rain" }
-                ]
-            },
-            {
-                id: 10,
-                title: "Lesson 10: Potential Complements (得/不)",
-                explanation: "To express whether an action can or cannot be achieved, we insert '得' (de) for positive potential or '不' (bù) for negative potential between a verb and its resultative/directional complement. E.g., '听得懂' (tīng de dǒng - can understand) vs. '听不懂' (tīng bu dǒng - can't understand).",
-                vocabulary: [
-                    { pinyin: "de", character: "得", translation: "potential complement particle (positive)" },
-                    { pinyin: "bù", character: "不", translation: "potential complement particle (negative)" },
-                    { pinyin: "chī de wán", character: "吃得完", translation: "can finish eating" },
-                    { pinyin: "chī bu wán", character: "吃不完", translation: "can't finish eating" },
-                    { pinyin: "kàn de jiàn", character: "看得见", translation: "can see" },
-                    { pinyin: "kàn bu jiàn", character: "看不见", translation: "can't see" }
-                ],
-                sentenceGenerator: {
-                    parts: [
-                        { type: "Context", items: ["菜太多了 (cài tài duō le)", "他坐得太远了 (tā zuò de tài yuǎn le)"] },
-                        { type: "Subject", items: ["我 (wǒ)", "我们 (wǒmen)"] },
-                        { type: "Potential", items: ["吃不完 (chī bu wán)", "看不见 (kàn bu jiàn)"] }
-                    ]
-                },
-                quiz: [
-                    { question: "'The homework is too difficult, I can't finish it.'", options: ["作业太难了，我做得完 (zuòyè tài nán le, wǒ zuò de wán)", "作业太难了，我做不完 (zuòyè tài nán le, wǒ zuò bu wán)", "作业太难了，我不做完 (zuòyè tài nán le, wǒ bù zuò wán)"], answer: "作业太难了，我做不完 (zuòyè tài nán le, wǒ zuò bu wán)" },
-                    { question: "What is the positive potential form of 'go in' (进去 jìnqu)?", options: ["进得去 (jìn de qù)", "进不去 (jìn bu qù)", "进去了 (jìnqù le)"], answer: "进得去 (jìn de qù)" },
-                    { question: "'我听不懂' (wǒ tīng bu dǒng) means:", options: ["I don't listen", "I don't want to listen", "I can't understand (what I'm listening to)"], answer: "I can't understand (what I'm listening to)" }
-                ]
-            }
-        ];
-
-        const lessonNav = document.getElementById('lesson-nav');
-        const lessonContent = document.getElementById('lesson-content');
-        let currentLessonId = 1;
-
-        function renderNav() {
-            lessonNav.innerHTML = '';
-            lessonsData.forEach(lesson => {
-                const button = document.createElement('button');
-                button.textContent = `Lesson ${lesson.id}`;
-                button.dataset.id = lesson.id;
-                if (lesson.id === currentLessonId) {
-                    button.classList.add('active');
-                }
-                button.addEventListener('click', () => {
-                    currentLessonId = lesson.id;
-                    renderLesson(currentLessonId);
-                    updateNav();
-                });
-                lessonNav.appendChild(button);
-            });
-        }
-        
-        function updateNav() {
-            const buttons = lessonNav.querySelectorAll('button');
-            buttons.forEach(btn => {
-                btn.classList.remove('active');
-                if (parseInt(btn.dataset.id) === currentLessonId) {
-                    btn.classList.add('active');
-                }
-            });
-        }
-        
-        function renderLesson(id) {
-            const lesson = lessonsData.find(l => l.id === id);
-            if (!lesson) return;
-
-            const vocabRows = lesson.vocabulary.map(word => `
-                <tr>
-                    <td>${word.character}</td>
-                    <td><span class="pinyin">${word.pinyin}</span></td>
-                    <td>${word.translation}</td>
-                </tr>
-            `).join('');
-
-            const sentenceGeneratorHTML = `
-                <div class="sentence-generator">
-                    <h3>Sentence Generator</h3>
-                    <p>Click the button to create a random sentence based on this lesson's grammar.</p>
-                    <button id="generate-sentence-btn">Generate Sentence</button>
-                    <div id="sentence-output" class="sentence-output"></div>
-                </div>
-            `;
-
-            const quizQuestions = lesson.quiz.map((q, index) => `
-                <div class="quiz-question">
-                    <p><strong>Question ${index + 1}:</strong> ${q.question}</p>
-                    <div class="quiz-options">
-                        ${q.options.map(opt => `
-                            <label>
-                                <input type="radio" name="q${index}" value="${opt}"> ${opt}
-                            </label>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
-
-            const quizHTML = `
-                <div class="quiz">
-                    <h3>Quiz</h3>
-                    <p>Test your knowledge from this lesson.</p>
-                    <form id="quiz-form">${quizQuestions}</form>
-                    <button id="submit-quiz-btn">Check Answers</button>
-                    <div id="quiz-results" class="quiz-results" style="display: none;"></div>
-                </div>
-            `;
-
-            lessonContent.innerHTML = `
-                <div class="lesson">
-                    <h2>${lesson.title}</h2>
-                    <div class="explanation"><p>${lesson.explanation}</p></div>
-                    <div class="vocabulary">
-                        <h3>Key Vocabulary</h3>
-                        <table class="vocab-table">
-                            <thead><tr><th>Character</th><th>Pinyin</th><th>Translation</th></tr></thead>
-                            <tbody>${vocabRows}</tbody>
-                        </table>
-                    </div>
-                    ${sentenceGeneratorHTML}
-                    ${quizHTML}
-                </div>
-            `;
-            
-            addEventListeners(lesson);
-        }
-
-        function addEventListeners(lesson) {
-            const generateBtn = document.getElementById('generate-sentence-btn');
-            const sentenceOutput = document.getElementById('sentence-output');
-            if (generateBtn) {
-                 generateBtn.addEventListener('click', () => {
-                    let sentence = [];
-                     lesson.sentenceGenerator.parts.forEach(part => {
-                        const randomIndex = Math.floor(Math.random() * part.items.length);
-                        sentence.push(part.items[randomIndex]);
-                    });
-                    sentenceOutput.textContent = sentence.join(' ');
-                });
-            }
-
-            const submitQuizBtn = document.getElementById('submit-quiz-btn');
-            const quizForm = document.getElementById('quiz-form');
-            const quizResults = document.getElementById('quiz-results');
-            if (submitQuizBtn) {
-                submitQuizBtn.addEventListener('click', () => {
-                    let score = 0;
-                    lesson.quiz.forEach((q, index) => {
-                        const formData = new FormData(quizForm);
-                        const userAnswer = formData.get(`q${index}`);
-                        if (userAnswer === q.answer) {
-                            score++;
-                        }
-                    });
-                    quizResults.textContent = `You scored ${score} out of ${lesson.quiz.length}!`;
-                    quizResults.style.display = 'block';
-                });
-            }
-        }
-        
-        // Initial Load
-        renderNav();
-        renderLesson(currentLessonId);
-
-    </script>
-
+<a class="lb-skip" href="#main">Skip to the practice</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="yun" viewBox="0 0 240 260"><path d="M106 176C104 200 111 214 107 246M107 246l19 4M107 246l-15 5M107 246l7 8" fill="none" stroke="#2a363b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 174c4 14 16 18 21 27-10 1-18 5-25 13" fill="none" stroke="#2a363b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 122C46 122 20 134 4 160c18-12 36-15 52-14C40 154 24 168 18 192c16-18 32-26 50-28-10 10-18 20-18 36 16-20 32-32 52-38Z" fill="#1d282d"/>
+<path d="M44 146c-8-18 6-34 24-31 3-19 28-27 42-13 11-10 30-8 40 6 18-4 32 14 24 30 2 18-14 30-30 24-10 14-32 16-44 4-14 10-34 4-36-10-12 2-20-4-20-10Z" fill="#fbfcfb" stroke="#1d282d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M62 158c4 12 24 16 36 6 14 12 34 10 43-5 14 5 27-3 28-18-10 12-24 14-34 8-10 12-28 12-37 2-12 8-26 10-36 7Z" fill="#b9c6c5"/>
+<path d="M64 140c2-20 32-24 38-6 4 14-14 22-20 11-3-8 7-13 11-7M118 128c8-8 22-4 24 7" fill="none" stroke="#1d282d" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M136 122C160 112 168 96 159 74 150 54 154 34 172 24l10 14C170 44 167 54 174 70 184 96 176 124 152 140 142 142 134 134 136 122Z" fill="#1d282d"/>
+<path d="M194 28l40 12c1 2 0 3-2 3l-39-2Z" fill="#8a7a4e" stroke="#1d282d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M165 34c-3-14 10-23 21-21 10 2 15 11 12 21-3 9-14 12-22 9-3-5-6-8-11-9Z" fill="#fbfcfb" stroke="#1d282d" stroke-width="4" stroke-linejoin="round"/><path d="M168 24c2-13 21-19 30-4-10-1-20 0-30 4Z" fill="#b3261e"/><circle cx="186" cy="29" r="3.8" fill="#1d282d"/><circle cx="187.4" cy="27.7" r="1.2" fill="#fff"/></symbol></svg>
+<header class="top"><div class="wrap"><div class="brand"><span class="seal" lang="zh-Hans" aria-hidden="true">墨</span><div><h1>Ink &amp; Tone</h1><p>Chinese grammar, one pattern at a time, with audio.</p></div></div><svg class="yun" viewBox="0 0 240 260" aria-hidden="true"><use href="#yun"/></svg></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<div id="app"><p>Loading the practice. If this message stays, the interactive part couldn’t load, but all 20 patterns are explained below.</p><noscript><p><b>The practice needs JavaScript.</b> You can still read all 20 patterns below.</p></noscript></div>
+<section class="guide" aria-label="About the patterns">
+<h2>How to practise Chinese grammar so it sticks</h2>
+<p>Reading a rule is easy. Using it in your own sentence next week is the hard part. Three things help: hearing a real sentence, building one yourself, and meeting it again a few days later. That is what the practice above does. Each pattern has seven examples with pinyin, a word-by-word translation, the mistake people make most, and the pattern it gets confused with.</p>
+<p>Start with one pattern, and leave a day or two before the next. Your progress is saved in this browser. There is no account.</p>
+<p><b>Please note:</b> these lessons have not yet been reviewed by a fluent Chinese teacher. If you spot a mistake or something no one would really say, please <a href="https://larrybattle.me/#write">report it here</a>.</p>
+<h2 id="patterns-1">Level 1: ten everyday patterns</h2>
+<ol class="plist">
+<li><h3><a href="#lesson-1"><span lang="zh-Hans" class="zh">会</span>, <span lang="zh-Hans" class="zh">能</span> and <span lang="zh-Hans" class="zh">可以</span>: three kinds of “can”</a></h3><p>Chinese picks the word for “can” by the reason: <span lang="zh-Hans" class="zh">会</span> for a skill you learned, <span lang="zh-Hans" class="zh">能</span> when your situation or ability allows it, <span lang="zh-Hans" class="zh">可以</span> for permission.</p><p><span class="eg zh" lang="zh-Hans">我会说一点儿中文。</span> <span lang="zh-Latn-pinyin">Wǒ huì shuō yìdiǎnr Zhōngwén.</span><br>I can speak a little Chinese.</p></li>
+<li><h3><a href="#lesson-2"><span lang="zh-Hans" class="zh">比</span>: saying one thing is more than another</a></h3><p>Name the winner first: A <span lang="zh-Hans" class="zh">比</span> B + adjective. If you say how much more, put it after the adjective.</p><p><span class="eg zh" lang="zh-Hans">今天比昨天冷。</span> <span lang="zh-Latn-pinyin">Jīntiān bǐ zuótiān lěng.</span><br>Today is colder than yesterday.</p></li>
+<li><h3><a href="#lesson-3"><span lang="zh-Hans" class="zh">了</span> after a verb: it got done</a></h3><p><span lang="zh-Hans" class="zh">了</span> right after a verb says the action got done. It isn’t a past tense: it can even describe something finished in the future.</p><p><span class="eg zh" lang="zh-Hans">我买了两张票。</span> <span lang="zh-Latn-pinyin">Wǒ mǎi le liǎng zhāng piào.</span><br>I bought two tickets.</p></li>
+<li><h3><a href="#lesson-4">How long: <span lang="zh-Hans" class="zh">等了二十分钟</span></a></h3><p>How long goes after the verb. When it happened goes before the verb.</p><p><span class="eg zh" lang="zh-Hans">我等了二十分钟。</span> <span lang="zh-Latn-pinyin">Wǒ děng le èrshí fēnzhōng.</span><br>I waited for twenty minutes.</p></li>
+<li><h3><a href="#lesson-5"><span lang="zh-Hans" class="zh">如果…就…</span>: if this, then that</a></h3><p><span lang="zh-Hans" class="zh">如果</span> opens the condition. <span lang="zh-Hans" class="zh">就</span> marks the result and sits right before its verb, after the subject.</p><p><span class="eg zh" lang="zh-Hans">如果明天下雨，我们就不去爬山了。</span> <span lang="zh-Latn-pinyin">Rúguǒ míngtiān xià yǔ, wǒmen jiù bú qù páshān le.</span><br>If it rains tomorrow, we won’t go hiking.</p></li>
+<li><h3><a href="#lesson-6"><span lang="zh-Hans" class="zh">找到</span>, <span lang="zh-Hans" class="zh">听懂</span>, <span lang="zh-Hans" class="zh">写完</span>: what came of the action</a></h3><p>The first word is the action and the second is what came of it. <span lang="zh-Hans" class="zh">找</span> is to look for. <span lang="zh-Hans" class="zh">找到</span> is to find.</p><p><span class="eg zh" lang="zh-Hans">我找到钥匙了！</span> <span lang="zh-Latn-pinyin">Wǒ zhǎodào yàoshi le!</span><br>I found the keys!</p></li>
+<li><h3><a href="#lesson-7"><span lang="zh-Hans" class="zh">进来</span> or <span lang="zh-Hans" class="zh">进去</span>: toward me or away from me</a></h3><p><span lang="zh-Hans" class="zh">来</span> means toward the speaker and <span lang="zh-Hans" class="zh">去</span> means away. Before you choose, work out where the speaker is standing.</p><p><span class="eg zh" lang="zh-Hans">外面很冷，快进来吧。</span> <span lang="zh-Latn-pinyin">Wàimiàn hěn lěng, kuài jìnlái ba.</span><br>It’s cold out there. Come on in.</p></li>
+<li><h3><a href="#lesson-8"><span lang="zh-Hans" class="zh">看得懂</span>, <span lang="zh-Hans" class="zh">看不懂</span>: can the result be reached?</a></h3><p>Take a verb and its result, such as <span lang="zh-Hans" class="zh">看懂</span>, and put <span lang="zh-Hans" class="zh">得</span> in the middle for “can manage it” or <span lang="zh-Hans" class="zh">不</span> for “can’t”.</p><p><span class="eg zh" lang="zh-Hans">菜太多了，我们吃不完。</span> <span lang="zh-Latn-pinyin">Cài tài duō le, wǒmen chī bu wán.</span><br>There’s too much food. We can’t finish it.</p></li>
+<li><h3><a href="#lesson-9"><span lang="zh-Hans" class="zh">把</span>: what you did with it</a></h3><p><span lang="zh-Hans" class="zh">把</span> brings a particular thing forward. Then you say what you did to it and how it ended up. The verb is never left bare.</p><p><span class="eg zh" lang="zh-Hans">请把门关上。</span> <span lang="zh-Latn-pinyin">Qǐng bǎ mén guānshàng.</span><br>Please close the door.</p></li>
+<li><h3><a href="#lesson-10"><span lang="zh-Hans" class="zh">被</span>: what happened to it</a></h3><p><span lang="zh-Hans" class="zh">被</span> puts the one affected first. The doer comes right after <span lang="zh-Hans" class="zh">被</span>, or is left out.</p><p><span class="eg zh" lang="zh-Hans">我的自行车被偷了。</span> <span lang="zh-Latn-pinyin">Wǒ de zìxíngchē bèi tōu le.</span><br>My bike was stolen.</p></li>
+</ol>
+<h2 id="patterns-2">Level 2: finer points, formal Chinese and idioms</h2>
+<ol class="plist">
+<li><h3><a href="#lesson-11"><span lang="zh-Hans" class="zh">过</span> or <span lang="zh-Hans" class="zh">了</span>: been there, or went there</a></h3><p><span lang="zh-Hans" class="zh">过</span> after a verb says you have had the experience at some point. <span lang="zh-Hans" class="zh">了</span> reports one event getting done.</p><p><span class="eg zh" lang="zh-Hans">我从来没吃过榴莲。</span> <span lang="zh-Latn-pinyin">Wǒ cónglái méi chīguo liúlián.</span><br>I’ve never eaten durian.</p></li>
+<li><h3><a href="#lesson-12"><span lang="zh-Hans" class="zh">不但…而且…</span>: not only, but also</a></h3><p><span lang="zh-Hans" class="zh">不但</span> introduces the first point and <span lang="zh-Hans" class="zh">而且</span> adds one that goes further in the same direction.</p><p><span class="eg zh" lang="zh-Hans">这家餐厅不但好吃，而且很便宜。</span> <span lang="zh-Latn-pinyin">Zhè jiā cāntīng búdàn hǎochī, érqiě hěn piányi.</span><br>This restaurant is not only good but also cheap.</p></li>
+<li><h3><a href="#lesson-13"><span lang="zh-Hans" class="zh">连…都…</span> and <span lang="zh-Hans" class="zh">甚至</span>: even</a></h3><p><span lang="zh-Hans" class="zh">连</span> picks out the most surprising example, and <span lang="zh-Hans" class="zh">都</span> or <span lang="zh-Hans" class="zh">也</span> must follow it. <span lang="zh-Hans" class="zh">甚至</span> adds a surprising step to what you just said.</p><p><span class="eg zh" lang="zh-Hans">他忙得连饭都没吃。</span> <span lang="zh-Latn-pinyin">Tā máng de lián fàn dōu méi chī.</span><br>He was so busy he didn’t even eat.</p></li>
+<li><h3><a href="#lesson-14"><span lang="zh-Hans" class="zh">不管…都…</span>: no matter what</a></h3><p>After <span lang="zh-Hans" class="zh">不管</span> leave the question open: what, how, who, or “A or not A”. Then <span lang="zh-Hans" class="zh">都</span> gives the result that stays the same.</p><p><span class="eg zh" lang="zh-Hans">不管多忙，我都会回你的信息。</span> <span lang="zh-Latn-pinyin">Bùguǎn duō máng, wǒ dōu huì huí nǐ de xìnxī.</span><br>However busy I am, I’ll answer your messages.</p></li>
+<li><h3><a href="#lesson-15"><span lang="zh-Hans" class="zh">买不起</span>, <span lang="zh-Hans" class="zh">拿不动</span>, <span lang="zh-Hans" class="zh">去不了</span>: what stops you</a></h3><p>The last piece names what stops you: <span lang="zh-Hans" class="zh">起</span> is money, <span lang="zh-Hans" class="zh">动</span> is strength, and <span lang="zh-Hans" class="zh">了</span> (liǎo) is circumstances in general.</p><p><span class="eg zh" lang="zh-Hans">这个箱子太重了，我拿不动。</span> <span lang="zh-Latn-pinyin">Zhège xiāngzi tài zhòng le, wǒ ná bu dòng.</span><br>This suitcase is too heavy for me to carry.</p></li>
+<li><h3><a href="#lesson-16"><span lang="zh-Hans" class="zh">以便</span> and <span lang="zh-Hans" class="zh">以…为…</span>: <span lang="zh-Hans" class="zh">以</span> in notices and at work</a></h3><p><span lang="zh-Hans" class="zh">以</span> is a formal “take” or “with”. <span lang="zh-Hans" class="zh">以</span> A <span lang="zh-Hans" class="zh">为</span> B takes A as B, and <span lang="zh-Hans" class="zh">以便</span> means “so that it’s easier to…”.</p><p><span class="eg zh" lang="zh-Hans">请留下电话，以便我们联系您。</span> <span lang="zh-Latn-pinyin">Qǐng liúxià diànhuà, yǐbiàn wǒmen liánxì nín.</span><br>Please leave your phone number so that we can contact you.</p></li>
+<li><h3><a href="#lesson-17"><span lang="zh-Hans" class="zh">为…所…</span>: <span lang="zh-Hans" class="zh">被</span> in formal writing</a></h3><p><span lang="zh-Hans" class="zh">为</span> A <span lang="zh-Hans" class="zh">所</span> + verb means the same as <span lang="zh-Hans" class="zh">被</span> A + verb. Learn to recognise it when you read, and keep using <span lang="zh-Hans" class="zh">被</span> when you speak.</p><p><span class="eg zh" lang="zh-Hans">我们都为她的精神所感动。</span> <span lang="zh-Latn-pinyin">Wǒmen dōu wéi tā de jīngshén suǒ gǎndòng.</span><br>We were all moved by her spirit.</p></li>
+<li><h3><a href="#lesson-18"><span lang="zh-Hans" class="zh">之</span>: the old <span lang="zh-Hans" class="zh">的</span> that is still at work</a></h3><p><span lang="zh-Hans" class="zh">之</span> is an older <span lang="zh-Hans" class="zh">的</span>. You can’t swap it in freely. Learn it in the places where it stayed: fractions, <span lang="zh-Hans" class="zh">之前</span>, <span lang="zh-Hans" class="zh">之后</span>, <span lang="zh-Hans" class="zh">之间</span> and <span lang="zh-Hans" class="zh">之一</span>.</p><p><span class="eg zh" lang="zh-Hans">睡觉之前别看手机。</span> <span lang="zh-Latn-pinyin">Shuìjiào zhīqián bié kàn shǒujī.</span><br>Don’t look at your phone before bed.</p></li>
+<li><h3><a href="#lesson-19">Four idioms about getting things done</a></h3><p>A <span lang="zh-Hans" class="zh">成语</span> is a ready-made phrase of four characters. Learn each one with the kind of sentence it lives in, not only its meaning.</p><p><span class="eg zh" lang="zh-Hans">骑车上班又省钱又健康，真是一举两得。</span> <span lang="zh-Latn-pinyin">Qí chē shàngbān yòu shěng qián yòu jiànkāng, zhēn shì yì jǔ liǎng dé.</span><br>Cycling to work saves money and keeps you healthy. Two birds with one stone.</p></li>
+<li><h3><a href="#lesson-20">Four idioms about people and situations</a></h3><p>Many idioms carry a judgement. Before you use one, know whether it is praise, criticism or neither.</p><p><span class="eg zh" lang="zh-Hans">机会不会自己来，别守株待兔。</span> <span lang="zh-Latn-pinyin">Jīhuì bú huì zìjǐ lái, bié shǒu zhū dài tù.</span><br>Chances won’t come to you. Don’t just sit and wait.</p></li>
+</ol>
+<h2>Common questions</h2>
+<h3>What is the basic Chinese sentence structure?</h3>
+<p>Like English, it is subject, verb, object. The big difference is that time and place usually go before the verb: subject + time + place + verb + object. <span lang="zh-Hans" class="zh">我明天在家吃饭。</span> <span lang="zh-Latn-pinyin">Wǒ míngtiān zài jiā chī fàn.</span> Word for word that is “I tomorrow at home eat”, or “I’m eating at home tomorrow.” Verbs never change their form, and adding <span lang="zh-Hans" class="zh">吗</span> to the end turns a statement into a yes or no question. <a href="#lesson-4">How long</a> something takes is the main exception: it goes after the verb.</p>
+<h3>How do you use <span lang="zh-Hans" class="zh">了</span>? Is it the past tense?</h3>
+<p>It is not a past tense. <span lang="zh-Hans" class="zh">了</span> after a verb says the action gets done, whenever that is. <span lang="zh-Hans" class="zh">下了课，我们去喝奶茶</span> is about later today. And plenty of past sentences have no <span lang="zh-Hans" class="zh">了</span>: habits, states, and anything with <span lang="zh-Hans" class="zh">没</span>.</p>
+<h3>When do you use <span lang="zh-Hans" class="zh">把</span> instead of plain word order?</h3>
+<p>Use <span lang="zh-Hans" class="zh">把</span> when you have a particular thing in mind and want to say what happens to it: where it goes, who gets it, or how it ends up. If you only want to say what someone did, plain order is fine.</p>
+</section>
+</main>
+<footer class="wrap"><p class="lb-creator">Made by <a href="https://larrybattle.me">Larry Battle, Software Engineer</a>. Want to know more, or work together? Get in touch there. <a href="../../privacy.html">Privacy</a></p><p class="lb-small">Chinese type: Noto Serif SC by Google, under the <a href="fonts/OFL.txt">SIL Open Font License</a>. Stroke shapes and order: Make Me a Hanzi, by way of hanzi-writer-data, from fonts by Arphic Technology, under the <a href="strokes/ARPHICPL.TXT">Arphic Public License</a> (<a href="strokes/NOTICE.txt">details</a>).</p></footer>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { preferredVoice } from '../../shared/voice-picker.js';
 // All app state and every action on it. Screens and views only read from here and call these functions.
 //   D  saved in this browser (tasks, choices, history)
 //   S  this visit only (current tab, clock, toast)
@@ -178,7 +179,9 @@ export function resetData(what) {
 export const canSpeak = 'speechSynthesis' in window;
 export function say(text, always) {
   if (!canSpeak || !(always || D.voice)) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = .95; speechSynthesis.speak(u); } catch {}
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); const voice = preferredVoice(speechSynthesis.getVoices());
+    if (voice) { u.voice = voice; u.lang = voice.lang; }
+    u.rate = .95; speechSynthesis.speak(u); } catch {}
 }
 export const hush = () => { try { speechSynthesis.cancel(); } catch {} };
 

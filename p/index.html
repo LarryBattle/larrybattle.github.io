@@ -1,277 +1,89 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Family toolbox · Larry Battle</title>
-  <meta name="description" content="Search Larry Battle’s family tools for math and language practice, games, planning, meals and workouts.">
-  <style>
-    * { box-sizing: border-box }
-    body { margin:0; background:#f6f7fb; color:#18223c; font:16px/1.5 system-ui,sans-serif }
-    main { width:min(1060px,92%); margin:48px auto }
-    header, nav, .toolbar, .summary, .title, button, label { display:flex; align-items:center; gap:10px }
-    header, .summary { justify-content:space-between }
-    header { margin-bottom:28px }
-    h1 { font-size:clamp(32px,5vw,46px); letter-spacing:-.05em; line-height:1.15; margin:0 0 8px }
-    p { margin:0; color:#56627a }
-    .brand, th { font-weight:700; font-size:12px; letter-spacing:.1em; text-transform:uppercase }
-    .brand { color:#5144bd; margin-bottom:12px; display:inline-block; text-decoration:none }
-    .brand:hover { text-decoration:underline }
-    button, input, select { font:inherit; color:inherit; background:white; border:1px solid #d6dbe7; border-radius:10px }
-    button, select { cursor:pointer; padding:10px 14px; font-size:14px; font-weight:600 }
-    button:hover, select:hover { border-color:#584aca }
-    :focus-visible { outline:3px solid #7162de; outline-offset:3px }
-    label { flex:1; position:relative; min-width:0 }
-    label svg { position:absolute; left:16px; color:#596681 }
-    input { width:100%; padding:14px 16px 14px 48px }
-    select { height:54px }
-    nav { margin:16px 0 26px; flex-wrap:wrap; gap:8px }
-    nav button { border-radius:30px; padding:8px 14px; gap:8px }
-    nav span { font-weight:400; opacity:.82 }
-    [aria-pressed=true] { background:#5144bd; border-color:#5144bd; color:white }
-    .summary { font-size:14px; margin-bottom:10px; color:#56627a }
-    #reset { padding:3px; border:0; background:none; color:#5144bd }
-    [hidden] { display:none }
-    section { background:white; border:1px solid #dfe3ee; border-radius:16px; overflow:hidden; box-shadow:0 5px 20px #27336206 }
-    table { width:100%; border-collapse:collapse; text-align:left }
-    th { background:#edf0f7; color:#51607a; padding:13px 20px }
-    th:first-child { width:32% }
-    th:last-child { width:18% }
-    td { border-top:1px solid #e7eaf2; padding:18px 20px; font-size:15px; color:#505d75 }
-    tr { position:relative }
-    tbody tr:hover, tr:focus-within { background:#f6f5ff }
-    .title { font-weight:650; color:#192342; text-decoration:none; font-size:16px; gap:14px }
-    .title::after { content:""; position:absolute; inset:0 }
-    tr:hover .title { color:#5144bd }
-    .icon, .badge { color:var(--ink); background:var(--tint); font-weight:650; display:inline-grid; place-items:center }
-    .icon { width:40px; height:40px; flex:none; border-radius:12px; font-size:18px }
-    .badge { padding:4px 10px; font-size:13px; border-radius:7px }
-    td:last-child { white-space:nowrap }
-    td:last-child::after { content:"→"; float:right; color:#687592; margin-left:14px; font-size:18px }
-    #message { text-align:center; padding:46px 16px }
-    #message button { margin:14px auto 0 }
-    footer { margin-top:20px; font-size:13px; color:#626e85 }
-    @media(max-width:760px) {
-      main { margin:26px auto }
-      header svg { display:none }
-      .toolbar { flex-wrap:wrap }
-      label { flex-basis:100% }
-      select { height:40px; padding:6px 10px }
-      nav { margin:12px 0 18px }
-      nav button { padding:7px 11px }
-      thead { position:absolute; clip-path:inset(100%) }
-      table,tbody,td { display:block }
-      tr { display:flex; flex-direction:column; padding:16px 36px 16px 66px; gap:6px; border-top:1px solid #e7eaf2 }
-      tbody tr:first-child { border:0 }
-      td { padding:0; border:0 }
-      .icon { position:absolute; top:16px; left:14px }
-      td:last-child::after { position:absolute; top:14px; right:14px }
-      .badge { font-size:12px; padding:2px 7px }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family toolbox: 16 free learning and planning apps</title>
+<meta name="description" content="Sixteen free tools for math, spelling, languages, planning, meals and workouts. No sign-up, and what you save stays in your browser.">
+<link rel="canonical" href="https://larrybattle.me/p/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f7c948">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Family toolbox: 16 free learning and planning apps">
+<meta property="og:description" content="Sixteen free tools for math, spelling, languages, planning, meals and workouts. No sign-up, and what you save stays in your browser.">
+<meta property="og:url" content="https://larrybattle.me/p/">
+<meta property="og:image" content="https://larrybattle.me/p/covers/og.png">
+<meta property="og:image:alt" content="Covers of the apps in the family toolbox">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7c948'/%3E%3Cpath d='M6 13h20v12H6zm6 0V9h8v4' fill='none' stroke='%2317202b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap"></noscript>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="toolbox.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Family toolbox", "url": "https://larrybattle.me/p/", "author": {"@type": "Person", "name": "Larry Battle", "url": "https://larrybattle.me"}, "mainEntity": {"@type": "ItemList", "numberOfItems": 16, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sum Dojo", "url": "https://larrybattle.me/p/math/"}, {"@type": "ListItem", "position": 2, "name": "Charlie's Fraction Bakery", "url": "https://larrybattle.me/p/fractions2/"}, {"@type": "ListItem", "position": 3, "name": "Penny Lane Shop", "url": "https://larrybattle.me/p/cash/"}, {"@type": "ListItem", "position": 4, "name": "Clocktower Station", "url": "https://larrybattle.me/p/clock/"}, {"@type": "ListItem", "position": 5, "name": "Spellbound", "url": "https://larrybattle.me/p/spell/"}, {"@type": "ListItem", "position": 6, "name": "Tense Travelers", "url": "https://larrybattle.me/p/verbs/"}, {"@type": "ListItem", "position": 7, "name": "Ink & Tone", "url": "https://larrybattle.me/p/learn_chinese/"}, {"@type": "ListItem", "position": 8, "name": "Say It Live", "url": "https://larrybattle.me/p/speak/"}, {"@type": "ListItem", "position": 9, "name": "Lantern Stories", "url": "https://larrybattle.me/p/stories/"}, {"@type": "ListItem", "position": 10, "name": "My Daily Checklist", "url": "https://larrybattle.me/p/daily-tasks/"}, {"@type": "ListItem", "position": 11, "name": "Month Board", "url": "https://larrybattle.me/p/schedule/"}, {"@type": "ListItem", "position": 12, "name": "Full Bowl", "url": "https://larrybattle.me/p/meals/"}, {"@type": "ListItem", "position": 13, "name": "Iron Hangar", "url": "https://larrybattle.me/p/weights/"}, {"@type": "ListItem", "position": 14, "name": "Clean Copy", "url": "https://larrybattle.me/p/resume_builder/"}, {"@type": "ListItem", "position": 15, "name": "Lantern Pairs", "url": "https://larrybattle.me/p/memory/"}, {"@type": "ListItem", "position": 16, "name": "Slightly Richer", "url": "https://larrybattle.me/p/game_show/"}]}}</script>
+<script defer src="../js/ads/consent.js"></script>
 </head>
 <body>
-<main>
-  <header>
-    <div>
-      <a class="brand" href="../">← Larry Battle</a>
-      <h1>Family toolbox</h1>
-      <p>Tools for learning, playing and planning your day.</p>
-    </div>
-    <svg aria-hidden="true" width="210" height="128" viewBox="0 0 210 128">
-      <ellipse cx="109" cy="116" rx="88" ry="6" fill="#e4e5f4"/>
-      <g stroke="#282653" stroke-width="3" stroke-linejoin="round">
-        <path fill="#9387ff" d="M41 53h46l10 12h75v48H41z"/>
-        <g transform="rotate(-18 75 68)">
-          <rect x="54" y="15" width="34" height="78" rx="4" fill="#ffc35f"/>
-          <path d="M54 27h16m-16 10h9m-9 10h16m-16 10h9" fill="none"/>
-        </g>
-        <rect x="93" y="22" width="57" height="68" rx="7" fill="#fff" transform="rotate(8 121 56)"/>
-        <path d="M106 38l31 4m-33 7 25 3" fill="none"/>
-        <path fill="#65d7bc" d="M140 72l23-48 13-8 1 16-23 48z"/>
-        <path fill="#6759da" d="M30 60h62l10 10h80l-10 39q-1 6-8 6H48q-6 0-8-6z"/>
-        <path stroke="white" d="M94 90h23m-11-11v22" stroke-width="5"/>
-        <path stroke="#6759da" d="M19 26v16m-8-8h16m165 5v12m-6-6h12"/>
-      </g>
-    </svg>
-  </header>
-  <div class="toolbar">
-    <label>
-      <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
-      <input type="search" aria-label="Search tools" placeholder="Search tools, topics or skills…" disabled>
-    </label>
-    <select aria-label="Sort tools" disabled>
-      <option value="name">Name A–Z</option>
-      <option value="reverse">Name Z–A</option>
-      <option value="category">Category</option>
-    </select>
-  </div>
-  <nav aria-label="Filter by category"></nav>
-  <div class="summary">
-    <span role="status"></span>
-    <button id="reset" hidden>Clear filters</button>
-  </div>
-  <section>
-    <table aria-label="Family tools" hidden>
-      <thead><tr><th>Tool</th><th>What you can do</th><th>Category</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <div id="message">Loading tools…</div>
-  </section>
-  <footer></footer>
+<a class="lb-skip" href="#main">Skip to the apps</a>
+<header class="top">
+<a href="../index.html">Larry Battle</a>
+<h1>Family toolbox</h1>
+<p>Sixteen free apps for learning, planning and playing. No sign-up. What you save stays in your browser.</p>
+<label class="find" hidden>Find an app<input type="search" id="find" placeholder="Try “spelling” or “gym”" autocomplete="off"></label>
+</header>
+<main id="main">
+<p id="count" role="status"></p>
+<section id="yours" aria-labelledby="h-yours" hidden><h2 id="h-yours">Pick up where you left off</h2><ul></ul></section>
+<section id="learn" aria-labelledby="h-learn">
+<h2 id="h-learn">Learn</h2>
+<p class="sub">Short practice that remembers what was hard.</p>
+<ul class="grid">
+<li data-app="math" data-k="addition subtraction multiplication times tables division borrowing carrying perimeter area algebra 2nd 3rd 4th 5th grade check-up quiz"><a href="./math/"><img src="covers/math.webp" width="600" height="315" alt=""><h3>Sum Dojo</h3></a><p>Ten math questions a day, chosen from what your child finds hard. Every miss shows the working.</p><p class="when">Grades 1–5</p></li>
+<li data-app="fractions2" data-k="fraction numerator denominator mixed improper pizza chocolate equivalent recipe"><a href="./fractions2/"><img src="covers/fractions2.webp" width="600" height="315" alt=""><h3>Charlie&#x27;s Fraction Bakery</h3></a><p>See why fractions are equal by cutting, sharing and filling bakery orders.</p><p class="when">Ages 7–11</p></li>
+<li data-app="cash" data-k="money dollars cents bills euro pound change"><a href="./cash/"><img src="covers/cash.webp" width="600" height="315" alt=""><h3>Penny Lane Shop</h3></a><p>Count coins and give change until it feels easy in a real shop.</p><p class="when">Ages 5–9</p></li>
+<li data-app="clock" data-k="time hours minutes analog date calendar elapsed"><a href="./clock/"><img src="covers/clock.webp" width="600" height="315" alt="" loading="lazy"><h3>Clocktower Station</h3></a><p>Learn to read a clock by moving the hands yourself.</p><p class="when">Ages 5–9</p></li>
+<li data-app="spell" data-k="spelling dictation phonics vowels letters words test"><a href="./spell/"><img src="covers/spell.webp" width="600" height="315" alt="" loading="lazy"><h3>Spellbound</h3></a><p>Paste this week&#x27;s word list, hear each word and be ready by test day.</p><p class="when">School lists</p></li>
+<li data-app="verbs" data-k="grammar tense irregular past participle english"><a href="./verbs/"><img src="covers/verbs.webp" width="600" height="315" alt="" loading="lazy"><h3>Tense Travelers</h3></a><p>Is it sank or sunk? Look up any verb and practice the ones you mix up.</p><p class="when">English learners</p></li>
+<li data-app="learn_chinese" data-k="chinese mandarin grammar pinyin lessons hanzi"><a href="./learn_chinese/"><img src="covers/learn_chinese.webp" width="600" height="315" alt="" loading="lazy"><h3>Ink &amp; Tone</h3></a><p>Learn 20 Mandarin patterns with clear examples, audio and a short daily review.</p><p class="when">Knows basic Mandarin</p></li>
+<li data-app="speak" data-k="speech pronunciation spanish chinese japanese korean vietnamese voice microphone"><a href="./speak/"><img src="covers/speak.webp" width="600" height="315" alt="" loading="lazy"><h3>Say It Live</h3></a><p>Say everyday phrases aloud and see which words came through.</p><p class="when">Language learners</p></li>
+<li data-app="stories" data-k="reading story book kids sentence focus vocabulary"><a href="./stories/"><img src="covers/stories.webp" width="600" height="315" alt="" loading="lazy"><h3>Lantern Stories</h3></a><p>Read two illustrated stories one sentence at a time, or have them read to you.</p><p class="when">Ages 7–11</p></li>
+</ul>
+</section>
+<section id="plan" aria-labelledby="h-plan">
+<h2 id="h-plan">Plan</h2>
+<p class="sub">Decide it once, then get on with your week.</p>
+<ul class="grid">
+<li data-app="daily-tasks" data-k="chores habits todo routine tasks"><a href="./daily-tasks/"><img src="covers/daily-tasks.webp" width="600" height="315" alt="" loading="lazy"><h3>My Daily Checklist</h3></a><p>Build a routine and tick it off each day.</p><p class="when">Every day</p></li>
+<li data-app="schedule" data-k="calendar dates monthly todo markdown ics repeat shift availability"><a href="./schedule/"><img src="covers/schedule.webp" width="600" height="315" alt="" loading="lazy"><h3>Month Board</h3></a><p>Pick the dates, name them and send them to any calendar.</p><p class="when">Weekly planning</p></li>
+<li data-app="meals" data-k="food meal plan bulking recipes shopping grocery protein vegetarian"><a href="./meals/"><img src="covers/meals.webp" width="600" height="315" alt="" loading="lazy"><h3>Full Bowl</h3></a><p>Get a week of filling meals and one shopping list, and swap what you do not like.</p><p class="when">Weekly</p></li>
+<li data-app="weights" data-k="workout push pull legs strength exercise gym tracker"><a href="./weights/"><img src="covers/weights.webp" width="600" height="315" alt="" loading="lazy"><h3>Iron Hangar</h3></a><p>See what you lifted last time and what to try today.</p><p class="when">Gym days</p></li>
+<li data-app="resume_builder" data-k="resume cv career job pdf"><a href="./resume_builder/"><img src="covers/resume_builder.webp" width="600" height="315" alt="" loading="lazy"><h3>Clean Copy</h3></a><p>Write a clean résumé and print it to PDF, with no sign-up or watermark.</p><p class="when">When you need it</p></li>
+</ul>
+</section>
+<section id="play" aria-labelledby="h-play">
+<h2 id="h-play">Play</h2>
+<p class="sub">Quick games, alone or with a room full of people.</p>
+<ul class="grid">
+<li data-app="memory" data-k="cards pairs concentration digit span brain working memory"><a href="./memory/"><img src="covers/memory.webp" width="600" height="315" alt="" loading="lazy"><h3>Lantern Pairs</h3></a><p>A new matching board every day, plus digit recall. It takes about three minutes.</p><p class="when">Every day</p></li>
+<li data-app="game_show" data-k="trivia quiz questions teams classroom"><a href="./game_show/"><img src="covers/game_show.webp" width="600" height="315" alt="" loading="lazy"><h3>Slightly Richer</h3></a><p>Host a quiz for your class or family with your own questions.</p><p class="when">Game nights</p></li>
+</ul>
+</section>
+<section id="moved" aria-labelledby="h-moved">
+<h2 id="h-moved">Looking for an older app?</h2>
+<p class="sub">Some apps were combined. Old links still work.</p>
+<ul>
+<li>2nd Grade Math Quiz, Times Tables, Division Practice, Subtraction with Borrowing, Perry’s Perimeter Path, 5th Grade Math Check-Up → <a href="./math/">Sum Dojo</a></li>
+<li>Advanced Chinese → <a href="./learn_chinese/">Ink &amp; Tone</a></li>
+<li>Pronunciation Quiz → <a href="./speak/">Say It Live</a></li>
+<li>Verb Tense Practice, Verb Reference → <a href="./verbs/">Tense Travelers</a></li>
+<li>Reverse Digit Span → <a href="./memory/">Lantern Pairs</a></li>
+<li>Monthly To-Do List → <a href="./schedule/">Month Board</a></li>
+</ul>
+</section>
 </main>
-<script>
-  // projects.json is generated. Keep editorial details keyed by folder here.
-  // Each entry contains a symbol, display name, description and search aliases.
-  const groups = {
-    Math: {
-      '2nd_math': ['±', 'Elementary Math Quiz', 'Choose a difficulty and try a quiz with or without a timer.', '2nd 3rd second third grade arithmetic'],
-      borrowing: ['−', 'Subtraction with Borrowing', 'Work through subtraction one column at a time.', 'regrouping tutorial'],
-      cash: ['$', 'Counting Money', 'Count cash or make a target amount with coins and bills.', 'dollars cents change'],
-      clock: ['◷', 'Read the Clock', 'Tell time on a random analog clock with adjustable minute intervals.', 'hours hands'],
-      div: ['÷', 'Division Practice', 'Find the quotient and remainder and track your score.', 'divide'],
-      fractions2: ['½', 'Fraction Bake-Off', 'Build fractions to match Charlie’s bakery orders.', 'baking numerator denominator game'],
-      math: ['x', 'Mixed Math Quiz', 'Practice arithmetic, comparisons, clocks and basic algebra.', 'addition subtraction time equations functions'],
-      multiply: ['×', 'Times Tables', 'Study multiplication by row or take a quiz up to 15 × 15.', 'products'],
-      perimeter: ['▱', 'Perry’s Perimeter Path', 'Help Perry the ant measure the distance around shapes.', 'geometry length'],
-      pre_5th_grade_math: ['5', '5th Grade Math Check-Up', 'Take a 10-question quiz before or after fifth grade.', 'review assessment']
-    },
-    Language: {
-      learn_chinese: ['中', 'Intermediate Chinese', 'Learn to express completed actions, direction and results.', 'mandarin lessons grammar complements'],
-      learn_chinese_2: ['文', 'Advanced Chinese', 'Study conjunctions, potential complements and formal structures.', 'mandarin grammar lessons'],
-      speak: ['Aa', 'Speech Recognition', 'Say preset phrases and see what the microphone picks up.', 'voice english spanish chinese japanese korean'],
-      speak2: ['♪', 'Pronunciation Quiz', 'Choose a language and practice saying quiz phrases aloud.', 'speech english spanish chinese japanese korean'],
-      spell: ['Ab', 'Spelling Drill', 'Listen to words and practice spelling your own list.', 'dictation audio import export'],
-      stories: ['¶', 'Story Reader', 'Choose a story and read it sentence by sentence.', 'reading stories'],
-      verbs: ['V', 'Verb Quiz', 'Identify the tense or pick the correct verb form.', 'english grammar'],
-      verbs2: ['V²', 'Verb Tense Practice', 'Study one verb, a group or ten random verbs.', 'english grammar quiz'],
-      verbs3: ['V³', 'Verb Reference', 'Look up tenses and browse verb groups and a cheat sheet.', 'english grammar']
-    },
-    Planning: {
-      'daily-tasks': ['✓', 'Daily Tasks', 'Build a daily checklist and work through your routine.', 'chores habits todo'],
-      'monthly-todo': ['31', 'Monthly To-Do List', 'Generate a Markdown checklist with entries for each day.', 'tasks calendar'],
-      schedule: ['▦', 'Calendar Picker', 'Select multiple dates and copy them together.', 'scheduling days'],
-      resume_builder: ['≡', 'Résumé Builder', 'Edit JSON and preview your résumé in different templates.', 'cv career job']
-    },
-    Games: {
-      memory: ['◇', '3D Memory Game', 'Flip cards to find matching pairs.', 'concentration'],
-      game_show: ['?', 'Trivia Game Show', 'Choose from four answers to general knowledge questions.', 'quiz millionaire'],
-      iq_digits: ['↶', 'Reverse Digit Span', 'Recall a sequence of numbers backwards by sight or sound.', 'working memory test audio']
-    },
-    Fitness: {
-      meals: ['≋', 'Bulking Meal Plan', 'Browse daily meals or filter by ingredient.', 'food nutrition diet'],
-      weights: ['↔', 'Push Pull Legs Tracker', 'Track weight training across push, pull and leg workouts.', 'gym exercise strength ppl']
-    }
-  };
-
-  const colors = {
-    Math: ['#493bb2','#efedff'], Language: ['#096957','#dbf6ee'],
-    Planning: ['#2659a1','#e4efff'], Games: ['#9c4308','#fff0d8'],
-    Fitness: ['#a32c58','#ffe6ef'], Other: ['#48546d','#edf0f7']
-  };
-  const $ = selector => document.querySelector(selector);
-  const search = $('input');
-  const sort = $('select');
-  const reset = $('#reset');
-  const message = $('#message');
-  const normalize = text => text.normalize('NFD').replace(/\p{M}/gu,'')
-    .toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-
-  function element(tag, text, className = '') {
-    const node = document.createElement(tag);
-    node.textContent = text;
-    node.className = className;
-    return node;
-  }
-
-  function describe(project) {
-    const category = Object.keys(groups).find(key => Object.hasOwn(groups[key], project.path)) || 'Other';
-    const [symbol, name, description, aliases] = groups[category]?.[project.path]
-      || ['↗', project.name, '', ''];
-    return {
-      category, symbol, name, description, path: project.path,
-      keywords: normalize([project.name, project.path, category, name, description, aliases].join(' '))
-    };
-  }
-
-  function row(tool) {
-    const tr = document.createElement('tr');
-    const [ink, tint] = colors[tool.category];
-    tr.style.setProperty('--ink', ink);
-    tr.style.setProperty('--tint', tint);
-    const link = element('a', tool.name, 'title');
-    link.href = './' + encodeURIComponent(tool.path) + '/';
-    const icon = element('span', tool.symbol, 'icon');
-    icon.setAttribute('aria-hidden', 'true');
-    link.prepend(icon);
-    tr.insertCell().append(link);
-    tr.insertCell().textContent = tool.description;
-    tr.insertCell().append(element('span', tool.category, 'badge'));
-    return tr;
-  }
-
-  function setup({projects, generated_at}) {
-    const tools = projects.map(describe);
-    let category = 'All';
-    const buttons = new Map();
-
-    function render() {
-      const terms = normalize(search.value).split(' ');
-      const matches = tools.filter(tool => terms.every(term => tool.keywords.includes(term)));
-      for (const [key, button] of buttons) {
-        button.setAttribute('aria-pressed', key === category);
-        button.lastChild.textContent = key === 'All' ? matches.length :
-          matches.filter(tool => tool.category === key).length;
-      }
-      const visible = matches.filter(tool => category === 'All' || tool.category === category);
-      visible.sort((a,b) => {
-        const byName = a.name.localeCompare(b.name, 'en', {numeric:true});
-        if (sort.value === 'category') return a.category.localeCompare(b.category) || byName;
-        return sort.value === 'reverse' ? -byName : byName;
-      });
-      $('tbody').replaceChildren(...visible.map(row));
-      $('table').hidden = !visible.length;
-      reset.hidden = !search.value && category === 'All';
-      $('[role=status]').textContent = `${visible.length} of ${tools.length} tools`;
-      message.hidden = !!visible.length;
-      message.textContent = tools.length ? 'No matching tools. Try another topic or clear the filters.' : 'No tools available.';
-    }
-
-    for (const key of ['All', ...Object.keys(colors)]) {
-      if (key !== 'All' && !tools.some(tool => tool.category === key)) continue;
-      const button = element('button', key);
-      button.append(element('span', ''));
-      button.onclick = () => { category = key; render(); };
-      buttons.set(key, button);
-      $('nav').append(button);
-    }
-    search.disabled = sort.disabled = false;
-    search.oninput = sort.onchange = render;
-    reset.onclick = () => {
-      category = 'All';
-      search.value = '';
-      render();
-      search.focus();
-    };
-    $('footer').textContent = 'Last scanned ' + new Date(generated_at).toLocaleDateString('en-US', {dateStyle:'medium'});
-    render();
-  }
-
-  async function load() {
-    message.textContent = 'Loading tools…';
-    try {
-      const response = await fetch('projects.json');
-      if (!response.ok) throw new Error(response.status);
-      setup(await response.json());
-    } catch (error) {
-      console.error(error);
-      message.textContent = 'Couldn’t load the tool directory.';
-      const retry = element('button', 'Try again');
-      retry.onclick = load;
-      message.append(retry);
-    }
-  }
-  load();
-</script>
+<footer>
+<p>Made by <a href="../index.html">Larry Battle, Software Engineer</a>. Get in touch there for more information. <a href="../privacy.html">Privacy</a></p>
+</footer>
+<script src="toolbox.js"></script>
 </body>
 </html>

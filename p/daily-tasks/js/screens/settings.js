@@ -11,11 +11,13 @@ export default {
   <ul class="views"><li v-for="v in VIEWS" :key="v.id"><button :aria-pressed="D.view[D.aud]===v.id" @click="choose(v)"><span class="ic" v-html="icon(v.icon)"></span><span><q>{{v[D.aud].trouble}}</q><b>{{v[D.aud].name}}</b><span>{{v[D.aud].how}}</span></span></button></li></ul>
   <label for="name"><h2>Name</h2><input id="name" v-model="D.name" maxlength="20" autocomplete="off" placeholder="Optional"></label>
   <label v-if="canSpeak" class="tick"><input id="voice" type="checkbox" v-model="D.voice">Read each new step aloud</label>
+  <voice-picker/>
   <div class="row"><button @click="S.tab='welcome'">Run setup again</button><button @click="S.tab='builder'">Build a routine</button><button @click="S.tab='reset'">Reset data</button></div>
   <details><summary>Move to another device</summary><div class="gap"><p class="mute">Your plan is saved only in this browser. Copy it here, then paste it there.</p>
   <div class="row"><button @click="copy(JSON.stringify(D))">Copy backup</button><button @click="copy(asText())">Copy as a list</button><button v-if="canPrint" @click="print">Print</button></div>
   <label for="restore">Paste a backup<textarea id="restore" v-model="pasted" rows="2"></textarea></label><p v-if="error" role="alert"><b>{{error}}</b></p>
   <button :disabled="!pasted.trim()" @click="restore">{{sure==='r'?'Tap again to replace everything':'Restore backup'}}</button></div></details>
+  <p class="mute"><a href="guide.html" style="color:inherit">Sample routines and chores by age</a> · <a href="../../privacy.html" style="color:inherit">Privacy</a></p>
 </div>`,
   setup() {
     const sure = ref(''), pasted = ref(''), error = ref(''); let timer;

@@ -1,3 +1,4 @@
+import { voicePicker } from '../../shared/voice-picker.js';
 // Starts the app: joins the screens, the ten views and the store. Start reading here, then README.md.
 import * as store from './store.js';
 import { clockText, taskText } from './parse.js';
@@ -39,7 +40,7 @@ function start(saved = {}) {
   app.component('screen-styles', withShared(stylesScreen)).component('screen-reset', withShared(reset));
   for (const s of STYLES) { app.component('home-' + s.id, withShared(s)); style.textContent += s.css; }
   for (const v of VIEWS) { app.component('view-' + v.id, withShared(v)); style.textContent += v.css; }
-  app.mount('#app');
+  app.component('VoicePicker', voicePicker('daily-tasks')).mount('#app');
   S.text = saved.text ?? '';
 }
 // Inside Claude, an update keeps the open tab and any half-typed sentence.

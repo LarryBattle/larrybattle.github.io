@@ -1,0 +1,21 @@
+.lb-projects {
+  flex: none;
+  background: #172335;
+  padding-inline: max(12px, env(safe-area-inset-left));
+  text-align: left;
+}
+.lb-projects a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 6px;
+  min-height: 36px;
+  font: 600 14px/1.4 system-ui, sans-serif;
+  color: #fff;
+  text-decoration: none;
+}
+.lb-projects a:hover { text-decoration: underline; }
+.lb-projects a:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+.lb-voice { display: grid; gap: 4px; margin-block: 12px; min-width: 0; }
+.lb-voice select { width: 100%; min-width: 0; max-width: 24rem; }
+@media print { .lb-projects { display: none !important; } }

@@ -7,7 +7,7 @@
 .app.kids.day{--bg:#ffe39a;--hi:#8fdcf5;--mute:#564a2b}
 .app.kids.evening{--ink:#fff8e4;--mute:#ccd0f5;--bg:#1b2158;--soft:#2c347c;--line:#8f97e0;--accent:#ffe08a;--on:#1b2158;--hi:#ff8f70;--hi-ink:#1b2158}
 
-*{box-sizing:border-box;min-width:0}html,body,#app{height:100%}body{margin:0;overflow:hidden}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{display:flex;flex-direction:column}#app{flex:1;min-height:0}body{margin:0;overflow:hidden}
 .app{height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.4 var(--font)}
 main{flex:1;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain}main>*{max-width:640px;margin-inline:auto}
 h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}

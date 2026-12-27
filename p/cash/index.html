@@ -1,91 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Learn to Count Money</title>
-        <link rel="icon" type="image/svg+xml" href="icon.svg">
-        <link rel="stylesheet" href="styles.css">
-        <link rel="manifest" href="manifest.json">
-        <meta name="theme-color" content="#3498db">
-        <link rel="apple-touch-icon" href="icon.svg">
-        <meta name="apple-mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-status-bar-style" content="black">
-        <meta name="apple-mobile-web-app-title" content="Money Counter">
-    </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Counting money practice: coins, bills and change</title>
+<meta name="description" content="Practice counting coins and bills, making amounts and giving change in a small sweet shop. Free, with a US coin guide, euros, pounds and printable coins.">
+<link rel="canonical" href="https://larrybattle.me/p/cash/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Larry Battle">
+<meta name="theme-color" content="#b5301f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Larry Battle">
+<meta property="og:title" content="Penny Lane Shop: counting money practice">
+<meta property="og:description" content="Serve six customers a day. Count coins, make amounts and give change, with every miss counted out step by step.">
+<meta property="og:url" content="https://larrybattle.me/p/cash/">
+<meta property="og:image" content="https://larrybattle.me/p/cash/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tanpo the tanuki shopkeeper behind a counter with a dime, penny, nickel and quarter, and the words Penny Lane Shop.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='27' fill='%23e6ab33' stroke='%232b2533' stroke-width='4'/%3E%3Cpath d='M4 8H60V20A7 7 0 0 1 46 20A7 7 0 0 1 32 20A7 7 0 0 1 18 20A7 7 0 0 1 4 20Z' fill='%23b5301f' stroke='%232b2533' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M32 32V52M38 36Q26 32 26 38Q26 42 32 42Q38 42 38 46Q38 51 26 48' fill='none' stroke='%232b2533' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Shrikhand&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Shrikhand&display=swap"></noscript>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="css/shop.css">
+<script type="importmap">{"imports":{"vue":"https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/state.js">
+<link rel="modulepreload" href="js/views.js">
+<link rel="modulepreload" href="js/art.js">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Penny Lane Shop","alternateName":"Counting money practice","url":"https://larrybattle.me/p/cash/","image":"https://larrybattle.me/p/cash/og.png","description":"Practice counting coins and bills, making amounts and giving change, in US dollars, euros or British pounds.","learningResourceType":"Interactive practice","educationalUse":"Practice","teaches":["Counting coins and bills","Making an amount with the fewest coins","Giving change by counting up"],"typicalAgeRange":"5-9","inLanguage":"en","isAccessibleForFree":true,"audience":{"@type":"EducationalAudience","educationalRole":"student"},"author":{"@type":"Person","name":"Larry Battle","jobTitle":"Software Engineer","url":"https://larrybattle.me"}}
+</script>
+<link rel="stylesheet" href="../shared/projects.css">
+<script defer src="../../js/visits.js"></script>
+</head>
 <body>
-    <div class="container">
-        <h1>Learn to Count Money</h1>
-        
-        <div class="tabs">
-            <button class="tab-button active" data-tab="counting-challenge">Counting Challenge</button>
-            <button class="tab-button" data-tab="make-amount-challenge">Make Amount Challenge</button>
-            <button class="tab-button" data-tab="practice-area">Practice Area</button>
-            <button class="tab-button" data-tab="settings">Settings</button>
-        </div>
+<div class="lb-projects" role="navigation" aria-label="Portfolio"><a href="../"><span aria-hidden="true">←</span> All projects</a></div>
 
-        <div id="counting-challenge" class="tab-content active">
-            <h2>Counting Challenge</h2>
-            <div id="challenge-container" class="money-container"></div>
-            <input type="number" id="challenge-input" placeholder="Enter the total amount" step="0.01">
-            <button id="check-button">Check Answer</button>
-            <button id="new-challenge-button">New Challenge</button>
-            <div id="challenge-result"></div>
-        </div>
-
-        <div id="make-amount-challenge" class="tab-content">
-            <h2>Make the Amount Challenge</h2>
-            <div id="target-amount">Target Amount: $0.00</div>
-            <div id="make-amount-container" class="money-container"></div>
-            <div id="make-amount-total">Your Total: $0.00</div>
-            <div id="make-amount-remainder">Remainder: $0.00</div>
-            <button id="reset-make-amount">New Target Amount</button>
-            <button id="reset-units">Reset Units</button>
-            <button id="show-optimal">Show Optimal Solution</button>
-            <label><input type="checkbox" id="random-target" checked> Random Target</label>
-            <input type="number" id="manual-target" placeholder="Enter target amount" step="0.01">
-        </div>
-
-        <div id="practice-area" class="tab-content">
-            <h2>Practice Area</h2>
-            <div id="practice-container" class="money-container"></div>
-            <div id="practice-total">Total: $0.00</div>
-            <button id="reset-practice">Reset</button>
-        </div>
-
-        <div id="settings" class="tab-content">
-            <h2>Settings</h2>
-            <div class="settings-grid">
-                <label>Max Amount: $<input type="number" id="max-amount" value="2" min="0.01" max="10" step="0.01"></label>
-                <label>Max Pieces: <span id="piece-range-value">4</span> <input type="range" id="piece-range" min="1" max="10" value="4"></label>
-                <div id="piece-range-display">1 - 4 pieces</div>
-                <label><input type="checkbox" id="toggle-names" checked> Show coin names</label>
-                <label><input type="checkbox" id="toggle-remainder" checked> Show remainder</label>
-                <div id="currency-toggles"></div>
-            </div>
-        </div>
-    </div>
-
-    <dialog id="optimal-dialog">
-        <h2>Optimal Solution</h2>
-        <div id="optimal-content"></div>
-        <button id="close-dialog">Close</button>
-    </dialog>
-
-    
-    <script src="script.js"></script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
-                    .then(registration => {
-                        console.log('Service Worker registered:', registration);
-                    })
-                    .catch(error => {
-                        console.log('Service Worker registration failed:', error);
-                    });
-            });
-        }
-    </script>
+<a class="lb-skip" href="#main">Skip to the shop</a>
+<header class="awning"><h1>Penny Lane Shop</h1><p>Count the money, serve the customers.</p></header>
+<main id="main" tabindex="-1">
+<div id="app"><p class="wait">The shop is opening… If nothing happens, this browser could not load the app. The guide below still works.</p><noscript><p class="wait">The practice shop needs JavaScript. The coin guide below works without it.</p></noscript></div>
+<article class="about">
+<h2>How to count money</h2>
+<p>Sort the coins into groups of the same kind. Start with the group worth the most and keep a running total as you go. For two quarters, a dime and three pennies, say: 25, 50, 60, 61, 62, 63. That is 63 cents.</p>
+<h3>US coins and what they are worth</h3>
+<table><caption>The four coins used every day, with a tip for spotting each one</caption>
+<thead><tr><th scope="col">Coin</th><th scope="col">Worth</th><th scope="col">Width</th><th scope="col">How to spot it</th></tr></thead>
+<tbody>
+<tr><th scope="row">Penny</th><td>1¢</td><td>19.05 mm</td><td>Copper color, smooth edge, Abraham Lincoln on the front</td></tr>
+<tr><th scope="row">Nickel</th><td>5¢</td><td>21.21 mm</td><td>Thick, smooth edge, Thomas Jefferson on the front</td></tr>
+<tr><th scope="row">Dime</th><td>10¢</td><td>17.91 mm</td><td>The smallest coin, ridged edge, usually Franklin D. Roosevelt on the front</td></tr>
+<tr><th scope="row">Quarter</th><td>25¢</td><td>24.26 mm</td><td>The largest of the four, ridged edge, usually George Washington on the front; the back has many designs</td></tr>
+</tbody></table>
+<p>Size does not tell you the value. A dime is smaller than a nickel but worth twice as much. Half dollars (50¢) and dollar coins also exist, though you will not see them often. The US Mint stopped making pennies for everyday use in 2025. The ones already around can still be spent.</p>
+<h3>Cents and dollars are written in two ways</h3>
+<p>Thirty-five cents can be written 35¢ or $0.35. One hundred cents make one dollar, so 135 cents is $1.35. The two digits after the point are always cents: $1.05 is one dollar and five cents, and $1.50 is one dollar and fifty cents.</p>
+<h3>How to count change back to a customer</h3>
+<p>You don’t need to subtract. Start at the price and add money until you reach what the customer paid. For something that costs $3.35, paid with a $5 bill:</p>
+<ol><li>Say the price: $3.35.</li><li>Add a nickel: $3.40.</li><li>Add a dime: $3.50.</li><li>Add two quarters: $3.75, $4.00.</li><li>Add a $1 bill: $5.00.</li></ol>
+<p>The money you put down is the change: $1.65. You can check it by saying the numbers again as you hand it over.</p>
+<h3>How many quarters make $10?</h3>
+<p>Forty. Four quarters make a dollar, so multiply the dollars by 4. That is also why a bank roll of quarters is worth $10.</p>
+<table><caption>Coins in a dollar and in a standard US bank roll</caption>
+<thead><tr><th scope="col">Coin</th><th scope="col">In $1</th><th scope="col">In a roll</th><th scope="col">Roll is worth</th></tr></thead>
+<tbody>
+<tr><th scope="row">Penny</th><td>100</td><td>50</td><td>$0.50</td></tr>
+<tr><th scope="row">Nickel</th><td>20</td><td>40</td><td>$2</td></tr>
+<tr><th scope="row">Dime</th><td>10</td><td>50</td><td>$5</td></tr>
+<tr><th scope="row">Quarter</th><td>4</td><td>40</td><td>$10</td></tr>
+</tbody></table>
+<h3>Using the fewest coins</h3>
+<p>With all four everyday coins, taking the biggest coin that fits each time gives the fewest. That shortcut can fail when a coin is missing. To make 30¢ without nickels, starting with a quarter leaves you adding five pennies: six coins. Three dimes do it with three. The puzzles here check every way before saying which is the fewest.</p>
+<h3>For parents and teachers</h3>
+<p>There are six levels: one kind of coin, two kinds, mixed coins, bills and coins, making an amount, and giving change. The level goes up after five right first tries out of six, and you can set it yourself under Practice. In the Shop, change the names and prices to things your family buys, then share the price list with a class by link or print it. Under Coins there are coins to print and cut out at their real size, in US dollars, euros or British pounds. When counting feels easy here, let your child pay for something small in a real shop.</p>
+</article>
+</main>
+<footer><p class="lb-creator">Made by <a href="https://larrybattle.me">Larry Battle, Software Engineer</a>. <a href="../../privacy.html">Privacy</a></p><p>Questions, ideas or a project in mind? Get in touch at larrybattle.me for more information.</p></footer>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

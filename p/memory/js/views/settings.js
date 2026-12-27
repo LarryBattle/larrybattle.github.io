@@ -1,0 +1,4 @@
+import { data, store } from '../state.js';
+import { DataBox } from '../../../shared/ui.js';
+export const SettingsView = { components: { DataBox }, setup: () => ({ p: data.prefs, data, store }),
+  template: `<h2 tabindex="-1">Settings</h2><div class="cols even"><section class="sheet"><h3>Spoken digits</h3><voice-picker/><h3>Cards</h3><label class="field">When two cards don’t match<select v-model="data.prefs.stay"><option :value="1300">Turn them back after a moment</option><option :value="2500">Give me longer to look</option><option :value="0">Wait until I turn the next card</option></select></label><label class="tick-row"><input type="checkbox" v-model="data.prefs.captions"> Show each spirit’s name on its card</label><p class="lb-small">Board size, clock and players are chosen under Boards. The daily board has no clock.</p></section><section class="sheet"><h3>Your data</h3><data-box :store="store"/></section></div>` };

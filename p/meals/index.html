@@ -1,39 +1,332 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bulking Meal Plan</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Full Bowl: weekly meal planner with a shopping list</title>
+<meta name="description" content="Fill a week of meals in one tap, swap what you don't want, and get one shopping list. 100 recipes with diet filters. Free, no account.">
+<link rel="canonical" href="https://larrybattle.me/p/meals/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#11292a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Full Bowl: weekly meal planner with a shopping list">
+<meta property="og:description" content="Fill a week of meals in one tap and get one combined shopping list. 100 recipes, no account.">
+<meta property="og:url" content="https://larrybattle.me/p/meals/">
+<meta property="og:image" content="https://larrybattle.me/p/meals/og.png">
+<meta property="og:image:alt" content="Bao, a bun-shaped cook in a red headband, beside bowls of food at a night market stall">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311292a'/%3E%3Cellipse cx='16' cy='14' rx='11' ry='6' fill='%23fff3dc'/%3E%3Ccircle cx='13' cy='12' r='3' fill='%23ffc23c'/%3E%3Cpath d='M4 14h24c0 7-5 12-8 12h-8c-3 0-8-5-8-12z' fill='%23c9321f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script defer src="js/fonts.js"></script>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"vue":"https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js"}}</script>
+<script type="module" src="js/app.js"></script>
+<!-- data -->
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Full Bowl",
+   "url": "https://larrybattle.me/p/meals/",
+   "applicationCategory": "LifestyleApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "description": "A weekly meal planner with 100 recipes and a combined shopping list.",
+   "image": "https://larrybattle.me/p/meals/og.png",
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Larry Battle",
+    "url": "https://larrybattle.me"
+   }
+  },
+  {
+   "@type": "Recipe",
+   "name": "Easy Beef and Broccoli",
+   "url": "https://larrybattle.me/p/meals/#easy-beef-and-broccoli",
+   "image": "https://larrybattle.me/p/meals/img/easy-beef-and-broccoli.png",
+   "author": {
+    "@type": "Person",
+    "name": "Larry Battle",
+    "url": "https://larrybattle.me"
+   },
+   "description": "Easy Beef and Broccoli: serves 4, 30 min.",
+   "recipeYield": "4 servings",
+   "totalTime": "PT30M",
+   "recipeCategory": "Dinner, Lunch",
+   "recipeIngredient": [
+    "1½ cups white rice",
+    "1¼ lb beef strips",
+    "1 lb broccoli, in small florets",
+    "⅓ cup soy sauce",
+    "2 tbsp brown sugar",
+    "1½ tbsp cornstarch",
+    "3 cloves garlic, chopped",
+    "2 tbsp vegetable oil",
+    "½ cup water"
+   ],
+   "recipeInstructions": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "text": "Cook the rice by the packet directions."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "text": "Mix the soy sauce, brown sugar, cornstarch and water in a cup."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "text": "Heat half the oil in a wide pan over high heat. Cook the beef in one layer for 3 to 4 minutes, until no pink is left. Move it to a clean plate."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "text": "Add the rest of the oil, the broccoli and the garlic. Stir for 4 minutes, until bright green."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "text": "Put the beef back. Stir the sauce, pour it in and bubble for 2 minutes, until thick."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 6,
+     "text": "Serve over the rice."
+    }
+   ]
+  },
+  {
+   "@type": "Recipe",
+   "name": "Red Lentil Dal with Rice",
+   "url": "https://larrybattle.me/p/meals/#red-lentil-dal-with-rice",
+   "image": "https://larrybattle.me/p/meals/img/red-lentil-dal-with-rice.png",
+   "author": {
+    "@type": "Person",
+    "name": "Larry Battle",
+    "url": "https://larrybattle.me"
+   },
+   "description": "Red Lentil Dal with Rice: serves 4, 35 min.",
+   "recipeYield": "4 servings",
+   "totalTime": "PT35M",
+   "recipeCategory": "Dinner, Lunch",
+   "recipeIngredient": [
+    "1½ cups red lentils, rinsed",
+    "1½ cups white rice",
+    "1 onion, chopped",
+    "4 cloves garlic, chopped",
+    "1 tbsp ginger, grated",
+    "1½ tbsp curry powder",
+    "1 can diced tomatoes (14.5 oz / 411 g)",
+    "4 cups spinach",
+    "3 tbsp vegetable oil",
+    "1 tsp salt",
+    "4 cups water"
+   ],
+   "recipeInstructions": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "text": "Heat the oil in a large pot over medium heat. Cook the onion for 6 minutes, until soft."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "text": "Add the garlic, ginger and curry powder. Stir for 1 minute."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "text": "Add the lentils, tomatoes, water and salt. Bring to a boil, then simmer for 20 minutes, stirring now and then."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "text": "Meanwhile, cook the rice by the packet directions."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "text": "Stir the spinach into the lentils until soft. Serve with the rice."
+    }
+   ],
+   "suitableForDiet": [
+    "https://schema.org/VeganDiet",
+    "https://schema.org/VegetarianDiet"
+   ]
+  },
+  {
+   "@type": "Recipe",
+   "name": "Overnight Oats with Berries and Nuts",
+   "url": "https://larrybattle.me/p/meals/#overnight-oats-with-berries-and-nuts",
+   "image": "https://larrybattle.me/p/meals/img/overnight-oats-with-berries-and-nuts.png",
+   "author": {
+    "@type": "Person",
+    "name": "Larry Battle",
+    "url": "https://larrybattle.me"
+   },
+   "description": "Overnight Oats with Berries and Nuts: serves 2, 5 min + overnight.",
+   "recipeYield": "2 servings",
+   "totalTime": "PT8H5M",
+   "recipeCategory": "Breakfast",
+   "recipeIngredient": [
+    "1 cup oats",
+    "1 cup milk",
+    "⅔ cup yogurt",
+    "1 cup mixed berries, fresh",
+    "⅓ cup mixed nuts, chopped",
+    "1 tbsp honey"
+   ],
+   "recipeInstructions": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "text": "Stir the oats, milk, yogurt and honey together in two jars."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "text": "Cover and leave in the fridge overnight, or for at least 6 hours."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "text": "In the morning, rinse the berries. Stir the oats and top with the berries and nuts."
+    }
+   ],
+   "suitableForDiet": [
+    "https://schema.org/VegetarianDiet"
+   ]
+  },
+  {
+   "@type": "Recipe",
+   "name": "Homemade Popcorn with Nutritional Yeast",
+   "url": "https://larrybattle.me/p/meals/#homemade-popcorn-with-nutritional-yeast",
+   "image": "https://larrybattle.me/p/meals/img/homemade-popcorn-with-nutritional-yeast.png",
+   "author": {
+    "@type": "Person",
+    "name": "Larry Battle",
+    "url": "https://larrybattle.me"
+   },
+   "description": "Homemade Popcorn with Nutritional Yeast: serves 2, 10 min.",
+   "recipeYield": "2 servings",
+   "totalTime": "PT10M",
+   "recipeCategory": "Snack",
+   "recipeIngredient": [
+    "½ cup popcorn kernels",
+    "2 tbsp vegetable oil",
+    "2 tbsp nutritional yeast",
+    "¼ tsp salt"
+   ],
+   "recipeInstructions": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "text": "Heat the oil with 3 kernels in a large pot over medium heat."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "text": "When they pop, add the rest and cover. Shake the pot now and then."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "text": "When there are 2 seconds between pops, take it off the heat."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "text": "Toss with the nutritional yeast and salt."
+    }
+   ],
+   "suitableForDiet": [
+    "https://schema.org/VeganDiet",
+    "https://schema.org/VegetarianDiet"
+   ]
+  }
+ ]
+}</script>
+<!-- /data -->
+<link rel="stylesheet" href="../shared/projects.css">
+<script defer src="../../js/ads/consent.js"></script>
 </head>
 <body>
-    <h1>Bulking Meal Plan</h1>
-    
-    <div class="view-selector">
-        <button id="dayViewButton">Day View</button>
-        <button id="searchViewButton">Search View</button>
-    </div>
+<div class="lb-projects" role="navigation" aria-label="Portfolio"><a href="../"><span aria-hidden="true">←</span> All projects</a></div>
 
-    <div id="dayView">
-        <div class="day-selector" id="daySelector"></div>
-        <div id="mealPlan"></div>
-    </div>
-
-    <div id="searchView" style="display: none;">
-        <div class="search-section">
-            <input type="text" id="searchInput" placeholder="Search meals...">
-            <button id="searchButton">Search</button>
-        </div>
-
-        <div class="filter-section">
-            <h3>Filter by Ingredients:</h3>
-            <div id="ingredientFilters"></div>
-        </div>
-
-        <div id="searchResults" class="search-results"></div>
-    </div>
-
-    <script src="meals.js"></script>
-    <script src="script.js"></script>
+<a class="lb-skip" href="#main">Skip to the planner</a>
+<!-- art --><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="fb-gloss" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#5b1d00" stop-opacity=".28"/></radialGradient><linearGradient id="fb-side" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#200800" stop-opacity=".42"/></linearGradient></defs><symbol id="fb-lantern" viewBox="0 0 54 80"><path d="M27 0V12" stroke="#2a1206" stroke-width="2"/><ellipse cx="27" cy="38" rx="26" ry="25" fill="#ffb347" opacity=".25"/><path d="M27 14C46 14 50 26 50 38S46 62 27 62S4 50 4 38S8 14 27 14Z" fill="#d8401f"/><path d="M27 14C36 14 39 26 39 38S36 62 27 62S15 50 15 38S18 14 27 14Z" fill="#f47a2f"/><path d="M27 14C30 14 31 26 31 38S30 62 27 62S23 50 23 38S24 14 27 14Z" fill="#ffc861"/><rect x="17" y="10" width="20" height="6" rx="2" fill="#3a1a0c"/><rect x="17" y="60" width="20" height="6" rx="2" fill="#3a1a0c"/><path d="M27 66V79M23 66V75M31 66V75" stroke="#ffc861" stroke-width="2"/></symbol></svg><!-- /art -->
+<header class="sign">
+<div class="wrap"><h1>Full Bowl</h1><p>A week of meals and one shopping list</p></div>
+<svg class="lantern a" viewBox="0 0 54 80" aria-hidden="true"><use href="#fb-lantern"/></svg><svg class="lantern b" viewBox="0 0 54 80" aria-hidden="true"><use href="#fb-lantern"/></svg><svg class="lantern c" viewBox="0 0 54 80" aria-hidden="true"><use href="#fb-lantern"/></svg><svg class="lantern d" viewBox="0 0 54 80" aria-hidden="true"><use href="#fb-lantern"/></svg>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap" id="app"><div class="wait"><p>Opening the planner. If nothing happens, you can still read <a href="recipes.html">all 100 recipes</a>.</p><noscript><p>The planner needs JavaScript. The recipes work without it.</p></noscript></div></div>
+<section class="read"><div class="wrap">
+<div class="prose">
+<h2>How to meal plan for the week</h2>
+<p>Pick your food limits, say how many people are eating, and fill the week. Then swap anything that does not suit you. The shopping list adds up the same food across meals, so three recipes with onions become one line.</p>
+<ul>
+<li><b>Cook some dinners double.</b> Lunch the next day is then already made.</li>
+<li><b>Put quick meals on busy days.</b> Search for “20 minutes” to see them.</li>
+<li><b>Start with what needs eating.</b> Type “spinach” under food to use up, and the plan will look for it.</li>
+<li><b>Tick off what you own.</b> Oil, rice and spices can stay off the list for good.</li>
+</ul>
+<h3>How to make a grocery list from a meal plan</h3>
+<p>Write down every ingredient for the week, then add up the ones that repeat. Cross off what is already in the kitchen. Group the rest by where it sits in the store, so you walk each aisle once. The planner above does the adding and grouping for you.</p>
+<h3>Cheap meals for a family of 4</h3>
+<p>Lentils, beans, eggs, rice, oats and frozen vegetables usually cost less per plate than meat, and most of them keep for months. Each of these serves four:</p>
+<ul>
+<li><a href="recipes.html#lentil-bolognese">Lentil Bolognese</a>, 45 minutes</li>
+<li><a href="recipes.html#red-lentil-dal-with-rice">Red Lentil Dal with Rice</a>, 35 minutes</li>
+<li><a href="recipes.html#tomato-chickpea-curry">Tomato Chickpea Curry</a>, 35 minutes</li>
+<li><a href="recipes.html#lentil-and-vegetable-soup">Lentil and Vegetable Soup</a>, 45 minutes</li>
+</ul>
+<h3>If you want to eat more</h3>
+<p>Many people who train, or who lose track of meals, find it hard to eat enough. Try a larger portion size or a snack between meals, or add milk, nuts, avocado, oil or cheese to food you already like. How much a person needs varies a lot, so a doctor or dietitian is the best person to ask.</p>
+<h3>Safe cooking temperatures</h3>
+<table><thead><tr><th scope="col">Food</th><th scope="col">Inside temperature</th></tr></thead><tbody>
+<tr><td>Chicken and turkey, whole or ground</td><td>165°F (74°C)</td></tr>
+<tr><td>Ground beef and pork, and egg dishes</td><td>160°F (71°C)</td></tr>
+<tr><td>Fish</td><td>145°F (63°C)</td></tr>
+<tr><td>Leftovers and reheated rice</td><td>165°F (74°C), steaming hot</td></tr>
+</tbody></table>
+<p>Put cooked food in the fridge within 2 hours. Cool rice faster than that, within 1 hour if you can, and eat it the next day.</p>
+<h3 id="about-diets">How the diet filters work</h3>
+<p>Each ingredient has a fixed list of what it contains, and the filters use only that. Oats and soy sauce count as containing gluten, because many brands do. Honey is not counted as vegan. Broth, chocolate and sauces are treated with the same care. Recipes can also name foods whose label needs a look. Brands differ and shared factories are not covered, so check every label if you have an allergy.</p>
+<h3 id="about-estimates">Where the calorie and protein numbers come from</h3>
+<p>They are estimates. The app multiplies the weight of each ingredient by a rounded, typical value for that food, of the kind listed in <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a>. The values were entered by hand and were not copied from that database item by item. Brands, trimming and portions can move the real number quite a bit. You can hide the numbers at any time, and they are never put in a shared link. This is general information, not medical or dietary advice.</p>
+</div>
+<h2>Four recipes to start with</h2>
+<!-- recipes -->
+<div class="four"><article id="easy-beef-and-broccoli"><img src="img/easy-beef-and-broccoli.png" width="480" height="372" alt="Drawing of Easy Beef and Broccoli" loading="lazy"><h3>Easy Beef and Broccoli</h3>
+<p>Serves 4. 30 min. Dinner or Lunch. Dairy-free, Nut-free, Egg-free by its ingredients. Contains gluten or wheat, soy.</p>
+<h4>Ingredients</h4><ul><li>1½ cups white rice</li><li>1¼ lb beef strips</li><li>1 lb broccoli, in small florets</li><li>⅓ cup soy sauce</li><li>2 tbsp brown sugar</li><li>1½ tbsp cornstarch</li><li>3 cloves garlic, chopped</li><li>2 tbsp vegetable oil</li><li>½ cup water</li></ul>
+<h4>Steps</h4><ol><li>Cook the rice by the packet directions.</li><li>Mix the soy sauce, brown sugar, cornstarch and water in a cup.</li><li>Heat half the oil in a wide pan over high heat. Cook the beef in one layer for 3 to 4 minutes, until no pink is left. Move it to a clean plate.</li><li>Add the rest of the oil, the broccoli and the garlic. Stir for 4 minutes, until bright green.</li><li>Put the beef back. Stir the sauce, pour it in and bubble for 2 minutes, until thick.</li><li>Serve over the rice.</li></ol><p><a href="./#recipe/easy-beef-and-broccoli">Open Easy Beef and Broccoli in the planner</a></p></article>
+<article id="red-lentil-dal-with-rice"><img src="img/red-lentil-dal-with-rice.png" width="480" height="372" alt="Drawing of Red Lentil Dal with Rice" loading="lazy"><h3>Red Lentil Dal with Rice</h3>
+<p>Serves 4. 35 min. Dinner or Lunch. Vegan, Dairy-free, Gluten-free, Nut-free, Egg-free by its ingredients.</p>
+<h4>Ingredients</h4><ul><li>1½ cups red lentils, rinsed</li><li>1½ cups white rice</li><li>1 onion, chopped</li><li>4 cloves garlic, chopped</li><li>1 tbsp ginger, grated</li><li>1½ tbsp curry powder</li><li>1 can diced tomatoes (14.5 oz / 411 g)</li><li>4 cups spinach</li><li>3 tbsp vegetable oil</li><li>1 tsp salt</li><li>4 cups water</li></ul>
+<h4>Steps</h4><ol><li>Heat the oil in a large pot over medium heat. Cook the onion for 6 minutes, until soft.</li><li>Add the garlic, ginger and curry powder. Stir for 1 minute.</li><li>Add the lentils, tomatoes, water and salt. Bring to a boil, then simmer for 20 minutes, stirring now and then.</li><li>Meanwhile, cook the rice by the packet directions.</li><li>Stir the spinach into the lentils until soft. Serve with the rice.</li></ol><p><a href="./#recipe/red-lentil-dal-with-rice">Open Red Lentil Dal with Rice in the planner</a></p></article>
+<article id="overnight-oats-with-berries-and-nuts"><img src="img/overnight-oats-with-berries-and-nuts.png" width="480" height="372" alt="Drawing of Overnight Oats with Berries and Nuts" loading="lazy"><h3>Overnight Oats with Berries and Nuts</h3>
+<p>Serves 2. 5 min + overnight. Breakfast. Vegetarian, Egg-free by its ingredients. Contains gluten or wheat, milk, tree nuts, peanut.</p>
+<h4>Ingredients</h4><ul><li>1 cup oats</li><li>1 cup milk</li><li>⅔ cup yogurt</li><li>1 cup mixed berries, fresh</li><li>⅓ cup mixed nuts, chopped</li><li>1 tbsp honey</li></ul>
+<h4>Steps</h4><p>The day before: Mix the oats, milk, yogurt and honey and put them in the fridge.</p><ol><li>Stir the oats, milk, yogurt and honey together in two jars.</li><li>Cover and leave in the fridge overnight, or for at least 6 hours.</li><li>In the morning, rinse the berries. Stir the oats and top with the berries and nuts.</li></ol><p><a href="./#recipe/overnight-oats-with-berries-and-nuts">Open Overnight Oats with Berries and Nuts in the planner</a></p></article>
+<article id="homemade-popcorn-with-nutritional-yeast"><img src="img/homemade-popcorn-with-nutritional-yeast.png" width="480" height="372" alt="Drawing of Homemade Popcorn with Nutritional Yeast" loading="lazy"><h3>Homemade Popcorn with Nutritional Yeast</h3>
+<p>Serves 2. 10 min. Snack. Vegan, Dairy-free, Gluten-free, Nut-free, Egg-free by its ingredients.</p>
+<h4>Ingredients</h4><ul><li>½ cup popcorn kernels</li><li>2 tbsp vegetable oil</li><li>2 tbsp nutritional yeast</li><li>¼ tsp salt</li></ul>
+<h4>Steps</h4><ol><li>Heat the oil with 3 kernels in a large pot over medium heat.</li><li>When they pop, add the rest and cover. Shake the pot now and then.</li><li>When there are 2 seconds between pops, take it off the heat.</li><li>Toss with the nutritional yeast and salt.</li></ol><p><a href="./#recipe/homemade-popcorn-with-nutritional-yeast">Open Homemade Popcorn with Nutritional Yeast in the planner</a></p></article></div>
+<!-- /recipes -->
+<p><a href="recipes.html">Read all 100 recipes on one page</a></p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><p class="lb-creator">Made by <a href="https://larrybattle.me">Larry Battle, Software Engineer</a>. Get in touch there for more information. <a href="../../privacy.html">Privacy</a></p></div></footer>
 </body>
 </html>

@@ -1,0 +1,56 @@
+// Contrast drills: two or three forms people mix up. l is the lesson the answer counts toward.
+export default [
+  { id: 'le-guo', title: '了 or 过', l: 11, tip: 'One event that got done takes 了. An experience at some point in your life takes 过.', items: [
+    { en: 'Have you ever eaten hotpot?', zh: '你|nǐ / ___ / 火锅|huǒguō / 吗？|ma', o: [['吃过|chīguo', 1, '“Ever” asks about experience.'], ['吃了|chī le', 0, 'This asks about one particular meal.']] },
+    { en: '(Where’s Mei?) She’s gone to Beijing. She’ll be back next week.', zh: '她|tā / ___ / 北京，|Běijīng / 下周|xià zhōu / 回来。|huílái', o: [['去了|qù le', 1, 'She went and isn’t back, so it is one event with a result now.'], ['去过|qùguo', 0, '去过 says she has been there before and came back.']] },
+    { en: 'I’ve never been on a plane.', zh: '我|wǒ / 从来|cónglái / 没|méi / ___ / 飞机。|fēijī', o: [['坐过|zuòguo', 1, '从来没 goes with 过.'], ['坐了|zuò le', 0, '没 and the “done” 了 don’t go together.']] },
+    { en: 'I bought a coat yesterday. It cost 500 yuan.', zh: '我|wǒ / 昨天|zuótiān / ___ / 一件大衣，|yí jiàn dàyī / 花了|huā le / 五百块。|wǔbǎi kuài', o: [['买了|mǎi le', 1, 'One purchase on one day, told as news.'], ['买过|mǎiguo', 0, '过 would leave the day open: “I’ve bought a coat at some time”.']] },
+    { en: 'I read this book as a child, and I still remember the story.', zh: '这本书|zhè běn shū / 我|wǒ / 小时候|xiǎoshíhou / ___，| / 故事|gùshi / 还|hái / 记得。|jìde', o: [['看过|kànguo', 1, 'An experience from long ago.'], ['看了|kàn le', 0, '了 reports a single event. Looking back on childhood calls for 过.']] },
+    { en: 'I got my licence last month, so now I can drive on my own.', zh: '我|wǒ / 上个月|shàng ge yuè / ___ / 驾照，|jiàzhào / 现在|xiànzài / 可以|kěyǐ / 自己|zìjǐ / 开车了。|kāichē le', o: [['拿到了|nádào le', 1, 'It got done, and it matters for what you can do now.'], ['拿到过|nádàoguo', 0, 'This suggests you had one once but not any more.']] },
+  ] },
+  { id: 'can', title: '会, 能 or 可以', l: 1, tip: 'Learned skill: 会. Situation or amount: 能. Permission: 可以.', items: [
+    { en: 'She knows how to play the piano. She studied it for six years.', zh: '她|tā / ___ / 弹钢琴，|tán gāngqín / 学了|xué le / 六年。|liù nián', o: [['会|huì', 1, 'Six years of lessons is a learned skill.'], ['不会|bú huì', 0, 'This says she never learned.']] },
+    { en: 'My throat hurts, so I can’t sing today.', zh: '我|wǒ / 嗓子疼，|sǎngzi téng / 今天|jīntiān / ___ / 唱歌。|chàng gē', o: [['不能|bù néng', 1, 'Your throat stops you today.'], ['不会|bú huì', 0, 'This would say you never learned to sing.']] },
+    { en: 'Mum, may I have some ice cream?', zh: '妈妈，|māma / 我|wǒ / ___ / 吃|chī / 冰淇淋|bīngqílín / 吗？|ma', o: [['可以|kěyǐ', 1, 'You are asking for permission.'], ['会|huì', 0, 'Eating ice cream isn’t a skill you need to learn.']] },
+    { en: 'He can type a hundred characters a minute.', zh: '他|tā / 一分钟|yì fēnzhōng / ___ / 打|dǎ / 一百个字。|yìbǎi ge zì', o: [['能|néng', 1, 'With an amount, use 能.'], ['会|huì', 0, '会 only says he knows how to type, not how fast.']] },
+    { en: 'The baby is ten months old and can’t walk yet.', zh: '宝宝|bǎobao / 十个月了，|shí ge yuè le / 还|hái / ___ / 走路。|zǒulù', o: [['不会|bú huì', 1, 'Walking is a skill the baby hasn’t learned yet.'], ['不可以|bù kěyǐ', 0, 'This would say nobody allows the baby to walk.']] },
+    { en: 'You can’t park here. There’s a sign.', zh: '这里|zhèlǐ / ___ / 停车，|tíngchē / 有|yǒu / 牌子。|páizi', o: [['不能|bù néng', 1, 'For “not allowed”, 不能 is common in speech. 不可以 also works.'], ['不会|bú huì', 0, 'The sign is a rule. It has nothing to do with skill.']] },
+  ] },
+  { id: 'bu-mei', title: '不 or 没', l: 3, tip: 'Didn’t happen: 没. Don’t, won’t or isn’t: 不.', items: [
+    { en: 'I didn’t go to work yesterday.', zh: '我|wǒ / 昨天|zuótiān / ___ / 上班。|shàngbān', o: [['没去|méi qù', 1, 'It didn’t happen, so 没.'], ['不去|bú qù', 0, '不去 means “don’t go” or “won’t go”.']] },
+    { en: 'I don’t like spicy food.', zh: '我|wǒ / ___ / 吃辣。|chī là', o: [['不喜欢|bù xǐhuan', 1, 'A like or dislike takes 不.'], ['没喜欢|méi xǐhuan', 0, '没 is for events. Liking is a state.']] },
+    { en: 'We don’t have class tomorrow.', zh: '我们|wǒmen / 明天|míngtiān / ___。', o: [['不上课|bú shàngkè', 1, 'Tomorrow hasn’t happened, so 不.'], ['没上课|méi shàngkè', 0, '没 is for something that didn’t happen, and tomorrow is still ahead.']] },
+    { en: 'I haven’t finished my homework yet.', zh: '我|wǒ / 还|hái / ___ / 作业。|zuòyè', o: [['没做完|méi zuòwán', 1, 'The result hasn’t been reached yet: 还没.'], ['不做完|bú zuòwán', 0, 'Results that didn’t happen take 没.']] },
+    { en: 'He isn’t a teacher. He’s a student.', zh: '他|tā / ___ / 老师，|lǎoshī / 是|shì / 学生。|xuésheng', o: [['不是|bú shì', 1, '是 is always made negative with 不.'], ['没是|méi shì', 0, '没 never goes with 是.']] },
+  ] },
+  { id: 'lai-qu', title: '来 or 去', l: 7, tip: 'Find the speaker first. Toward the speaker: 来. Away: 去.', items: [
+    { en: 'You’re in the kitchen, calling your son over: Come and help me!', zh: '快|kuài / ___ / 帮帮我！|bāngbang wǒ', o: [['过来|guòlái', 1, 'He moves toward you.'], ['过去|guòqù', 0, 'This would send him somewhere else.']] },
+    { en: 'You and a friend are standing outside a café: It’s too cold. Let’s go in.', zh: '太冷了，|tài lěng le / 我们|wǒmen / ___ / 吧。|ba', o: [['进去|jìnqù', 1, 'You’re both outside, so going in is away from here.'], ['进来|jìnlái', 0, 'Someone already inside would say this.']] },
+    { en: 'You’re at home. Your flatmate is out. You text: What time are you coming back?', zh: '你|nǐ / 几点|jǐ diǎn / ___？', o: [['回来|huílái', 1, 'Your flatmate comes toward you.'], ['回去|huíqù', 0, 'This would mean going back to somewhere you are not.']] },
+    { en: 'You’re at the top of the stairs. The cat runs down, away from you.', zh: '猫|māo / ___ / 了。|le', o: [['跑下去|pǎo xiàqù', 1, 'Down and away from you.'], ['跑下来|pǎo xiàlái', 0, 'Someone at the bottom of the stairs would say this.']] },
+    { en: 'You’re at the top of a hill, calling a friend below: Come up, it’s beautiful here!', zh: '你|nǐ / 快|kuài / ___，| / 上面|shàngmiàn / 很漂亮！|hěn piàoliang', o: [['上来|shànglái', 1, 'Your friend moves up, toward you.'], ['上去|shàngqù', 0, 'You’d say this if you were at the bottom together.']] },
+  ] },
+  { id: 'cant-didnt', title: '看不完 or 没看完', l: 8, tip: '不 in the middle: it can’t be done. 没 in front: it didn’t get done.', items: [
+    { en: 'Without my glasses, I can’t read the words on the board.', zh: '不戴眼镜，|bú dài yǎnjìng / 我|wǒ / ___ / 黑板上的|hēibǎn shang de / 字。|zì', o: [['看不清|kàn bu qīng', 1, 'Not possible without glasses.'], ['没看清|méi kànqīng', 0, 'This reports one time when you didn’t make them out.']] },
+    { en: 'The movie last night was so long that I fell asleep before the end.', zh: '昨晚的|zuówǎn de / 电影|diànyǐng / 太长，|tài cháng / 我|wǒ / ___ / 就|jiù / 睡着了。|shuìzháo le', o: [['没看完|méi kànwán', 1, 'It happened last night: the end wasn’t reached.'], ['看不完|kàn bu wán', 0, 'This would say that finishing it is impossible.']] },
+    { en: 'With this much homework, there’s no way I can finish tonight.', zh: '这么多|zhème duō / 作业，|zuòyè / 今晚|jīnwǎn / 肯定|kěndìng / ___。', o: [['写不完|xiě bu wán', 1, 'You’re judging what is possible tonight.'], ['没写完|méi xiěwán', 0, 'Tonight isn’t over, so you can’t report it as something that didn’t happen.']] },
+    { en: 'Sorry, I didn’t see your text yesterday.', zh: '对不起，|duìbuqǐ / 我|wǒ / 昨天|zuótiān / ___ / 你的|nǐ de / 短信。|duǎnxìn', o: [['没看到|méi kàndào', 1, 'It simply didn’t happen yesterday.'], ['看不到|kàn bu dào', 0, 'This says you aren’t able to see it.']] },
+    { en: 'The doorway is too narrow. The sofa won’t go through.', zh: '门口|ménkǒu / 太窄，|tài zhǎi / 沙发|shāfā / ___。', o: [['搬不进去|bān bu jìnqù', 1, 'It is impossible, however hard you try.'], ['没搬进去|méi bān jìnqù', 0, 'This only says it wasn’t carried in.']] },
+    { en: 'The tickets are sold out, so we can’t get any now.', zh: '票|piào / 卖完了，|màiwán le / 我们|wǒmen / ___ / 了。|le', o: [['买不到|mǎi bu dào', 1, 'With 了 at the end: it is no longer possible.'], ['没买到|méi mǎidào', 0, '没 can’t be followed by this 了.']] },
+  ] },
+  { id: 'ba-bei', title: '把 or 被', l: 10, tip: 'Doer first: 把. The one affected first: 被.', items: [
+    { en: 'The kitten ate the fish.', zh: '小猫|xiǎomāo / ___ / 鱼|yú / 吃了。|chī le', o: [['把|bǎ', 1, 'The doer, the kitten, comes first.'], ['被|bèi', 0, 'This would say the fish ate the kitten.']] },
+    { en: 'The fish was eaten by the kitten.', zh: '鱼|yú / ___ / 小猫|xiǎomāo / 吃了。|chī le', o: [['被|bèi', 1, 'The fish comes first, and it is the one affected.'], ['把|bǎ', 0, 'This would say the fish ate the kitten.']] },
+    { en: 'I put my passport in my bag.', zh: '我|wǒ / ___ / 护照|hùzhào / 放在|fàng zài / 包里了。|bāo lǐ le', o: [['把|bǎ', 1, 'You handle the passport and say where it ended up.'], ['被|bèi', 0, 'This would say the passport did something to you.']] },
+    { en: 'She was sent to Shanghai by her company.', zh: '她|tā / ___ / 公司|gōngsī / 派到|pàidào / 上海了。|Shànghǎi le', o: [['被|bèi', 1, 'She is affected, and the company decided.'], ['把|bǎ', 0, 'This would say she sent the company to Shanghai.']] },
+    { en: 'Please open the window.', zh: '请|qǐng / ___ / 窗户|chuānghu / 打开。|dǎkāi', o: [['把|bǎ', 1, 'You are asking someone to do something to the window.'], ['被|bèi', 0, '被 tells what happened. It isn’t used to ask for something.']] },
+    { en: 'Someone else found out my password.', zh: '我的|wǒ de / 密码|mìmǎ / ___ / 别人|biérén / 知道了。|zhīdào le', o: [['被|bèi', 1, 'Something unwelcome happened to your password.'], ['把|bǎ', 0, 'The password isn’t the doer, and 知道 can’t follow 把.']] },
+  ] },
+  { id: 'bi-meiyou', title: '比, 没有 or 跟…一样', l: 2, tip: 'More: 比. Less: 没有. Equal: 跟…一样.', items: [
+    { en: 'It’s 30 degrees today. It was 25 yesterday.', zh: '今天|jīntiān / ___ / 昨天|zuótiān / 热。|rè', o: [['比|bǐ', 1, 'Today has more heat.'], ['没有|méiyǒu', 0, 'This would say today is less hot.']] },
+    { en: 'I’m 1.70 metres tall. He’s 1.80.', zh: '我|wǒ / ___ / 他|tā / 高。|gāo', o: [['没有|méiyǒu', 1, 'You are not as tall as he is.'], ['比|bǐ', 0, 'This would say you are taller.']] },
+    { en: 'Both shirts cost 200 yuan.', zh: '这件|zhè jiàn / ___ / 那件|nà jiàn / 一样贵。|yíyàng guì', o: [['跟|gēn', 1, '跟…一样 means “the same as”.'], ['比|bǐ', 0, '比 needs a difference, but the price is the same.']] },
+    { en: 'She is two years older than me.', zh: '她|tā / ___ / 我|wǒ / 大|dà / 两岁。|liǎng suì', o: [['比|bǐ', 1, '比 can take an exact difference after the adjective.'], ['没有|méiyǒu', 0, '没有 can’t take an exact amount such as 两岁.']] },
+    { en: 'My room is smaller than yours.', zh: '我的|wǒ de / 房间|fángjiān / ___ / 你的|nǐ de / 大。|dà', o: [['没有|méiyǒu', 1, 'Not as big as yours.'], ['比|bǐ', 0, 'This would say your room is the smaller one.']] },
+  ] },
+];

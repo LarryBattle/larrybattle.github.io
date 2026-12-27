@@ -1,252 +1,260 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verb Quiz App</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f0f4f8;
-            color: #333;
-        }
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-        }
-        #score {
-            font-size: 1.2em;
-            font-weight: bold;
-            text-align: center;
-            margin-bottom: 20px;
-            color: #3498db;
-        }
-        #verb-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-            justify-content: center;
-        }
-        #verb-list button {
-            padding: 10px 15px;
-            cursor: pointer;
-            background-color: #3498db;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        #verb-list button:hover {
-            background-color: #2980b9;
-        }
-        #quiz-area {
-            background-color: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        #quiz-sentence {
-            font-size: 1.2em;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-        #quiz-options {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-        #quiz-options label {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-        }
-        #quiz-options input[type="radio"] {
-            cursor: pointer;
-        }
-        #quiz-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-        }
-        .btn {
-            padding: 10px 20px;
-            cursor: pointer;
-            border: none;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        #submit-btn {
-            background-color: #2ecc71;
-            color: white;
-        }
-        #submit-btn:hover {
-            background-color: #27ae60;
-        }
-        #switch-btn {
-            background-color: #e74c3c;
-            color: white;
-        }
-        #switch-btn:hover {
-            background-color: #c0392b;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English irregular verbs: practice and lookup | Tense Travelers</title>
+<meta name="description" content="Went or gone? Sank or sunk? Look up any English verb form, practice it in real sentences with the reasons explained, and print a sheet. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://larrybattle.me/p/verbs/">
+<meta name="theme-color" content="#17203a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Larry Battle">
+<meta property="og:title" content="Tense Travelers: English irregular verbs, practice and lookup">
+<meta property="og:description" content="Type any form, such as went, and find the verb. Then practice it in sentences that each have one clear answer.">
+<meta property="og:url" content="https://larrybattle.me/p/verbs/">
+<meta property="og:image" content="https://larrybattle.me/p/verbs/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dot, a courier robot, carries a parcel marked went along a time line from the past to the future.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317203a'/%3E%3Crect x='10' y='20' width='44' height='30' rx='15' fill='%23fffaf0'/%3E%3Crect x='16' y='26' width='32' height='18' rx='9' fill='%2317203a'/%3E%3Ccircle cx='26' cy='35' r='4' fill='%238ff0e4'/%3E%3Ccircle cx='38' cy='35' r='4' fill='%238ff0e4'/%3E%3Cpath d='M14 22C16 8 48 8 50 22z' fill='%232b8f86'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Tense Travelers: English irregular verbs","url":"https://larrybattle.me/p/verbs/","image":"https://larrybattle.me/p/verbs/og.png","description":"Practice and look up the forms of 158 English verbs in sentences, with pattern families and a printable table.","learningResourceType":["Practice","Reference"],"teaches":"English verb forms: past simple, past participle, present, continuous and future","inLanguage":"en","isAccessibleForFree":true,"audience":{"@type":"EducationalAudience","educationalRole":"student"},"author":{"@type":"Person","name":"Larry Battle","jobTitle":"Software Engineer","url":"https://larrybattle.me"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Dela+Gothic+One&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Dela+Gothic+One&display=swap"></noscript>
+<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"vue":"https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js">
+<link rel="modulepreload" href="js/verb-data-1.js"><link rel="modulepreload" href="js/verb-data-2.js"><link rel="modulepreload" href="js/verb-data-3.js"><link rel="modulepreload" href="js/verb-data-4.js">
+<link rel="modulepreload" href="../shared/store.js"><link rel="modulepreload" href="../shared/ui.js"><link rel="modulepreload" href="../shared/share.js">
+<script type="module" src="js/app.js"></script>
+<link rel="stylesheet" href="../shared/projects.css">
+<script defer src="../../js/visits.js"></script>
 </head>
 <body>
-    <h1>Verb Quiz App</h1>
-    <div id="score">Score: 0</div>
-    <div id="verb-list"></div>
-    <div id="quiz-area"></div>
-    <script src="defaultVerbData.js"></script>
+<div class="lb-projects" role="navigation" aria-label="Portfolio"><a href="../"><span aria-hidden="true">←</span> All projects</a></div>
 
-    <script>
-        // Assume defaultVerbData is defined here or imported from another file
-        // const defaultVerbData = [...];
-
-        let score = 0;
-        let currentVerb = null;
-        let currentQuiz = null;
-        let quizType = 'verbForm';
-
-        function initializeApp() {
-            const verbList = document.getElementById('verb-list');
-            defaultVerbData.forEach(verb => {
-                const button = document.createElement('button');
-                button.textContent = verb.baseForm;
-                button.onclick = () => selectVerb(verb);
-                verbList.appendChild(button);
-            });
-        }
-
-        function selectVerb(verb) {
-            currentVerb = verb;
-            generateQuiz();
-        }
-
-        function generateQuiz() {
-            const quizArea = document.getElementById('quiz-area');
-            quizArea.innerHTML = '';
-
-            const tenses = ['past', 'present', 'future'];
-            const randomTense = tenses[Math.floor(Math.random() * tenses.length)];
-            const sentenceArray = currentVerb[`${randomTense}Sentences`];
-            const randomSentence = sentenceArray[Math.floor(Math.random() * sentenceArray.length)];
-
-            currentQuiz = { tense: randomTense, sentence: randomSentence };
-
-            const sentenceElement = document.createElement('p');
-            sentenceElement.id = 'quiz-sentence';
-            sentenceElement.textContent = randomSentence;
-            quizArea.appendChild(sentenceElement);
-
-            const optionsDiv = document.createElement('div');
-            optionsDiv.id = 'quiz-options';
-            quizArea.appendChild(optionsDiv);
-
-            if (quizType === 'tense') {
-                createTenseQuiz(optionsDiv);
-            } else {
-                createVerbFormQuiz(optionsDiv);
-            }
-
-            const buttonsDiv = document.createElement('div');
-            buttonsDiv.id = 'quiz-buttons';
-            quizArea.appendChild(buttonsDiv);
-
-            const submitButton = document.createElement('button');
-            submitButton.textContent = 'Submit Answer';
-            submitButton.id = 'submit-btn';
-            submitButton.className = 'btn';
-            submitButton.onclick = checkAnswer;
-            buttonsDiv.appendChild(submitButton);
-
-            const switchButton = document.createElement('button');
-            switchButton.textContent = `Switch to ${quizType === 'tense' ? 'Tense' : 'Verb Form'} Quiz`;
-            switchButton.id = 'switch-btn';
-            switchButton.className = 'btn';
-            switchButton.onclick = switchQuizType;
-            buttonsDiv.appendChild(switchButton);
-        }
-
-        function createTenseQuiz(optionsDiv) {
-            const tenses = ['past', 'present', 'future'];
-            tenses.forEach(tense => {
-                const label = document.createElement('label');
-                const radio = document.createElement('input');
-                radio.type = 'radio';
-                radio.name = 'tense';
-                radio.value = tense;
-                radio.id = tense;
-                label.appendChild(radio);
-                label.appendChild(document.createTextNode(tense.charAt(0).toUpperCase() + tense.slice(1)));
-                optionsDiv.appendChild(label);
-            });
-        }
-
-        function createVerbFormQuiz(optionsDiv) {
-            const verbForms = [
-                currentVerb.pastTense,
-                currentVerb.presentTense,
-                currentVerb.futureTense
-            ].sort(() => Math.random() - 0.5);
-
-            verbForms.forEach(form => {
-                const label = document.createElement('label');
-                const radio = document.createElement('input');
-                radio.type = 'radio';
-                radio.name = 'verbForm';
-                radio.value = form;
-                radio.id = form;
-                label.appendChild(radio);
-                label.appendChild(document.createTextNode(form));
-                optionsDiv.appendChild(label);
-            });
-
-            const tenseInfo = document.createElement('p');
-            tenseInfo.textContent = `Select the correct ${currentQuiz.tense} tense form:`;
-            optionsDiv.insertBefore(tenseInfo, optionsDiv.firstChild);
-        }
-
-        function checkAnswer() {
-            const selectedAnswer = document.querySelector(`input[name="${quizType}"]:checked`);
-            if (!selectedAnswer) {
-                alert('Please select an answer');
-                return;
-            }
-
-            let isCorrect;
-            if (quizType === 'tense') {
-                isCorrect = selectedAnswer.value === currentQuiz.tense;
-            } else {
-                isCorrect = selectedAnswer.value === currentVerb[`${currentQuiz.tense}Tense`];
-            }
-
-            if (isCorrect) {
-                score++;
-                alert('Correct!');
-            } else {
-                alert('Incorrect. Try again!');
-            }
-
-            updateScore();
-            generateQuiz();
-        }
-
-        function switchQuizType() {
-            quizType = quizType === 'tense' ? 'verbForm' : 'tense';
-            generateQuiz();
-        }
-
-        function updateScore() {
-            document.getElementById('score').textContent = `Score: ${score}`;
-        }
-
-        initializeApp();
-    </script>
+<a class="lb-skip" href="#main">Skip to the practice</a>
+<header class="top lb-noprint"><div class="wrap"><h1><a href="#practice">Tense Travelers</a></h1><p>English verbs, delivered in the right form.</p>
+<nav class="tabs" aria-label="Main"><a href="#practice">Practice</a><a href="#lookup">Look up</a><a href="#families">Families</a><a href="#sets">Sets</a><a href="#sheet">Sheet</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div id="app" class="wrap lb-noprint"><div class="card first"><p class="soft">For example:</p><p class="big">Yesterday we <span class="gap"><span class="lb-sr">blank</span></span> to the lake. <span class="soft">(go)</span></p><p>Practice is loading. If it does not appear, the <a href="#table">verb table</a> below works without it.</p></div></div>
+<noscript><p class="wrap"><strong>Practice and lookup need JavaScript.</strong> The full verb table and the guide below work without it.</p></noscript>
+<section id="table" class="wrap table-part" aria-labelledby="table-h">
+<h2 id="table-h" class="lb-noprint">All <b data-count="all">158</b> verbs</h2>
+<p class="lb-noprint">The table has <b data-count="irregular">129</b> irregular verbs and the regular ones people use most. A slash means that both forms are correct. Select a verb for its examples.</p>
+<div id="table-tools"></div>
+<p id="print-title" class="print-only">English verb forms</p>
+<div class="scroller" role="region" aria-labelledby="table-h" tabindex="0"><table id="verb-table"><thead><tr><th scope="col">Base form</th><th scope="col">Past</th><th scope="col">Past participle</th><th scope="col">-ing form</th><th scope="col">He/she/it</th><th scope="col">Meaning</th></tr></thead><tbody>
+<!-- verbs:start -->
+<tr id="verb-ask" data-id="ask"><th scope="row"><a href="#verb-ask">ask</a></th><td>asked</td><td>asked</td><td>asking</td><td>asks</td><td>to put a question, or request something</td></tr>
+<tr id="verb-be" data-id="be"><th scope="row"><a href="#verb-be">be</a></th><td>was / were</td><td>been</td><td>being</td><td>is</td><td>to exist, or to have a quality</td></tr>
+<tr id="verb-bear" data-id="bear"><th scope="row"><a href="#verb-bear">bear</a></th><td>bore</td><td>borne</td><td>bearing</td><td>bears</td><td>to carry, accept or put up with</td></tr>
+<tr id="verb-beat" data-id="beat"><th scope="row"><a href="#verb-beat">beat</a></th><td>beat</td><td>beaten</td><td>beating</td><td>beats</td><td>to do better than someone, or to hit many times</td></tr>
+<tr id="verb-become" data-id="become"><th scope="row"><a href="#verb-become">become</a></th><td>became</td><td>become</td><td>becoming</td><td>becomes</td><td>to change into something, or start to be</td></tr>
+<tr id="verb-begin" data-id="begin"><th scope="row"><a href="#verb-begin">begin</a></th><td>began</td><td>begun</td><td>beginning</td><td>begins</td><td>to start</td></tr>
+<tr id="verb-believe" data-id="believe"><th scope="row"><a href="#verb-believe">believe</a></th><td>believed</td><td>believed</td><td>believing</td><td>believes</td><td>to think that something is true</td></tr>
+<tr id="verb-bend" data-id="bend"><th scope="row"><a href="#verb-bend">bend</a></th><td>bent</td><td>bent</td><td>bending</td><td>bends</td><td>to make something curved, or to lean over</td></tr>
+<tr id="verb-bet" data-id="bet"><th scope="row"><a href="#verb-bet">bet</a></th><td>bet / betted</td><td>bet / betted</td><td>betting</td><td>bets</td><td>to risk something on a guess</td></tr>
+<tr id="verb-bite" data-id="bite"><th scope="row"><a href="#verb-bite">bite</a></th><td>bit</td><td>bitten</td><td>biting</td><td>bites</td><td>to cut into with your teeth</td></tr>
+<tr id="verb-bleed" data-id="bleed"><th scope="row"><a href="#verb-bleed">bleed</a></th><td>bled</td><td>bled</td><td>bleeding</td><td>bleeds</td><td>to lose blood</td></tr>
+<tr id="verb-blow" data-id="blow"><th scope="row"><a href="#verb-blow">blow</a></th><td>blew</td><td>blown</td><td>blowing</td><td>blows</td><td>to move air, or be moved by air</td></tr>
+<tr id="verb-break" data-id="break"><th scope="row"><a href="#verb-break">break</a></th><td>broke</td><td>broken</td><td>breaking</td><td>breaks</td><td>to come apart, or make something come apart</td></tr>
+<tr id="verb-bring" data-id="bring"><th scope="row"><a href="#verb-bring">bring</a></th><td>brought</td><td>brought</td><td>bringing</td><td>brings</td><td>to carry something or someone to a place</td></tr>
+<tr id="verb-build" data-id="build"><th scope="row"><a href="#verb-build">build</a></th><td>built</td><td>built</td><td>building</td><td>builds</td><td>to make by putting parts together</td></tr>
+<tr id="verb-burn" data-id="burn"><th scope="row"><a href="#verb-burn">burn</a></th><td>burned / burnt</td><td>burned / burnt</td><td>burning</td><td>burns</td><td>to be on fire, or damage by heat</td></tr>
+<tr id="verb-burst" data-id="burst"><th scope="row"><a href="#verb-burst">burst</a></th><td>burst</td><td>burst</td><td>bursting</td><td>bursts</td><td>to break open suddenly</td></tr>
+<tr id="verb-buy" data-id="buy"><th scope="row"><a href="#verb-buy">buy</a></th><td>bought</td><td>bought</td><td>buying</td><td>buys</td><td>to get something by paying for it</td></tr>
+<tr id="verb-call" data-id="call"><th scope="row"><a href="#verb-call">call</a></th><td>called</td><td>called</td><td>calling</td><td>calls</td><td>to phone, shout to, or give a name to</td></tr>
+<tr id="verb-catch" data-id="catch"><th scope="row"><a href="#verb-catch">catch</a></th><td>caught</td><td>caught</td><td>catching</td><td>catches</td><td>to take hold of something moving</td></tr>
+<tr id="verb-choose" data-id="choose"><th scope="row"><a href="#verb-choose">choose</a></th><td>chose</td><td>chosen</td><td>choosing</td><td>chooses</td><td>to pick from two or more things</td></tr>
+<tr id="verb-clean" data-id="clean"><th scope="row"><a href="#verb-clean">clean</a></th><td>cleaned</td><td>cleaned</td><td>cleaning</td><td>cleans</td><td>to make free of dirt</td></tr>
+<tr id="verb-cling" data-id="cling"><th scope="row"><a href="#verb-cling">cling</a></th><td>clung</td><td>clung</td><td>clinging</td><td>clings</td><td>to hold on tightly</td></tr>
+<tr id="verb-close" data-id="close"><th scope="row"><a href="#verb-close">close</a></th><td>closed</td><td>closed</td><td>closing</td><td>closes</td><td>to shut</td></tr>
+<tr id="verb-come" data-id="come"><th scope="row"><a href="#verb-come">come</a></th><td>came</td><td>come</td><td>coming</td><td>comes</td><td>to move toward here</td></tr>
+<tr id="verb-cook" data-id="cook"><th scope="row"><a href="#verb-cook">cook</a></th><td>cooked</td><td>cooked</td><td>cooking</td><td>cooks</td><td>to prepare food with heat</td></tr>
+<tr id="verb-cost" data-id="cost"><th scope="row"><a href="#verb-cost">cost</a></th><td>cost</td><td>cost</td><td>costing</td><td>costs</td><td>to have a price</td></tr>
+<tr id="verb-creep" data-id="creep"><th scope="row"><a href="#verb-creep">creep</a></th><td>crept</td><td>crept</td><td>creeping</td><td>creeps</td><td>to move slowly and quietly</td></tr>
+<tr id="verb-cut" data-id="cut"><th scope="row"><a href="#verb-cut">cut</a></th><td>cut</td><td>cut</td><td>cutting</td><td>cuts</td><td>to divide or open with something sharp</td></tr>
+<tr id="verb-dance" data-id="dance"><th scope="row"><a href="#verb-dance">dance</a></th><td>danced</td><td>danced</td><td>dancing</td><td>dances</td><td>to move to music</td></tr>
+<tr id="verb-deal" data-id="deal"><th scope="row"><a href="#verb-deal">deal</a></th><td>dealt</td><td>dealt</td><td>dealing</td><td>deals</td><td>to handle a matter, or to give out cards</td></tr>
+<tr id="verb-dig" data-id="dig"><th scope="row"><a href="#verb-dig">dig</a></th><td>dug</td><td>dug</td><td>digging</td><td>digs</td><td>to make a hole in the ground</td></tr>
+<tr id="verb-dive" data-id="dive"><th scope="row"><a href="#verb-dive">dive</a></th><td>dived / dove</td><td>dived</td><td>diving</td><td>dives</td><td>to jump into water head first</td></tr>
+<tr id="verb-do" data-id="do"><th scope="row"><a href="#verb-do">do</a></th><td>did</td><td>done</td><td>doing</td><td>does</td><td>to carry out an action or a task</td></tr>
+<tr id="verb-draw" data-id="draw"><th scope="row"><a href="#verb-draw">draw</a></th><td>drew</td><td>drawn</td><td>drawing</td><td>draws</td><td>to make a picture with a pen or pencil</td></tr>
+<tr id="verb-dream" data-id="dream"><th scope="row"><a href="#verb-dream">dream</a></th><td>dreamed / dreamt</td><td>dreamed / dreamt</td><td>dreaming</td><td>dreams</td><td>to see things in your mind while asleep</td></tr>
+<tr id="verb-drink" data-id="drink"><th scope="row"><a href="#verb-drink">drink</a></th><td>drank</td><td>drunk</td><td>drinking</td><td>drinks</td><td>to swallow a liquid</td></tr>
+<tr id="verb-drive" data-id="drive"><th scope="row"><a href="#verb-drive">drive</a></th><td>drove</td><td>driven</td><td>driving</td><td>drives</td><td>to control a car or other vehicle</td></tr>
+<tr id="verb-eat" data-id="eat"><th scope="row"><a href="#verb-eat">eat</a></th><td>ate</td><td>eaten</td><td>eating</td><td>eats</td><td>to put food in your mouth and swallow it</td></tr>
+<tr id="verb-fall" data-id="fall"><th scope="row"><a href="#verb-fall">fall</a></th><td>fell</td><td>fallen</td><td>falling</td><td>falls</td><td>to drop down</td></tr>
+<tr id="verb-feed" data-id="feed"><th scope="row"><a href="#verb-feed">feed</a></th><td>fed</td><td>fed</td><td>feeding</td><td>feeds</td><td>to give food to</td></tr>
+<tr id="verb-feel" data-id="feel"><th scope="row"><a href="#verb-feel">feel</a></th><td>felt</td><td>felt</td><td>feeling</td><td>feels</td><td>to have an emotion, or to notice by touch</td></tr>
+<tr id="verb-fight" data-id="fight"><th scope="row"><a href="#verb-fight">fight</a></th><td>fought</td><td>fought</td><td>fighting</td><td>fights</td><td>to struggle against someone or something</td></tr>
+<tr id="verb-find" data-id="find"><th scope="row"><a href="#verb-find">find</a></th><td>found</td><td>found</td><td>finding</td><td>finds</td><td>to discover something by looking or by luck</td></tr>
+<tr id="verb-flee" data-id="flee"><th scope="row"><a href="#verb-flee">flee</a></th><td>fled</td><td>fled</td><td>fleeing</td><td>flees</td><td>to run away from danger</td></tr>
+<tr id="verb-fly" data-id="fly"><th scope="row"><a href="#verb-fly">fly</a></th><td>flew</td><td>flown</td><td>flying</td><td>flies</td><td>to move through the air</td></tr>
+<tr id="verb-forbid" data-id="forbid"><th scope="row"><a href="#verb-forbid">forbid</a></th><td>forbade</td><td>forbidden</td><td>forbidding</td><td>forbids</td><td>to order someone not to do something</td></tr>
+<tr id="verb-forget" data-id="forget"><th scope="row"><a href="#verb-forget">forget</a></th><td>forgot</td><td>forgotten</td><td>forgetting</td><td>forgets</td><td>not to remember</td></tr>
+<tr id="verb-forgive" data-id="forgive"><th scope="row"><a href="#verb-forgive">forgive</a></th><td>forgave</td><td>forgiven</td><td>forgiving</td><td>forgives</td><td>to stop being angry with someone</td></tr>
+<tr id="verb-freeze" data-id="freeze"><th scope="row"><a href="#verb-freeze">freeze</a></th><td>froze</td><td>frozen</td><td>freezing</td><td>freezes</td><td>to turn into ice</td></tr>
+<tr id="verb-get" data-id="get"><th scope="row"><a href="#verb-get">get</a></th><td>got</td><td>gotten / got</td><td>getting</td><td>gets</td><td>to receive, obtain or become</td></tr>
+<tr id="verb-give" data-id="give"><th scope="row"><a href="#verb-give">give</a></th><td>gave</td><td>given</td><td>giving</td><td>gives</td><td>to hand something to someone</td></tr>
+<tr id="verb-go" data-id="go"><th scope="row"><a href="#verb-go">go</a></th><td>went</td><td>gone</td><td>going</td><td>goes</td><td>to move or travel to a place</td></tr>
+<tr id="verb-grind" data-id="grind"><th scope="row"><a href="#verb-grind">grind</a></th><td>ground</td><td>ground</td><td>grinding</td><td>grinds</td><td>to crush into powder</td></tr>
+<tr id="verb-grow" data-id="grow"><th scope="row"><a href="#verb-grow">grow</a></th><td>grew</td><td>grown</td><td>growing</td><td>grows</td><td>to get bigger, or to raise plants</td></tr>
+<tr id="verb-hang" data-id="hang"><th scope="row"><a href="#verb-hang">hang</a></th><td>hung</td><td>hung</td><td>hanging</td><td>hangs</td><td>to fix something at the top so the rest is free</td></tr>
+<tr id="verb-happen" data-id="happen"><th scope="row"><a href="#verb-happen">happen</a></th><td>happened</td><td>happened</td><td>happening</td><td>happens</td><td>to take place, often without a plan</td></tr>
+<tr id="verb-have" data-id="have"><th scope="row"><a href="#verb-have">have</a></th><td>had</td><td>had</td><td>having</td><td>has</td><td>to own, hold or experience</td></tr>
+<tr id="verb-hear" data-id="hear"><th scope="row"><a href="#verb-hear">hear</a></th><td>heard</td><td>heard</td><td>hearing</td><td>hears</td><td>to notice a sound with your ears</td></tr>
+<tr id="verb-help" data-id="help"><th scope="row"><a href="#verb-help">help</a></th><td>helped</td><td>helped</td><td>helping</td><td>helps</td><td>to make something easier for someone</td></tr>
+<tr id="verb-hide" data-id="hide"><th scope="row"><a href="#verb-hide">hide</a></th><td>hid</td><td>hidden</td><td>hiding</td><td>hides</td><td>to put or go where nobody can see</td></tr>
+<tr id="verb-hit" data-id="hit"><th scope="row"><a href="#verb-hit">hit</a></th><td>hit</td><td>hit</td><td>hitting</td><td>hits</td><td>to strike with force</td></tr>
+<tr id="verb-hold" data-id="hold"><th scope="row"><a href="#verb-hold">hold</a></th><td>held</td><td>held</td><td>holding</td><td>holds</td><td>to keep in your hands or arms</td></tr>
+<tr id="verb-hurt" data-id="hurt"><th scope="row"><a href="#verb-hurt">hurt</a></th><td>hurt</td><td>hurt</td><td>hurting</td><td>hurts</td><td>to cause pain, or to feel painful</td></tr>
+<tr id="verb-jump" data-id="jump"><th scope="row"><a href="#verb-jump">jump</a></th><td>jumped</td><td>jumped</td><td>jumping</td><td>jumps</td><td>to push yourself off the ground with your legs</td></tr>
+<tr id="verb-keep" data-id="keep"><th scope="row"><a href="#verb-keep">keep</a></th><td>kept</td><td>kept</td><td>keeping</td><td>keeps</td><td>to continue to have or do something</td></tr>
+<tr id="verb-kneel" data-id="kneel"><th scope="row"><a href="#verb-kneel">kneel</a></th><td>knelt / kneeled</td><td>knelt / kneeled</td><td>kneeling</td><td>kneels</td><td>to rest on your knees</td></tr>
+<tr id="verb-know" data-id="know"><th scope="row"><a href="#verb-know">know</a></th><td>knew</td><td>known</td><td>knowing</td><td>knows</td><td>to have information in your mind</td></tr>
+<tr id="verb-lay" data-id="lay"><th scope="row"><a href="#verb-lay">lay</a></th><td>laid</td><td>laid</td><td>laying</td><td>lays</td><td>to put something down flat</td></tr>
+<tr id="verb-lead" data-id="lead"><th scope="row"><a href="#verb-lead">lead</a></th><td>led</td><td>led</td><td>leading</td><td>leads</td><td>to go first and show the way</td></tr>
+<tr id="verb-learn" data-id="learn"><th scope="row"><a href="#verb-learn">learn</a></th><td>learned / learnt</td><td>learned / learnt</td><td>learning</td><td>learns</td><td>to get knowledge or a skill</td></tr>
+<tr id="verb-leave" data-id="leave"><th scope="row"><a href="#verb-leave">leave</a></th><td>left</td><td>left</td><td>leaving</td><td>leaves</td><td>to go away from, or not take with you</td></tr>
+<tr id="verb-lend" data-id="lend"><th scope="row"><a href="#verb-lend">lend</a></th><td>lent</td><td>lent</td><td>lending</td><td>lends</td><td>to give something for a short time</td></tr>
+<tr id="verb-let" data-id="let"><th scope="row"><a href="#verb-let">let</a></th><td>let</td><td>let</td><td>letting</td><td>lets</td><td>to allow</td></tr>
+<tr id="verb-lie" data-id="lie"><th scope="row"><a href="#verb-lie">lie</a></th><td>lay</td><td>lain</td><td>lying</td><td>lies</td><td>to rest flat on something</td></tr>
+<tr id="verb-lie-untrue" data-id="lie-untrue"><th scope="row"><a href="#verb-lie-untrue">lie</a></th><td>lied</td><td>lied</td><td>lying</td><td>lies</td><td>to say something that is not true</td></tr>
+<tr id="verb-light" data-id="light"><th scope="row"><a href="#verb-light">light</a></th><td>lit / lighted</td><td>lit / lighted</td><td>lighting</td><td>lights</td><td>to make something start to burn or shine</td></tr>
+<tr id="verb-like" data-id="like"><th scope="row"><a href="#verb-like">like</a></th><td>liked</td><td>liked</td><td>liking</td><td>likes</td><td>to enjoy, or find pleasant</td></tr>
+<tr id="verb-listen" data-id="listen"><th scope="row"><a href="#verb-listen">listen</a></th><td>listened</td><td>listened</td><td>listening</td><td>listens</td><td>to pay attention to a sound</td></tr>
+<tr id="verb-live" data-id="live"><th scope="row"><a href="#verb-live">live</a></th><td>lived</td><td>lived</td><td>living</td><td>lives</td><td>to have your home somewhere, or be alive</td></tr>
+<tr id="verb-look" data-id="look"><th scope="row"><a href="#verb-look">look</a></th><td>looked</td><td>looked</td><td>looking</td><td>looks</td><td>to turn your eyes to something</td></tr>
+<tr id="verb-lose" data-id="lose"><th scope="row"><a href="#verb-lose">lose</a></th><td>lost</td><td>lost</td><td>losing</td><td>loses</td><td>to no longer have something, or not to win</td></tr>
+<tr id="verb-make" data-id="make"><th scope="row"><a href="#verb-make">make</a></th><td>made</td><td>made</td><td>making</td><td>makes</td><td>to create or produce something</td></tr>
+<tr id="verb-mean" data-id="mean"><th scope="row"><a href="#verb-mean">mean</a></th><td>meant</td><td>meant</td><td>meaning</td><td>means</td><td>to have as a meaning, or to intend</td></tr>
+<tr id="verb-meet" data-id="meet"><th scope="row"><a href="#verb-meet">meet</a></th><td>met</td><td>met</td><td>meeting</td><td>meets</td><td>to come together with someone</td></tr>
+<tr id="verb-move" data-id="move"><th scope="row"><a href="#verb-move">move</a></th><td>moved</td><td>moved</td><td>moving</td><td>moves</td><td>to change place or position</td></tr>
+<tr id="verb-need" data-id="need"><th scope="row"><a href="#verb-need">need</a></th><td>needed</td><td>needed</td><td>needing</td><td>needs</td><td>to have to have something</td></tr>
+<tr id="verb-open" data-id="open"><th scope="row"><a href="#verb-open">open</a></th><td>opened</td><td>opened</td><td>opening</td><td>opens</td><td>to make something not closed</td></tr>
+<tr id="verb-pay" data-id="pay"><th scope="row"><a href="#verb-pay">pay</a></th><td>paid</td><td>paid</td><td>paying</td><td>pays</td><td>to give money for something</td></tr>
+<tr id="verb-play" data-id="play"><th scope="row"><a href="#verb-play">play</a></th><td>played</td><td>played</td><td>playing</td><td>plays</td><td>to have fun, do a sport or make music</td></tr>
+<tr id="verb-prove" data-id="prove"><th scope="row"><a href="#verb-prove">prove</a></th><td>proved</td><td>proven / proved</td><td>proving</td><td>proves</td><td>to show that something is true</td></tr>
+<tr id="verb-put" data-id="put"><th scope="row"><a href="#verb-put">put</a></th><td>put</td><td>put</td><td>putting</td><td>puts</td><td>to place something somewhere</td></tr>
+<tr id="verb-quit" data-id="quit"><th scope="row"><a href="#verb-quit">quit</a></th><td>quit / quitted</td><td>quit / quitted</td><td>quitting</td><td>quits</td><td>to stop doing something, or leave a job</td></tr>
+<tr id="verb-read" data-id="read"><th scope="row"><a href="#verb-read">read</a></th><td>read</td><td>read</td><td>reading</td><td>reads</td><td>to look at words and understand them</td></tr>
+<tr id="verb-ride" data-id="ride"><th scope="row"><a href="#verb-ride">ride</a></th><td>rode</td><td>ridden</td><td>riding</td><td>rides</td><td>to sit on and control a bike or horse</td></tr>
+<tr id="verb-ring" data-id="ring"><th scope="row"><a href="#verb-ring">ring</a></th><td>rang</td><td>rung</td><td>ringing</td><td>rings</td><td>to make the sound of a bell, or to phone</td></tr>
+<tr id="verb-rise" data-id="rise"><th scope="row"><a href="#verb-rise">rise</a></th><td>rose</td><td>risen</td><td>rising</td><td>rises</td><td>to go up</td></tr>
+<tr id="verb-run" data-id="run"><th scope="row"><a href="#verb-run">run</a></th><td>ran</td><td>run</td><td>running</td><td>runs</td><td>to move fast on your feet</td></tr>
+<tr id="verb-say" data-id="say"><th scope="row"><a href="#verb-say">say</a></th><td>said</td><td>said</td><td>saying</td><td>says</td><td>to speak words</td></tr>
+<tr id="verb-see" data-id="see"><th scope="row"><a href="#verb-see">see</a></th><td>saw</td><td>seen</td><td>seeing</td><td>sees</td><td>to notice with your eyes</td></tr>
+<tr id="verb-seek" data-id="seek"><th scope="row"><a href="#verb-seek">seek</a></th><td>sought</td><td>sought</td><td>seeking</td><td>seeks</td><td>to look for, or try to get</td></tr>
+<tr id="verb-seem" data-id="seem"><th scope="row"><a href="#verb-seem">seem</a></th><td>seemed</td><td>seemed</td><td>seeming</td><td>seems</td><td>to look or feel a certain way</td></tr>
+<tr id="verb-sell" data-id="sell"><th scope="row"><a href="#verb-sell">sell</a></th><td>sold</td><td>sold</td><td>selling</td><td>sells</td><td>to give something in return for money</td></tr>
+<tr id="verb-send" data-id="send"><th scope="row"><a href="#verb-send">send</a></th><td>sent</td><td>sent</td><td>sending</td><td>sends</td><td>to make something go to a place or person</td></tr>
+<tr id="verb-set" data-id="set"><th scope="row"><a href="#verb-set">set</a></th><td>set</td><td>set</td><td>setting</td><td>sets</td><td>to put in place, or make ready</td></tr>
+<tr id="verb-sew" data-id="sew"><th scope="row"><a href="#verb-sew">sew</a></th><td>sewed</td><td>sewn / sewed</td><td>sewing</td><td>sews</td><td>to join cloth with a needle and thread</td></tr>
+<tr id="verb-shake" data-id="shake"><th scope="row"><a href="#verb-shake">shake</a></th><td>shook</td><td>shaken</td><td>shaking</td><td>shakes</td><td>to move quickly from side to side</td></tr>
+<tr id="verb-shine" data-id="shine"><th scope="row"><a href="#verb-shine">shine</a></th><td>shone / shined</td><td>shone / shined</td><td>shining</td><td>shines</td><td>to give out bright light</td></tr>
+<tr id="verb-shoot" data-id="shoot"><th scope="row"><a href="#verb-shoot">shoot</a></th><td>shot</td><td>shot</td><td>shooting</td><td>shoots</td><td>to fire a weapon, kick or throw at a goal, or film</td></tr>
+<tr id="verb-show" data-id="show"><th scope="row"><a href="#verb-show">show</a></th><td>showed</td><td>shown / showed</td><td>showing</td><td>shows</td><td>to let someone see something</td></tr>
+<tr id="verb-shrink" data-id="shrink"><th scope="row"><a href="#verb-shrink">shrink</a></th><td>shrank / shrunk</td><td>shrunk</td><td>shrinking</td><td>shrinks</td><td>to become smaller</td></tr>
+<tr id="verb-shut" data-id="shut"><th scope="row"><a href="#verb-shut">shut</a></th><td>shut</td><td>shut</td><td>shutting</td><td>shuts</td><td>to close</td></tr>
+<tr id="verb-sing" data-id="sing"><th scope="row"><a href="#verb-sing">sing</a></th><td>sang</td><td>sung</td><td>singing</td><td>sings</td><td>to make music with your voice</td></tr>
+<tr id="verb-sink" data-id="sink"><th scope="row"><a href="#verb-sink">sink</a></th><td>sank / sunk</td><td>sunk</td><td>sinking</td><td>sinks</td><td>to go down below the surface</td></tr>
+<tr id="verb-sit" data-id="sit"><th scope="row"><a href="#verb-sit">sit</a></th><td>sat</td><td>sat</td><td>sitting</td><td>sits</td><td>to rest on your bottom, for example on a chair</td></tr>
+<tr id="verb-sleep" data-id="sleep"><th scope="row"><a href="#verb-sleep">sleep</a></th><td>slept</td><td>slept</td><td>sleeping</td><td>sleeps</td><td>to rest with your eyes closed and not be awake</td></tr>
+<tr id="verb-slide" data-id="slide"><th scope="row"><a href="#verb-slide">slide</a></th><td>slid</td><td>slid</td><td>sliding</td><td>slides</td><td>to move smoothly over a surface</td></tr>
+<tr id="verb-smell" data-id="smell"><th scope="row"><a href="#verb-smell">smell</a></th><td>smelled / smelt</td><td>smelled / smelt</td><td>smelling</td><td>smells</td><td>to notice or give off a scent</td></tr>
+<tr id="verb-sneak" data-id="sneak"><th scope="row"><a href="#verb-sneak">sneak</a></th><td>sneaked / snuck</td><td>sneaked / snuck</td><td>sneaking</td><td>sneaks</td><td>to move quietly so that nobody notices</td></tr>
+<tr id="verb-speak" data-id="speak"><th scope="row"><a href="#verb-speak">speak</a></th><td>spoke</td><td>spoken</td><td>speaking</td><td>speaks</td><td>to say words, or use a language</td></tr>
+<tr id="verb-spell" data-id="spell"><th scope="row"><a href="#verb-spell">spell</a></th><td>spelled / spelt</td><td>spelled / spelt</td><td>spelling</td><td>spells</td><td>to write or say the letters of a word in order</td></tr>
+<tr id="verb-spend" data-id="spend"><th scope="row"><a href="#verb-spend">spend</a></th><td>spent</td><td>spent</td><td>spending</td><td>spends</td><td>to use money or time</td></tr>
+<tr id="verb-spill" data-id="spill"><th scope="row"><a href="#verb-spill">spill</a></th><td>spilled / spilt</td><td>spilled / spilt</td><td>spilling</td><td>spills</td><td>to let liquid fall out by accident</td></tr>
+<tr id="verb-spin" data-id="spin"><th scope="row"><a href="#verb-spin">spin</a></th><td>spun</td><td>spun</td><td>spinning</td><td>spins</td><td>to turn around quickly</td></tr>
+<tr id="verb-split" data-id="split"><th scope="row"><a href="#verb-split">split</a></th><td>split</td><td>split</td><td>splitting</td><td>splits</td><td>to divide into parts</td></tr>
+<tr id="verb-spread" data-id="spread"><th scope="row"><a href="#verb-spread">spread</a></th><td>spread</td><td>spread</td><td>spreading</td><td>spreads</td><td>to open out, or to cover a wider area</td></tr>
+<tr id="verb-spring" data-id="spring"><th scope="row"><a href="#verb-spring">spring</a></th><td>sprang / sprung</td><td>sprung</td><td>springing</td><td>springs</td><td>to jump or appear suddenly</td></tr>
+<tr id="verb-stand" data-id="stand"><th scope="row"><a href="#verb-stand">stand</a></th><td>stood</td><td>stood</td><td>standing</td><td>stands</td><td>to be on your feet</td></tr>
+<tr id="verb-start" data-id="start"><th scope="row"><a href="#verb-start">start</a></th><td>started</td><td>started</td><td>starting</td><td>starts</td><td>to begin</td></tr>
+<tr id="verb-steal" data-id="steal"><th scope="row"><a href="#verb-steal">steal</a></th><td>stole</td><td>stolen</td><td>stealing</td><td>steals</td><td>to take something that is not yours</td></tr>
+<tr id="verb-stick" data-id="stick"><th scope="row"><a href="#verb-stick">stick</a></th><td>stuck</td><td>stuck</td><td>sticking</td><td>sticks</td><td>to fix with glue, or be unable to move</td></tr>
+<tr id="verb-sting" data-id="sting"><th scope="row"><a href="#verb-sting">sting</a></th><td>stung</td><td>stung</td><td>stinging</td><td>stings</td><td>to hurt with a sharp point, as a bee does</td></tr>
+<tr id="verb-strike" data-id="strike"><th scope="row"><a href="#verb-strike">strike</a></th><td>struck</td><td>struck</td><td>striking</td><td>strikes</td><td>to hit, or to stop work as a protest</td></tr>
+<tr id="verb-swear" data-id="swear"><th scope="row"><a href="#verb-swear">swear</a></th><td>swore</td><td>sworn</td><td>swearing</td><td>swears</td><td>to make a serious promise, or to use bad words</td></tr>
+<tr id="verb-sweep" data-id="sweep"><th scope="row"><a href="#verb-sweep">sweep</a></th><td>swept</td><td>swept</td><td>sweeping</td><td>sweeps</td><td>to clean with a brush</td></tr>
+<tr id="verb-swim" data-id="swim"><th scope="row"><a href="#verb-swim">swim</a></th><td>swam</td><td>swum</td><td>swimming</td><td>swims</td><td>to move through water using your body</td></tr>
+<tr id="verb-swing" data-id="swing"><th scope="row"><a href="#verb-swing">swing</a></th><td>swung</td><td>swung</td><td>swinging</td><td>swings</td><td>to move back and forth from a fixed point</td></tr>
+<tr id="verb-take" data-id="take"><th scope="row"><a href="#verb-take">take</a></th><td>took</td><td>taken</td><td>taking</td><td>takes</td><td>to get hold of, or to carry away</td></tr>
+<tr id="verb-talk" data-id="talk"><th scope="row"><a href="#verb-talk">talk</a></th><td>talked</td><td>talked</td><td>talking</td><td>talks</td><td>to have a conversation</td></tr>
+<tr id="verb-teach" data-id="teach"><th scope="row"><a href="#verb-teach">teach</a></th><td>taught</td><td>taught</td><td>teaching</td><td>teaches</td><td>to help someone learn</td></tr>
+<tr id="verb-tear" data-id="tear"><th scope="row"><a href="#verb-tear">tear</a></th><td>tore</td><td>torn</td><td>tearing</td><td>tears</td><td>to pull apart, as with paper or cloth</td></tr>
+<tr id="verb-tell" data-id="tell"><th scope="row"><a href="#verb-tell">tell</a></th><td>told</td><td>told</td><td>telling</td><td>tells</td><td>to give information to someone</td></tr>
+<tr id="verb-think" data-id="think"><th scope="row"><a href="#verb-think">think</a></th><td>thought</td><td>thought</td><td>thinking</td><td>thinks</td><td>to use your mind, or have an opinion</td></tr>
+<tr id="verb-throw" data-id="throw"><th scope="row"><a href="#verb-throw">throw</a></th><td>threw</td><td>thrown</td><td>throwing</td><td>throws</td><td>to send through the air with your hand</td></tr>
+<tr id="verb-try" data-id="try"><th scope="row"><a href="#verb-try">try</a></th><td>tried</td><td>tried</td><td>trying</td><td>tries</td><td>to make an effort, or test something</td></tr>
+<tr id="verb-turn" data-id="turn"><th scope="row"><a href="#verb-turn">turn</a></th><td>turned</td><td>turned</td><td>turning</td><td>turns</td><td>to go around, or change direction</td></tr>
+<tr id="verb-understand" data-id="understand"><th scope="row"><a href="#verb-understand">understand</a></th><td>understood</td><td>understood</td><td>understanding</td><td>understands</td><td>to know what something means</td></tr>
+<tr id="verb-use" data-id="use"><th scope="row"><a href="#verb-use">use</a></th><td>used</td><td>used</td><td>using</td><td>uses</td><td>to do something with a tool or thing</td></tr>
+<tr id="verb-wake" data-id="wake"><th scope="row"><a href="#verb-wake">wake</a></th><td>woke / waked</td><td>woken / waked</td><td>waking</td><td>wakes</td><td>to stop sleeping, or make someone stop sleeping</td></tr>
+<tr id="verb-want" data-id="want"><th scope="row"><a href="#verb-want">want</a></th><td>wanted</td><td>wanted</td><td>wanting</td><td>wants</td><td>to wish for something</td></tr>
+<tr id="verb-wash" data-id="wash"><th scope="row"><a href="#verb-wash">wash</a></th><td>washed</td><td>washed</td><td>washing</td><td>washes</td><td>to clean with water</td></tr>
+<tr id="verb-watch" data-id="watch"><th scope="row"><a href="#verb-watch">watch</a></th><td>watched</td><td>watched</td><td>watching</td><td>watches</td><td>to look at something for a time</td></tr>
+<tr id="verb-wear" data-id="wear"><th scope="row"><a href="#verb-wear">wear</a></th><td>wore</td><td>worn</td><td>wearing</td><td>wears</td><td>to have clothes on your body</td></tr>
+<tr id="verb-weep" data-id="weep"><th scope="row"><a href="#verb-weep">weep</a></th><td>wept</td><td>wept</td><td>weeping</td><td>weeps</td><td>to cry, often quietly</td></tr>
+<tr id="verb-win" data-id="win"><th scope="row"><a href="#verb-win">win</a></th><td>won</td><td>won</td><td>winning</td><td>wins</td><td>to come first in a game or contest</td></tr>
+<tr id="verb-wind" data-id="wind"><th scope="row"><a href="#verb-wind">wind</a></th><td>wound</td><td>wound</td><td>winding</td><td>winds</td><td>to turn or twist something around</td></tr>
+<tr id="verb-work" data-id="work"><th scope="row"><a href="#verb-work">work</a></th><td>worked</td><td>worked</td><td>working</td><td>works</td><td>to do a job, or to function correctly</td></tr>
+<tr id="verb-write" data-id="write"><th scope="row"><a href="#verb-write">write</a></th><td>wrote</td><td>written</td><td>writing</td><td>writes</td><td>to put words on paper or a screen</td></tr>
+<!-- verbs:end -->
+</tbody></table></div>
+<p class="print-only">Made with Tense Travelers by Larry Battle, larrybattle.me/p/verbs</p>
+</section>
+<article class="wrap guide lb-noprint" aria-labelledby="guide-h">
+<h2 id="guide-h">How to choose the right verb form</h2>
+<p>Most English verb mistakes come from mixing up two forms: the <strong>past</strong> and the <strong>past participle</strong>. For regular verbs they look the same, as in <em>played</em> and <em>have played</em>. For many irregular verbs they are different.</p>
+<div class="guide-cols"><section><h3>What is an irregular verb?</h3><p>It is a verb that does not simply add <em>-ed</em> for the past. <em>Play</em> is regular: <em>play, played, played</em>. <em>Go</em> is irregular: <em>go, went, gone</em>. Some irregular verbs never change at all, such as <em>cut, cut, cut</em>. Many of the most common verbs in English are irregular, including <em>be, have, do</em> and <em>say</em>.</p></section>
+<section><h3>Past tense or past participle?</h3><p>The <strong>past tense</strong> works alone: <em>She <strong>ate</strong> lunch.</em> The <strong>past participle</strong> needs a helper. With <em>have</em> it tells what is already done: <em>She has <strong>eaten</strong>.</em> With <em>be</em> it tells what happened to something: <em>The cake was <strong>eaten</strong>.</em></p></section>
+<section><h3>“Went” or “gone”: which is correct?</h3><p>Both are, in different places. Say <strong>I went</strong> or <strong>I have gone</strong>, but never “I have went”. The past form, <em>went</em>, stands alone: <em>Yesterday I went home.</em> The past participle, <em>gone</em>, comes after <em>have, has</em> or <em>had</em>: <em>She has already gone home.</em> The same rule decides <em>saw</em> or <em>seen</em>, <em>did</em> or <em>done</em>, and <em>ran</em> or <em>run</em>.</p></section>
+<section><h3>“Sank” or “sunk”?</h3><p><em>The boat <strong>sank</strong> last night</em>, but <em>the boat <strong>has sunk</strong></em>. The same goes for <em>sang</em> and <em>sung</em>, <em>rang</em> and <em>rung</em>, and <em>drank</em> and <em>drunk</em>. Some American dictionaries also allow <em>sunk</em> as the past. <em>Sank</em> is safe everywhere.</p></section>
+<section><h3>“Lie” or “lay”?</h3><p>You <strong>lie</strong> down. You <strong>lay</strong> something down. The trouble is that the past of <em>lie</em> is <em>lay</em>: <em>Yesterday I lay on the sofa.</em> The past of <em>lay</em> is <em>laid</em>: <em>Yesterday I laid the book on the desk.</em></p></section>
+<section><h3>“Learned” or “learnt”?</h3><p>Both are correct. American English uses <em>learned</em>, and British English uses both. <em>Burned</em> and <em>burnt</em>, <em>dreamed</em> and <em>dreamt</em>, and <em>gotten</em> and <em>got</em> also differ by place. Practice here accepts both forms.</p></section></div>
+<h3>Words that tell you the tense</h3>
+<table class="plain"><thead><tr><th scope="col">You see</th><th scope="col">Use</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row">yesterday, last week, two days ago, in 1912</th><td>past</td><td>The Titanic sank in 1912.</td></tr>
+<tr><th scope="row">have or has, with since, already, yet or ever</th><td>past participle</td><td>Have you ever ridden a camel?</td></tr>
+<tr><th scope="row">am, is or are, with right now or Look!</th><td>-ing form</td><td>Look! The bus is coming.</td></tr>
+<tr><th scope="row">these days, or doesn’t she? at the end</th><td>base or -s form</td><td>She speaks four languages, doesn’t she?</td></tr>
+<tr><th scope="row">will</th><td>base form</td><td>I will write to you tomorrow.</td></tr></tbody></table>
+<h3>Irregular verb patterns</h3><p>Learning verbs in families is easier than learning a list from A to Z.</p>
+<div class="scroller open" role="region" aria-label="Irregular verb patterns" tabindex="0"><table class="plain"><thead><tr><th scope="col">Pattern</th><th scope="col">How it works</th><th scope="col">Verbs</th></tr></thead><tbody>
+<!-- families:start -->
+<tr><th scope="row">go, went, gone</th><td>Every form is different and there is no pattern, so learn these one by one. They are among the most used verbs in English.</td><td><a href="#verb-be">be</a>, <a href="#verb-do">do</a>, <a href="#verb-go">go</a>, <a href="#verb-lie">lie</a>, <a href="#verb-see">see</a></td></tr>
+<tr><th scope="row">make, made, made</th><td>The past and the participle are the same word. Learn one new form and you know both.</td><td><a href="#verb-have">have</a>, <a href="#verb-hear">hear</a>, <a href="#verb-hold">hold</a>, <a href="#verb-light">light</a>, <a href="#verb-lose">lose</a>, <a href="#verb-make">make</a>, <a href="#verb-shine">shine</a>, <a href="#verb-shoot">shoot</a></td></tr>
+<tr><th scope="row">cut, cut, cut</th><td>All three forms are spelled the same. The rest of the sentence shows the time. Only he/she/it adds an s: he cuts now, he cut it yesterday.</td><td><a href="#verb-bet">bet</a>, <a href="#verb-burst">burst</a>, <a href="#verb-cost">cost</a>, <a href="#verb-cut">cut</a>, <a href="#verb-hit">hit</a>, <a href="#verb-hurt">hurt</a>, <a href="#verb-let">let</a>, <a href="#verb-put">put</a></td></tr>
+<tr><th scope="row">sing, sang, sung</th><td>The vowel steps from i to a to u. The a form stands alone (I sang). The u form needs have, has or had (I have sung).</td><td><a href="#verb-begin">begin</a>, <a href="#verb-drink">drink</a>, <a href="#verb-ring">ring</a>, <a href="#verb-shrink">shrink</a>, <a href="#verb-sing">sing</a>, <a href="#verb-sink">sink</a>, <a href="#verb-spring">spring</a>, <a href="#verb-swim">swim</a></td></tr>
+<tr><th scope="row">think, thought, thought</th><td>Both past forms end in the same sound. Verbs with an a in them, teach and catch, use -aught. The others use -ought.</td><td><a href="#verb-bring">bring</a>, <a href="#verb-buy">buy</a>, <a href="#verb-catch">catch</a>, <a href="#verb-fight">fight</a>, <a href="#verb-seek">seek</a>, <a href="#verb-teach">teach</a>, <a href="#verb-think">think</a></td></tr>
+<tr><th scope="row">play, played, played</th><td>Add -ed for both forms. After e add only d (danced). After a consonant and y, change y to i (tried).</td><td><a href="#verb-ask">ask</a>, <a href="#verb-believe">believe</a>, <a href="#verb-call">call</a>, <a href="#verb-clean">clean</a>, <a href="#verb-close">close</a>, <a href="#verb-cook">cook</a>, <a href="#verb-dance">dance</a>, <a href="#verb-happen">happen</a></td></tr>
+<tr><th scope="row">keep, kept, kept</th><td>The long ee or ea sound becomes a short e, and the word ends in a t sound.</td><td><a href="#verb-creep">creep</a>, <a href="#verb-deal">deal</a>, <a href="#verb-feel">feel</a>, <a href="#verb-keep">keep</a>, <a href="#verb-leave">leave</a>, <a href="#verb-mean">mean</a>, <a href="#verb-sleep">sleep</a>, <a href="#verb-sweep">sweep</a></td></tr>
+<tr><th scope="row">take, took, taken</th><td>The participle ends in -en or -n. If you hear that ending, the sentence needs have, has or had.</td><td><a href="#verb-beat">beat</a>, <a href="#verb-bite">bite</a>, <a href="#verb-eat">eat</a>, <a href="#verb-fall">fall</a>, <a href="#verb-forbid">forbid</a>, <a href="#verb-forgive">forgive</a>, <a href="#verb-give">give</a>, <a href="#verb-hide">hide</a></td></tr>
+<tr><th scope="row">break, broke, broken</th><td>The past has an o, and the participle is usually the past plus -n or -en: broke, broken. Got and gotten work the same way.</td><td><a href="#verb-break">break</a>, <a href="#verb-choose">choose</a>, <a href="#verb-forget">forget</a>, <a href="#verb-freeze">freeze</a>, <a href="#verb-get">get</a>, <a href="#verb-speak">speak</a>, <a href="#verb-steal">steal</a>, <a href="#verb-wake">wake</a></td></tr>
+<tr><th scope="row">grow, grew, grown</th><td>The past ends in -ew and the participle ends in -wn: flew, flown. Never say &quot;growed&quot; or &quot;knowed&quot;.</td><td><a href="#verb-blow">blow</a>, <a href="#verb-draw">draw</a>, <a href="#verb-fly">fly</a>, <a href="#verb-grow">grow</a>, <a href="#verb-know">know</a>, <a href="#verb-throw">throw</a></td></tr>
+<tr><th scope="row">find, found, found</th><td>The long i becomes ou, and both past forms match.</td><td><a href="#verb-find">find</a>, <a href="#verb-grind">grind</a>, <a href="#verb-wind">wind</a></td></tr>
+<tr><th scope="row">send, sent, sent</th><td>The last d becomes a t. Both past forms match.</td><td><a href="#verb-bend">bend</a>, <a href="#verb-build">build</a>, <a href="#verb-lend">lend</a>, <a href="#verb-send">send</a>, <a href="#verb-spend">spend</a></td></tr>
+<tr><th scope="row">feed, fed, fed</th><td>Only the vowel gets shorter. Both past forms match.</td><td><a href="#verb-bleed">bleed</a>, <a href="#verb-feed">feed</a>, <a href="#verb-flee">flee</a>, <a href="#verb-lead">lead</a>, <a href="#verb-meet">meet</a></td></tr>
+<tr><th scope="row">pay, paid, paid</th><td>Three verbs change to -aid (paid, laid, said) and two to -old (sold, told).</td><td><a href="#verb-lay">lay</a>, <a href="#verb-pay">pay</a>, <a href="#verb-say">say</a>, <a href="#verb-sell">sell</a>, <a href="#verb-tell">tell</a></td></tr>
+<tr><th scope="row">stick, stuck, stuck</th><td>The vowel becomes u, or o in won, and both past forms match. There is no a form as in sang.</td><td><a href="#verb-cling">cling</a>, <a href="#verb-dig">dig</a>, <a href="#verb-hang">hang</a>, <a href="#verb-spin">spin</a>, <a href="#verb-stick">stick</a>, <a href="#verb-sting">sting</a>, <a href="#verb-strike">strike</a>, <a href="#verb-swing">swing</a></td></tr>
+<tr><th scope="row">drive, drove, driven</th><td>The past takes an o. The participle goes back to i and adds -en, and it is said with a short i.</td><td><a href="#verb-drive">drive</a>, <a href="#verb-ride">ride</a>, <a href="#verb-rise">rise</a>, <a href="#verb-write">write</a></td></tr>
+<tr><th scope="row">wear, wore, worn</th><td>The past ends in -ore. The participle ends in -orn, or -orne in borne.</td><td><a href="#verb-bear">bear</a>, <a href="#verb-swear">swear</a>, <a href="#verb-tear">tear</a>, <a href="#verb-wear">wear</a></td></tr>
+<tr><th scope="row">come, came, come</th><td>The participle goes back to the first form: I came, I have come. This is why &quot;I have came&quot; and &quot;I have ran&quot; are mistakes.</td><td><a href="#verb-become">become</a>, <a href="#verb-come">come</a>, <a href="#verb-run">run</a></td></tr>
+<tr><th scope="row">learn, learned or learnt</th><td>Two spellings are both correct, often one more American and one more British. Pick one and keep to it.</td><td><a href="#verb-burn">burn</a>, <a href="#verb-dive">dive</a>, <a href="#verb-dream">dream</a>, <a href="#verb-kneel">kneel</a>, <a href="#verb-learn">learn</a>, <a href="#verb-smell">smell</a>, <a href="#verb-spell">spell</a>, <a href="#verb-spill">spill</a></td></tr>
+<tr><th scope="row">show, showed, shown</th><td>The past is regular. The participle often ends in -n, and the -ed form is also accepted.</td><td><a href="#verb-prove">prove</a>, <a href="#verb-sew">sew</a>, <a href="#verb-show">show</a></td></tr>
+<!-- families:end -->
+</tbody></table></div>
+<h3>How practice works</h3><p>Each sentence has one gap and enough clues for one tense. After you answer, the clue words are marked and explained. A form you miss returns the next day in a different sentence. Forms you know return after longer and longer breaks. You can stop whenever you like, and nothing is lost if you skip a week.</p>
+</article>
+</main>
+<footer class="lb-noprint"><div class="wrap lb-creator"><p>Made by <a href="https://larrybattle.me">Larry Battle, Software Engineer</a>. Questions, or a verb you would like added? Visit his site for more information and to get in touch. <a href="../../privacy.html">Privacy</a></p></div></footer>
 </body>
 </html>

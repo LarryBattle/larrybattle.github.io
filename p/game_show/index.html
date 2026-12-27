@@ -1,62 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Who Wants to Be a Millionaire?</title>
-    <link rel="stylesheet" href="styles.css"> <!-- Placeholder for our CSS file -->
-    <script src="script.js" defer></script> <!-- Placeholder for our JavaScript file -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a quiz game for class or family night, free</title>
+<meta name="description" content="Play or host a quiz with 241 checked questions, or paste your own from a spreadsheet. Teams, buzzers and a big-screen view. No account needed.">
+<link rel="canonical" href="https://larrybattle.me/p/game_show/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#c8281e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Slightly Richer: make a quiz game for class or family night">
+<meta property="og:description" content="241 checked questions, your own packs, team buzzers and very small prizes. Free, with no account.">
+<meta property="og:url" content="https://larrybattle.me/p/game_show/">
+<meta property="og:image" content="https://larrybattle.me/p/game_show/og.png">
+<meta property="og:image:alt" content="Baron Bling, a quiz host in an oversized red cape, beside the words Slightly Richer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c8281e' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ffc629' stroke='%2314182e' stroke-width='3'/%3E%3Cpath fill='%2314182e' d='M16 8l2.400 5 5.600.700-4.100 3.800 1.100 5.500-5-2.800-5 2.800 1.100-5.500L8 13.700l5.600-.700z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Bowlby+One&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Bowlby+One&display=swap"></noscript>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"vue":"https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Slightly Richer","url":"https://larrybattle.me/p/game_show/","description":"A quiz game to play alone or host for teams, with checked questions and your own question packs.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Larry Battle","url":"https://larrybattle.me"}},
+{"@type":"Quiz","name":"Slightly Richer sample questions","url":"https://larrybattle.me/p/game_show/","about":{"@type":"Thing","name":"General knowledge"},"author":{"@type":"Person","name":"Larry Battle","url":"https://larrybattle.me"},"hasPart":[
+{"@type":"Question","name":"Which fruit is dried to make raisins?","acceptedAnswer":{"@type":"Answer","text":"Grapes"}},
+{"@type":"Question","name":"In J. R. R. Tolkien's books, what is the homeland of the hobbits?","acceptedAnswer":{"@type":"Answer","text":"The Shire"}},
+{"@type":"Question","name":"Which planet has the hottest surface?","acceptedAnswer":{"@type":"Answer","text":"Venus"}},
+{"@type":"Question","name":"What word describes animals most active at dawn and dusk?","acceptedAnswer":{"@type":"Answer","text":"Crepuscular"}}]}]}</script>
+<script type="module" src="js/main.js"></script>
+<link rel="stylesheet" href="../shared/projects.css">
+<script defer src="../../js/visits.js"></script>
 </head>
-
 <body>
+<div class="lb-projects" role="navigation" aria-label="Portfolio"><a href="../"><span aria-hidden="true">←</span> All projects</a></div>
 
-    <div class="game-container">
-
-        <div class="banner">
-            Who Wants to Be Slightly Richer?
-        </div>
-        <button id="start-button">Start Game</button>
-        <div class="content-wrapper" style="display: none;">
-            <!-- Prize Ladder Section -->
-            <div class="left-section">
-                <div class="prize-ladder">
-                    <!-- The individual prize amounts will be populated here by JavaScript -->
-                </div>
-            </div>
-
-            <!-- Question and Lifeline Section -->
-            <div class="right-section">
-
-                <!-- Display the current question -->
-                <div class="question-section">
-                    <p id="question-text">What is the capital of France?</p>
-                </div>
-
-                <!-- Display the answer options -->
-                <div class="options-section">
-                    <button class="option" data-option="A">A: Berlin</button>
-                    <button class="option" data-option="B">B: Madrid</button>
-                    <button class="option" data-option="C">C: Paris</button>
-                    <button class="option" data-option="D">D: Rome</button>
-                </div>
-
-                <!-- Display the current prize money -->
-                <div class="prize-section">
-                    <p id="current-prize">Current Prize: $0</p>
-                </div>
-
-                <!-- Lifeline buttons -->
-                <div class="lifeline-section">
-                    <button id="lifeline-5050">50:50</button>
-                    <button id="lifeline-audience">Ask the Audience</button>
-                    <button id="lifeline-chatgpt">Ask ChatGPT</button>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
+<a class="lb-skip" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');m.focus();m.scrollIntoView()">Skip to the game</a>
+<header class="top lb-noprint"><div class="top-in"><h1>Slightly Richer</h1>
+<nav class="nav" aria-label="Main"><a href="#home">Play</a><a href="#host">Host</a><a href="#packs">My packs</a><a href="#results">Results</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div id="app"><div class="card boot"><h2>A quiz with very small prizes</h2><p>Play a round of checked questions, host teams on a big screen, or make a pack of your own. The game is loading.</p><noscript><p><b>The game needs JavaScript.</b> Turn it on to play. The hosting tips and sample questions below work without it.</p></noscript></div></div>
+</main>
+<article class="about"><div class="about-in">
+<h2>How to host a trivia night in five steps</h2>
+<ol>
+<li><b>Pick the questions.</b> Use the kids, family or adult set, or a pack you wrote. Ten questions make a good first round.</li>
+<li><b>Name the teams.</b> Two to six teams can play. Mix ages, so every team has someone who knows cartoons and someone who knows capitals.</li>
+<li><b>Test the buzzers.</b> Each team gets one key on the same keyboard. With no keyboard, the host taps the first team to raise a hand.</li>
+<li><b>Open the big screen.</b> A second window hides the answers. Put it on the projector and keep the host window on your laptop.</li>
+<li><b>Look back at the misses.</b> The game ends with every question nobody got, the right answer and a short reason. You can print it.</li>
+</ol>
+<h2>How to make a quiz game from a spreadsheet</h2>
+<p>Put one question on each row, with the columns in this order. Copy the cells, open a pack and paste. The app points out empty answers, repeated answers and repeated questions by line number before anything is added.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Spreadsheet columns"><table><thead><tr><th scope="col">Question</th><th scope="col">Right answer</th><th scope="col">Wrong</th><th scope="col">Wrong</th><th scope="col">Wrong</th><th scope="col">Explanation (optional)</th></tr></thead><tbody><tr><td>Which part of a plant takes in water?</td><td>Roots</td><td>Petals</td><td>Leaves</td><td>Seeds</td><td>Roots pull water out of the soil.</td></tr></tbody></table></div>
+<h2>Trivia questions and answers to try</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Sample questions"><table><thead><tr><th scope="col">For</th><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>Kids</td><td>Which fruit is dried to make raisins?</td><td>Grapes</td><td>Dried plums are called prunes.</td></tr>
+<tr><td>Kids</td><td>How many legs does a spider have?</td><td>8</td><td>Insects such as ants have six.</td></tr>
+<tr><td>Kids</td><td>Where does a mother kangaroo carry her baby?</td><td>In a pouch</td><td>A baby kangaroo is called a joey.</td></tr>
+<tr><td>Family</td><td>How many hearts does an octopus have?</td><td>3</td><td>Two pump blood through the gills and one pumps it around the body.</td></tr>
+<tr><td>Family</td><td>In J. R. R. Tolkien's books, what is the homeland of the hobbits?</td><td>The Shire</td><td>Mordor is the land of their enemy, Sauron.</td></tr>
+<tr><td>Family</td><td>Which planet has the hottest surface?</td><td>Venus</td><td>Its thick atmosphere traps heat, so it is hotter than Mercury.</td></tr>
+<tr><td>Adults</td><td>What is the scientific study of insects called?</td><td>Entomology</td><td>Etymology is the study of word origins.</td></tr>
+<tr><td>Adults</td><td>What gives flamingos their pink color?</td><td>Pigments in their food</td><td>The color comes from algae and brine shrimp.</td></tr>
+<tr><td>Adults</td><td>What word describes animals most active at dawn and dusk?</td><td>Crepuscular</td><td>It comes from the Latin word for twilight.</td></tr>
+</tbody></table></div>
+<h2>Writing good multiple-choice questions</h2>
+<ul>
+<li>Ask about one thing. If a question needs "and", split it.</li>
+<li>Make the wrong answers believable. For a class, use mistakes students really make.</li>
+<li>Keep all four answers about the same length. A long, careful answer gives itself away.</li>
+<li>Avoid facts that change, such as records and officeholders, or add the year.</li>
+<li>Add a one-line explanation. That is the part people remember from a question they missed.</li>
+</ul>
+<h2>Common questions</h2>
+<h3>How is it scored?</h3>
+<p>Alone, a right answer earns 10, 20 or 30 coins depending on difficulty. A wrong one costs up to 5, and the game carries on. Each help works once: remove two answers, get a hint or swap the question. In a hosted game you decide what a wrong answer costs, and any score can be undone.</p>
+<h3>Are answers in a shared link secret?</h3>
+<p>No. They are only lightly hidden, and someone who decodes the link can read them. Links are fine for review games and friendly challenges, not for graded tests.</p>
+<h3>Where are my packs kept?</h3>
+<p>In your browser, on your device. There is no account. Export a backup from the Results page to move them to another device.</p>
+</div></article>
+<footer class="lb-noprint"><p class="lb-creator">Made by <a href="https://larrybattle.me">Larry Battle, Software Engineer</a>. For more information, or to say hello, get in touch at larrybattle.me. <a href="../../privacy.html">Privacy</a></p></footer>
 </body>
-
 </html>

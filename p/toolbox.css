@@ -1,0 +1,31 @@
+:root{--ink:#17202b;--sun:#f7c948;--red:#c5301f;--sky:#d9ecf2;--lb-bg:#fff;--lb-ink:var(--ink);--lb-focus:var(--red)}
+body{background:var(--sky);color:var(--ink);font:500 1.0625rem/1.55 "Zen Maru Gothic",system-ui,sans-serif}
+h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-underline-offset:4px}
+.top{background:var(--sun);border-bottom:4px solid var(--ink);padding:22px max(16px,calc((100% - 1208px)/2)) 30px}
+.top>a{font-weight:700}
+h1{font-size:clamp(2.5rem,8vw,5.5rem);letter-spacing:-.02em;margin:14px 0 8px}
+.top>p{max-width:46ch;font-size:1.15rem}
+.find{display:block;margin-top:20px;font-weight:700;max-width:440px}
+.find input{display:block;width:100%;margin-top:4px;padding:12px 14px;background:#fff;border:3px solid var(--ink);border-radius:0}
+main{max-width:1240px;margin:auto;padding:0 16px 40px}
+section{padding-top:44px}
+h2{font-size:clamp(1.7rem,4vw,2.6rem)}
+ul{list-style:none;margin:16px 0 0;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:30px 24px}
+.grid li{min-width:0}
+.grid a{display:block;text-decoration:none}
+.grid img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;border:3px solid var(--ink);background:#fff;transition:transform .15s}
+.grid a:hover img{transform:translate(-4px,-4px) rotate(-.6deg)}
+.grid h3{font-size:1.3rem;margin:12px 0 4px}
+.grid a:hover h3{text-decoration:underline;text-decoration-thickness:3px}
+.when{font-weight:700;color:#8d2115;margin-top:4px;font-size:.95rem}
+#count:empty{display:none}#count{padding-top:24px;font-weight:700}
+#yours ul{display:flex;flex-wrap:wrap;gap:10px}
+#yours a{display:flex;align-items:center;min-height:48px;padding:8px 18px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+#yours a:hover{background:var(--red)}
+#moved li{padding:4px 0}
+footer{background:var(--ink);color:#fff;padding:28px max(16px,calc((100% - 1208px)/2))}
+footer a{font-weight:700}
+:root footer{--lb-focus:var(--sun)}

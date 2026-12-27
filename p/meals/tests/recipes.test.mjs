@@ -1,0 +1,73 @@
+// node p/meals/tests/recipes.test.mjs : checks every recipe, tag, estimate and the planner.
+import { FOODS, DIETS, SECTIONS, CONTAINS } from '../js/foods.js';
+import { RECIPES, fits, lineText, grams, SLOTS, timers, BY_ID, amount, buyText } from '../js/recipes.js';
+import { draft, pool, shopping, portions, another, place, reheats, dayEstimate } from '../js/planner.js';
+import { search, foodsIn } from '../js/search.js';
+import { readLine, readRecipe, ownRecipe, matchFood } from '../js/paste.js';
+let bad = 0, n = 0; const ok = (x, m) => { n++; if (!x) { bad++; console.log('FAIL', m); } }, eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m}: got ${JSON.stringify(a)}, wanted ${JSON.stringify(b)}`);
+const verbose = process.argv.includes('-v');
+// Foods
+for (const f of Object.values(FOODS)) {
+  ok(SECTIONS.includes(f.section), f.name + ' section'); for (const x of [...f.has, ...f.check]) ok(CONTAINS[x] || x === 'pork', f.name + ' unknown content ' + x);
+  const sum = 4 * f.p + 4 * f.c + 9 * f.f; if (!f.minor) ok(Math.abs(sum - f.kcal) <= Math.max(15, f.kcal * .15), `${f.name}: ${f.kcal} kcal but macros give ${sum.toFixed(0)}`);
+  ok(f.p + f.c + f.f <= 101, f.name + ' macros over 100 g'); if (f.buy === 'ea') ok(f.one, f.name + ' needs a weight for one'); if (f.buy === 'vol' || f.buy === 'liq') ok(f.cup, f.name + ' needs a cup weight'); if (f.shop) ok(FOODS[f.shop[0]], f.name + ' shop');
+}
+// Independent word lists: the diet answer has to agree with a plain reading of the ingredient names.
+const WORDS = {
+  meat: /chicken|beef|pork|bacon|turkey|ham\b|sausage|meat(?!less)|lamb|gelatin/, fish: /fish|tuna|salmon|cod|anchov|worcestershire|tonkatsu/, shellfish: /shrimp|prawn|crab|lobster/,
+  dairy: /(?<!soy |almond |oat )\bmilk\b|(?<!peanut |almond |seed )\bbutter\b|yogurt|chees|cheddar|mozzarella|ricotta|cream|whey|chocolate chips|pancake mix|waffle|mochi/, egg: /\begg|mayonnaise|waffle|green tea ice cream/, honey: /honey|granola|cereal/,
+  gluten: /\boats|(?<!corn )\btortilla(?! chips)|bread|panko|pasta|spaghetti|noodle|ziti|flour|(?<!rice )crackers|rice crackers|cereal|granola|soy sauce|teriyaki|gochujang|miso|tonkatsu|worcestershire|waffle|pancake|canned tomato soup|barley|wheat/,
+  nuts: /almond butter|mixed nuts|walnut|cashew|granola/, peanut: /peanut|mixed nuts/, soy: /soy|tofu|edamame|miso|teriyaki|tamari|tonkatsu|gochujang|rice crackers|chocolate chips/, sesame: /sesame|tahini|hummus/, pork: /pork|bacon|ham\b/,
+};
+for (const f of Object.values(FOODS)) for (const [k, re] of Object.entries(WORDS)) eq(f.has.includes(k), re.test(f.name), `${f.name} contains ${k}`);
+let checks = 0; for (const r of RECIPES) for (const [d, rule] of Object.entries(DIETS)) { checks++; const breaks = r.items.some(i => rule.no.some(k => WORDS[k].test(i.food))); eq(fits(r, [d]), !breaks, `${r.name} ${d}`); }
+for (const r of RECIPES) { if (fits(r, ['vegan'])) ok(fits(r, ['vegetarian', 'dairy', 'egg']), r.name + ' vegan but not vegetarian'); }
+// Recipes
+eq(RECIPES.length, 100, 'recipes'); eq(RECIPES.filter(r => !r.added).length, 82, 'original meals'); eq(new Set(RECIPES.map(r => r.id)).size, 100, 'ids unique');
+const range = { b: [250, 1000], l: [280, 1050], d: [380, 1150], s: [60, 650] };
+for (const r of RECIPES) {
+  ok(r.items.length && r.steps.length && r.serves > 0 && r.minutes > 0 && r.slots.length, r.name + ' complete'); ok(r.est, r.name + ' estimate');
+  const e = r.est, m = 4 * e.p + 4 * e.c + 9 * e.f; ok(Math.abs(m - e.kcal) <= Math.max(20, e.kcal * .12), `${r.name}: ${e.kcal} kcal, macros ${m}`);
+  const [lo, hi] = range[r.slots[0]]; ok(e.kcal >= lo && e.kcal <= hi, `${r.name}: ${e.kcal} kcal looks wrong`);
+  for (const i of r.items) { ok(grams(i) != null, `${r.name}: weight of ${i.food}`); const g = grams(i) / r.serves; ok(i.food === 'water' || i.food === 'chicken broth' || i.food === 'vegetable broth' || g <= 380, `${r.name}: ${g} g ${i.food} each`); if (i.food === 'salt') ok(g <= 2, `${r.name}: ${g.toFixed(1)} g salt each`); }
+  const s = r.steps.join(' ').toLowerCase(), temp = (re, t) => { if (r.items.some(i => re.test(i.food))) ok(s.includes(t), `${r.name}: no safe temperature`); };
+  temp(/^(chicken breast|ground chicken)$/, '165°f'); temp(/^ground beef$/, /no pink/.test(s) ? 'no pink' : '160°f'); temp(/^(white fish|salmon)$/, '145°f'); temp(/^pork/, '195°f'); temp(/^cooked rice$/, 'steaming hot'); if (r.items.some(i => i.food === 'cooked rice')) ok(/within 1 hour/.test(r.ahead), r.name + ' rice cooling');
+  if (r.items.some(i => i.food === 'beef strips')) ok(/no pink/.test(s), r.name + ' beef'); if (r.items.some(i => i.food === 'egg')) ok(/set|firm|minutes/.test(s), r.name + ' egg');
+  // Every ingredient is used in the steps.
+  for (const i of r.items) { const w = FOODS[i.food].name.toLowerCase().replace(/^(whole (grain|wheat)|canned|frozen|cooked|white|brown|dark|mixed|green|black|red|soft|firm|ground|dried|string|rice(?= paper)|sushi|vegetable(?= oil)|olive|bell|sweet) /g, '').split(' '), last = w.at(-1).replace(/(ies|es|s|y)$/, ''); ok(w.some(x => s.includes(x.replace(/(ies|es|s|y)$/, ''))) || s.includes(last), `${r.name}: ${i.food} is not used in the steps`); }
+  let active = 0; for (const x of r.steps) for (const t of timers(x)) active = Math.max(active, t.seconds / 60); ok(active <= r.minutes + r.wait + 1, `${r.name}: a step takes ${active} min but the total is ${r.minutes}`);
+}
+if (verbose) for (const r of RECIPES) console.log(`${r.name} | ${r.slots.join('')} | ${r.est.kcal} kcal ${r.est.p}p ${r.est.c}c ${r.est.f}f | ${Object.keys(DIETS).filter(d => fits(r, [d])).join(' ')}`);
+// Planner: every single limit and every pair, many times.
+let seed = 7; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647, all = SLOTS.map(s => s.key), ids = Object.keys(DIETS); let plans = 0;
+for (let i = -1; i < ids.length; i++) for (let j = i; j < ids.length; j++) for (let k = 0; k < 4; k++) {
+  const diets = [...new Set([ids[i], ids[j]].filter(Boolean))], days = draft(RECIPES, { diets, slots: all, leftovers: k % 2 > 0, recent: k > 1 ? RECIPES.slice(0, 30).map(r => r.id) : [] }, rng); plans++;
+  eq(days.length, 7, 'days'); for (const d of days) { eq(Object.keys(d), all, 'every day has every slot'); for (const key of all) { ok(d[key], `${diets}: empty ${key}`); if (d[key]) { const r = BY_ID[d[key].id]; ok(fits(r, diets) && r.slots.includes(key[0]), `${diets}: ${r.name} in ${key}`); } } }
+}
+const everything = draft(RECIPES, { diets: ids, slots: ['b', 'l', 'd', 's2'] }, rng); ok(everything.every(d => d.b && d.l && d.d && d.s2), 'all limits together still fill a plan');
+{ let ahead = 0, most = 0; for (let k = 0; k < 200; k++) { const d = draft(RECIPES, { leftovers: true }, rng); ahead += Object.values(d[0]).filter(e => BY_ID[e.id].ahead).length; most += Math.max(0, d.flatMap(x => Object.values(x)).filter(e => BY_ID[e.id].items.some(i => i.food === 'avocado')).length); } ok(ahead <= 4, `day one needs work the day before in ${ahead} of 200 plans`); ok(most / 200 < 6, `avocado in ${most / 200} meals a week`); if (verbose) console.log('ahead', ahead, 'avocado meals', most / 200); }
+for (let k = 0; k < 50; k++) { const d = draft(RECIPES, { slots: ['d'] }, rng); eq(new Set(d.map(x => x.d.id)).size, 7, 'no repeated dinner'); const u = draft(RECIPES, { useUp: ['spinach'] }, rng); ok(u.some(x => Object.values(x).some(e => BY_ID[e.id].items.some(i => i.food === 'spinach'))), 'uses up spinach'); const no = draft(RECIPES, { dislikes: RECIPES.slice(0, 40).map(r => r.id), maxTime: 30 }, rng); ok(no.every(x => Object.values(x).every(e => !e || (RECIPES.findIndex(r => r.id === e.id) >= 40 && BY_ID[e.id].minutes <= 30))), 'dislikes and time'); }
+{ const avg = a => a.reduce((s, d) => s + dayEstimate(d, id => BY_ID[id]).kcal, 0) / 7; let x = 0, y = 0; for (let i = 0; i < 10; i++) { x += avg(draft(RECIPES, {}, rng)); y += avg(draft(RECIPES, { aim: { kcal: 3500 } }, rng)); } ok(y > x, 'an aim moves the draft'); if (verbose) console.log('average day', x / 10, 'with aim', y / 10); }
+{ const days = draft(RECIPES, { leftovers: true }, rng); const d = days.findIndex((x, i) => days[i + 1]?.l?.left); ok(d >= 0, 'leftovers planned'); const plan = { people: 2, days }; eq(portions(plan, d, 'd'), 4, 'cooks double'); eq(portions(plan, d + 1, 'l'), 0, 'leftovers need no cooking'); place(days, d, 'd', 'baked-ziti', RECIPES, {}, rng); ok(!days[d + 1].l.left && days[d + 1].l.id, 'leftovers replaced'); place(days, d, 'd', 'black-bean-chili', RECIPES, {}, rng); }
+{ const days = draft(RECIPES, { diets: ['vegan'] }, rng); for (let i = 0; i < 200; i++) ok(fits(another(RECIPES, { diets: ['vegan'] }, days, 0, 'd', rng), ['vegan']), 'swap keeps limits'); }
+// Shopping
+const find = id => BY_ID[id], shop = (list, people, units = 'us') => Object.fromEntries(shopping({ people, days: list.map(id => ({ d: { id } })) }, find, units).map(x => [x.key, x.text]));
+eq(shop(['breakfast-fried-rice'], 2)['white rice'], '1 cup', 'cooked rice is bought dry'); eq(shop(['breakfast-fried-rice'], 2)['egg'], '4', 'eggs'); eq(shop(['breakfast-fried-rice', 'chicken-fried-rice'], 4)['soy sauce'], '½ cup', 'tbsp and cups combine'); eq(shop(['black-bean-chili'], 8)['canned black beans'], '6 cans', 'cans double');
+eq(shop(['spaghetti-and-meatballs'], 4, 'metric')['ground beef'], '500 g', 'metric'); eq(shop(['spaghetti-and-meatballs'], 4)['ground beef'], '1¼ lb', 'pounds round up'); eq(shop(['spaghetti-and-meatballs'], 1)['ground beef'], '5 oz', 'ounces'); ok(!shop(['congee-with-chicken'], 4).water, 'no water on the list');
+for (const r of RECIPES) for (const people of [1, 2, 3, 5, 12]) for (const units of ['us', 'metric']) for (const x of shopping({ people, days: [{ d: { id: r.id } }] }, find, units)) ok(x.text && !/^0|NaN|undefined/.test(x.text), `${r.name} ${people} ${x.key}: ${x.text}`);
+// The rounded text never asks for less than is needed.
+const read = t => { const m = /^(\d*)([⅛¼⅓½⅔¾]?) ?(.*)$/.exec(t), v = { '⅛': .125, '¼': .25, '⅓': 1 / 3, '½': .5, '⅔': 2 / 3, '¾': .75 }[m[2]] ?? 0; return [+m[1] + v, m[3]]; };
+for (const f of Object.values(FOODS)) if (!f.free) for (const g of [3, 11, 30, 77, 160, 333, 700, 1900]) { const [q, u] = read(buyText(f.name, g, 'us')), got = u.startsWith('lb') ? q * 453.6 : u.startsWith('oz') ? q * 28.35 : u.startsWith('cup') ? q * f.cup : u === 'tbsp' ? q * f.cup / 16 : u === 'tsp' ? q * f.cup / 48 : q * f.one; if (!/pinch/.test(buyText(f.name, g, 'us'))) ok(got >= g * .94, `${f.name} ${g} g shows ${buyText(f.name, g, 'us')} = ${got}`); }
+eq(lineText({ food: 'egg', q: 1, u: 'ea' }), '1 egg', 'one egg'); eq(lineText({ food: 'egg', q: 1, u: 'ea' }, 3), '3 eggs', 'eggs'); eq(lineText({ food: 'milk', q: 1.25, u: 'c' }), '1¼ cups milk', 'cups'); eq(lineText({ food: 'garlic', q: 3, u: 'ea' }), '3 cloves garlic', 'cloves'); eq(lineText({ food: 'soy sauce', q: 2, u: 'tb' }, 2), '¼ cup soy sauce', 'tbsp to cup'); eq(lineText({ food: 'milk', q: 1, u: 'c' }, 1, 'metric'), '240 ml milk', 'ml');
+// Search, including the old fault: ingredient only
+ok(search(RECIPES, 'use up the spinach').found.length >= 5 && search(RECIPES, 'use up the spinach').found.every(r => r.items.some(i => i.food === 'spinach')), 'spinach'); ok(search(RECIPES, 'chicken under 30 minutes').found.every(r => r.minutes <= 30 && r.items.some(i => /chicken/.test(i.food))), 'time'); ok(search(RECIPES, 'spinnach').fixed === 'spinach', 'typo'); ok(search(RECIPES, 'nut-free snack', {}, fits).found.every(r => fits(r, ['nut'])), 'nut-free');
+ok(search(RECIPES, 'tomatoes').found.length > 5, 'plural'); eq(search(RECIPES, 'zzzzqqq').found.length, 0, 'nothing'); eq(search(RECIPES, '').found.length, 100, 'empty'); ok(search(RECIPES, '((( [ \\').found.length === 100, 'symbols'); eq(foodsIn('half a bag of spinach, carrots and peanut butter'), ['spinach', 'carrot', 'peanut butter'], 'foods in text');
+// Paste
+const L = (t, w) => { const r = readLine(t); eq([r.food ?? r.text, +(r.q).toFixed(3), r.u, r.unit ?? ''], w, t); };
+L('1 1/2 cups rolled oats', ['oats', 1.5, 'c', '']); L('½ cup milk', ['milk', .5, 'c', '']); L('2 large eggs, beaten', ['egg', 2, 'ea', '']); L('3 cloves garlic, minced', ['garlic', 3, 'ea', '']); L('1 (15 oz) can black beans', ['canned black beans', 1, 'ea', '']); L('500g ground beef', ['ground beef', 500, 'g', '']); L('2 cups almond milk', ['almond milk', 2, 'c', '']); L('1 lb chicken thighs', ['chicken breast', 1, 'lb', '']); L('salt to taste', ['salt to taste', 0, 'ea', '']); L('2-3 tbsp soy sauce', ['soy sauce', 3, 'tb', '']); L('1 bunch kale', ['kale', 1, 'ea', 'bunch']);
+for (const x of ['almond milk', 'vegan butter', 'chicken-style pieces', 'coconut yogurt', 'gluten free bread', 'oyster sauce']) eq(matchFood(x), null, x + ' must stay unknown');
+{ const t = readRecipe('Grandma Soup\nServes 4\nTotal time: 1 hour 10 min\n\nIngredients:\n- 2 carrots\n- 1 cup red lentils\n\nMethod\n1. Chop the carrots.\n2) Simmer for 20 minutes.'); eq([t.name, t.serves, t.minutes, t.ingredients, t.steps], ['Grandma Soup', 4, 70, '2 carrots\n1 cup red lentils', 'Chop the carrots.\nSimmer for 20 minutes.'], 'paste'); }
+{ const o = ownRecipe({ name: 'X', lines: ['2 eggs', '1 cup kale'], steps: ['Cook'], slots: ['d'], serves: 2, minutes: 5, suits: ['vegan', 'vegetarian'] }, { trustSuits: true }); ok(!fits(o, ['vegan']), 'own recipe: known egg blocks vegan even if ticked'); ok(fits(o, ['vegetarian']), 'own recipe ticked'); ok(!fits(o, ['gluten']), 'own recipe not ticked'); eq(o.est, null, 'no estimate with unknown food'); const sh = ownRecipe({ name: 'X', lines: ['2 eggs'], suits: ['vegetarian'], steps: [], slots: ['d'] }); eq(sh.suits, [], 'claims in a link are dropped'); eq(ownRecipe({ name: {}, lines: 5 }), null, 'junk'); }
+{ const { build } = await import('../tools/build-static.mjs'), fs = await import('node:fs'), at = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8').replace(/\r/g, ''), b = build(); ok(b.index.replace(/\r/g, '') === at('index.html') && b.all === at('recipes.html'), 'static pages match the recipes: run tools/build-static.mjs');
+  for (const f of ['index.html', 'recipes.html']) { const page = at(f), text = page.replace(/<script[\s\S]*?<\/script>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); for (const r of JSON.parse(page.match(/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].filter(x => x['@type'] === 'Recipe')) for (const t of [r.name, ...r.recipeIngredient, ...r.recipeInstructions.map(s => s.text)]) ok(text.includes(t), `${f}: “${t}” is in the data but not on the page`); } }
+console.log(`${n - bad} of ${n} passed (${checks} recipe and limit pairs, ${plans} plans)`); process.exit(bad ? 1 : 0);

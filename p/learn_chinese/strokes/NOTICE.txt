@@ -1,0 +1,7 @@
+strokes.json holds stroke shapes, stroke order and centre lines for the 42 characters traced in this app.
+
+Source: the npm package hanzi-writer-data 2.0.1 (https://github.com/chanind/hanzi-writer-data), which is derived from
+Make Me a Hanzi (https://github.com/skishore/makemeahanzi) and the fonts AR PL KaitiM GB and AR PL UKai.
+Change made in December 2026: these characters were picked out and put in one file, with shortened key names. The shapes were not changed.
+
+Copyright (C) 1999 Arphic Technology Co., Ltd. Used and shared under the Arphic Public License, included here as ARPHICPL.TXT.

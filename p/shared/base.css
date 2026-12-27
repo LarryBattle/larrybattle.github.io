@@ -1,0 +1,39 @@
+/* Shared behavior, not a shared look. Each app sets these variables and its own fonts. */
+:root { --lb-bg:#fff; --lb-ink:#1b1b1f; --lb-soft:#5c5c66; --lb-line:#c9c9d1; --lb-accent:#3347b8; --lb-on-accent:#fff; --lb-danger:#b3261e; --lb-radius:10px; --lb-focus:var(--lb-accent); }
+*,*::before,*::after { box-sizing:border-box }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100% }
+body { margin:0 }
+button,input,select,textarea { font:inherit; color:inherit }
+input,select,textarea { font-size:max(16px,1em) }
+button,select,summary,label:has(input[type=checkbox],input[type=radio],input[type=file]) { cursor:pointer; touch-action:manipulation }
+:disabled { cursor:not-allowed }
+img,svg,canvas { max-width:100% }
+[hidden] { display:none!important }
+:focus-visible { outline:3px solid var(--lb-focus); outline-offset:3px }
+.lb-skip { position:fixed; left:8px; top:-80px; z-index:100; padding:10px 16px; background:var(--lb-bg); color:var(--lb-ink); border:2px solid }
+.lb-skip:focus { top:8px }
+.lb-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.lb-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+.lb-row button,.lb-file span,.lb-toast button { min-height:44px; padding:8px 16px; border:1px solid var(--lb-line); border-radius:var(--lb-radius); background:var(--lb-bg); color:var(--lb-ink); font-weight:600; display:inline-flex; align-items:center }
+.lb-row .lb-main { background:var(--lb-accent); border-color:var(--lb-accent); color:var(--lb-on-accent) }
+.lb-row .lb-danger { background:var(--lb-danger); border-color:var(--lb-danger); color:#fff }
+.lb-row .lb-quiet { border-color:transparent; background:none; text-decoration:underline }
+.lb-file { position:relative; display:inline-flex }
+.lb-file input { position:absolute; inset:0; opacity:0; width:100% }
+.lb-file input:focus-visible+span { outline:3px solid var(--lb-focus); outline-offset:3px }
+.lb-bad { color:var(--lb-danger); font-weight:600 }
+.lb-small { font-size:.875rem; color:var(--lb-soft) }
+.lb-dialog { width:min(560px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); padding:0; border:1px solid var(--lb-line); border-radius:var(--lb-radius); background:var(--lb-bg); color:var(--lb-ink); overflow:auto }
+.lb-dialog::backdrop { background:#0008 }
+.lb-dialog-in { padding:20px }
+.lb-dialog header { display:flex; justify-content:space-between; align-items:start; gap:12px }
+.lb-dialog h2 { margin:0 0 8px; font-size:1.35rem }
+.lb-x { width:44px; height:44px; margin:-8px -8px 0 0; border:0; background:none; font-size:1.6rem; line-height:1 }
+.lb-link { display:block; font-weight:600; margin:12px 0 }
+.lb-link input { display:block; width:100%; margin-top:4px; padding:10px; border:1px solid var(--lb-line); border-radius:var(--lb-radius); background:transparent }
+.lb-toast { position:fixed; z-index:90; left:50%; bottom:max(16px,env(safe-area-inset-bottom)); transform:translate(-50%,200%); display:flex; gap:12px; align-items:center; width:max-content; max-width:calc(100vw - 24px); padding:10px 18px; border-radius:var(--lb-radius); background:var(--lb-ink); color:var(--lb-bg); visibility:hidden; transition:transform .2s,visibility .2s }
+.lb-toast[data-on] { transform:translate(-50%,0); visibility:visible }
+.lb-creator { font-size:.95rem }
+.lb-creator a { color:inherit; font-weight:700; text-underline-offset:3px }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; animation-delay:0s!important; transition-duration:.01ms!important; transition-delay:0s!important; scroll-behavior:auto!important } }
+@media print { .lb-toast,.lb-skip,.lb-dialog,.lb-noprint { display:none!important } }

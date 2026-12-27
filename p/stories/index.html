@@ -1,833 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Story Reader</title>
-<script type="importmap">
-{ "imports": { "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js" } }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short illustrated stories for kids, read sentence by sentence</title>
+<meta name="description" content="Two free illustrated stories for ages 7 to 11. Follow one highlighted sentence at a time, hear it read aloud, and tap hard words to see what they mean.">
+<link rel="canonical" href="https://larrybattle.me/p/stories/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#eaf1f0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Larry Battle">
+<meta property="og:title" content="Lantern Stories: read one sentence at a time">
+<meta property="og:description" content="Two illustrated stories for ages 7 to 11, with reading aloud and word meanings.">
+<meta property="og:url" content="https://larrybattle.me/p/stories/">
+<meta property="og:image" content="https://larrybattle.me/p/stories/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lantern Stories. Marco smiles beside a word he has scratched in the ground, and Pria looks up at a screen full of stars.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 64'%3E%3Cpath fill='%23ffc861' stroke='%2323264f' stroke-width='3' d='M15 14C2 24 2 42 15 51h18c13-9 13-27 0-37z'/%3E%3Cpath stroke='%2323264f' stroke-width='5' d='M24 1v11M14 12h20M15 53h18'/%3E%3C/svg%3E">
+<script>try{var t=JSON.parse(localStorage.getItem('lb.stories')).data.set.theme}catch(e){}document.documentElement.dataset.theme=!t||t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'day'):t</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Vollkorn:ital,wght@0,400..800;1,400..800&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Vollkorn:ital,wght@0,400..800;1,400..800&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"vue":"https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js">
+<script type="module" src="js/main.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Lantern Stories","url":"https://larrybattle.me/p/stories/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript for reading aloud and word meanings","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Larry Battle","jobTitle":"Software Engineer","url":"https://larrybattle.me"}},
+{"@type":"ShortStory","name":"Eight Hundred Thousand Stars","url":"https://larrybattle.me/p/stories/#text-manystars","image":"https://larrybattle.me/p/stories/pics/stars-4-1400.webp","inLanguage":"en","typicalAgeRange":"7-11","isAccessibleForFree":true,"author":{"@type":"Person","name":"Larry Battle","url":"https://larrybattle.me"}},
+{"@type":"ShortStory","name":"The Three Kingdoms of Matterville","url":"https://larrybattle.me/p/stories/#text-matterville","image":"https://larrybattle.me/p/stories/pics/matter-6-656.webp","inLanguage":"en","typicalAgeRange":"7-11","isAccessibleForFree":true,"author":{"@type":"Person","name":"Larry Battle","url":"https://larrybattle.me"}}
+]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
-<!-- ═══════════════════════════════════════════════════════
-     COMPONENT MAP
-     progress:   .progress-track, .progress-fill, .progress-pct
-     layout:     .app, .sidebar, .reader
-     sidebar:    .sidebar-title, .para-card, .para-card.is-active, .has-image-dot
-     selector:   .story-selector, .selector-title, .story-card, .story-card:hover
-     sentences:  .paragraph-block, .sentence-wrap, .sentence-wrap.is-focused,
-                 .sentence-text, .img-slot
-     controls:   .controls, .ctrl-btn, .ctrl-btn.is-primary
-     misc:       .sidebar-toggle, .kb-hint, .reading-stats, .theme-toggle, .back-btn
-     STATES:     .is-active, .is-focused, .is-dimmed, .is-open
-     LAYOUTS:    sidebar + main two-col, centered selector, single-col mobile
-═════════════════════════════════════════════════════════ -->
-<style>
-/* ── 1. :root variables ── */
-:root {
-  --c-bg: #faf6f0;
-  --c-bg-sidebar: #f2ece4;
-  --c-surface: #ffffff;
-  --c-text: #2c2418;
-  --c-text-dim: #a89e90;
-  --c-accent: #c0573b;
-  --c-accent-light: #f5ddd6;
-  --c-accent-glow: rgba(192,87,59,.12);
-  --c-border: #e0d8cc;
-  --c-shadow: rgba(44,36,24,.08);
-  --c-gradient-end: #e88a6e;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 999px;
-  --shadow-sm: 0 1px 4px var(--c-shadow);
-  --shadow-md: 0 4px 16px var(--c-shadow);
-  --font-body: 'Literata', Georgia, serif;
-  --font-ui: 'DM Sans', system-ui, sans-serif;
-  --fs-sm: 0.65rem;
-  --fs-base: 1.06rem;
-  --fs-lg: 1.8rem;
-  --fs-xl: 1.2rem;
-  --sp-xs: 2px;
-  --sp-sm: 6px;
-  --sp-md: 12px;
-  --sp-lg: 28px;
-  --sp-xl: 48px;
-  --transition-fast: 0.2s ease;
-  --transition-med: 0.35s cubic-bezier(.4,0,.2,1);
-  --sidebar-w: 260px;
-  --reader-max-w: 720px;
-  --progress-h: 4px;
-  --img-max-h: 360px;
-  --dim-opacity: 0.18;
-  --dim-blur: 0.4px;
-}
-[data-theme="dark"] {
-  --c-bg: #1a1714;
-  --c-bg-sidebar: #22201b;
-  --c-surface: #2a2722;
-  --c-text: #e8e0d4;
-  --c-text-dim: #7a7164;
-  --c-accent: #e07a5a;
-  --c-accent-light: #3d2a22;
-  --c-accent-glow: rgba(224,122,90,.15);
-  --c-border: #3a352e;
-  --c-shadow: rgba(0,0,0,.3);
-  --c-gradient-end: #c0573b;
-}
-
-/* ── 2. Reset / base ── */
-*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0 }
-html { font-size: 17px; scroll-behavior: smooth }
-body {
-  background: var(--c-bg); color: var(--c-text);
-  font-family: var(--font-body); line-height: 1.75; min-height: 100vh;
-  transition: background var(--transition-fast), color var(--transition-fast);
-}
-
-/* ── 3. Layout ── */
-.app { display: flex; min-height: 100vh; padding-top: calc(var(--progress-h) + 2px) }
-
-/* ── 4. Components ── */
-
-/* progress */
-.progress-track {
-  position: fixed; top: 0; left: 0; right: 0;
-  height: var(--progress-h); background: var(--c-border); z-index: 100;
-}
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--c-accent), var(--c-gradient-end));
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  transition: width var(--transition-med);
-}
-.progress-pct {
-  position: fixed; top: var(--sp-sm); right: 16px;
-  font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 600;
-  color: var(--c-accent); z-index: 101; letter-spacing: 0.03em;
-}
-
-/* story selector */
-.story-selector {
-  max-width: 640px;
-  margin: 80px auto;
-  padding: 0 var(--sp-lg);
-}
-.selector-title {
-  font-family: var(--font-body);
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  text-align: center;
-  margin-bottom: var(--sp-sm);
-}
-.selector-subtitle {
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  color: var(--c-text-dim);
-  text-align: center;
-  margin-bottom: var(--sp-xl);
-  letter-spacing: 0.02em;
-}
-.story-card {
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-md);
-  padding: var(--sp-lg);
-  margin-bottom: var(--sp-md);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  box-shadow: var(--shadow-sm);
-}
-.story-card:hover {
-  border-color: var(--c-accent);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-.story-card-title {
-  font-family: var(--font-body);
-  font-size: var(--fs-xl);
-  font-weight: 600;
-  margin-bottom: var(--sp-sm);
-}
-.story-card-meta {
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  color: var(--c-text-dim);
-}
-
-/* sidebar */
-.sidebar {
-  width: var(--sidebar-w); min-width: var(--sidebar-w);
-  background: var(--c-bg-sidebar); border-right: 1px solid var(--c-border);
-  padding: var(--sp-lg) 18px; overflow-y: auto;
-  position: sticky; top: calc(var(--progress-h) + 2px);
-  height: calc(100vh - var(--progress-h) - 2px);
-  display: flex; flex-direction: column; gap: var(--sp-md);
-  transition: transform 0.3s ease, background var(--transition-fast);
-}
-.sidebar-title {
-  font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 600;
-  text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-text-dim);
-  margin-bottom: var(--sp-sm);
-}
-.para-card {
-  padding: 10px var(--sp-md); border-radius: var(--radius-md); cursor: pointer;
-  font-family: var(--font-ui); font-size: 0.75rem; line-height: 1.5;
-  color: var(--c-text-dim); transition: all var(--transition-fast);
-  border: 1px solid transparent; position: relative;
-  display: flex; align-items: flex-start; gap: var(--sp-sm);
-}
-.para-card:hover { background: var(--c-surface); border-color: var(--c-border); color: var(--c-text) }
-.para-card.is-active {
-  background: var(--c-surface); border-color: var(--c-accent-light);
-  color: var(--c-text); box-shadow: var(--shadow-sm);
-}
-.para-num { font-weight: 600; color: var(--c-accent); flex-shrink: 0; min-width: 18px }
-.para-preview {
-  display: -webkit-box; -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical; overflow: hidden; flex: 1;
-}
-.has-image-dot {
-  width: 6px; height: 6px; border-radius: var(--radius-lg);
-  background: var(--c-accent); flex-shrink: 0; margin-top: 5px;
-}
-
-/* back button */
-.back-btn {
-  font-family: var(--font-ui); font-size: 0.75rem; font-weight: 500;
-  color: var(--c-text-dim); background: none; border: none;
-  cursor: pointer; padding: var(--sp-sm) 0; margin-bottom: var(--sp-sm);
-  transition: color var(--transition-fast);
-}
-.back-btn:hover { color: var(--c-accent) }
-
-/* theme toggle */
-.theme-toggle {
-  position: fixed; top: 10px; right: 72px; z-index: 101;
-  background: var(--c-surface); border: 1px solid var(--c-border);
-  border-radius: var(--radius-md); width: 34px; height: 34px; cursor: pointer;
-  font-size: 1rem; display: flex; align-items: center; justify-content: center;
-  box-shadow: var(--shadow-sm); transition: all var(--transition-fast); color: var(--c-text);
-}
-.theme-toggle:hover { border-color: var(--c-accent) }
-
-/* reader */
-.reader { flex: 1; max-width: var(--reader-max-w); margin: 0 auto; padding: var(--sp-xl) 40px 140px }
-.story-title {
-  font-family: var(--font-body); font-size: var(--fs-lg); font-weight: 600;
-  text-align: center; margin-bottom: var(--sp-xl); color: var(--c-text);
-  letter-spacing: -0.01em; line-height: 1.3;
-}
-.reading-stats {
-  text-align: center; font-family: var(--font-ui); font-size: var(--fs-sm);
-  color: var(--c-text-dim); margin-top: -30px; margin-bottom: var(--sp-xl);
-  letter-spacing: 0.02em;
-}
-
-/* paragraphs & sentences */
-.paragraph-block { margin-bottom: 32px }
-.paragraph-block.is-dimmed .sentence-wrap:not(.is-focused) .sentence-text {
-  opacity: var(--dim-opacity); filter: blur(var(--dim-blur));
-}
-.sentence-wrap { position: relative; display: block; margin-bottom: var(--sp-xs) }
-.sentence-wrap .img-slot { margin: var(--sp-md) 0; text-align: center }
-.sentence-wrap .img-slot img {
-  max-width: 100%; max-height: var(--img-max-h);
-  border-radius: var(--radius-md); box-shadow: var(--shadow-sm); object-fit: contain;
-}
-.sentence-line { display: flex; align-items: flex-start; gap: var(--sp-sm); position: relative }
-.sentence-text {
-  padding: 4px var(--sp-sm); border-radius: var(--radius-sm); cursor: pointer;
-  transition: all 0.3s ease; flex: 1;
-}
-.sentence-text:hover { background: var(--c-accent-glow) }
-.sentence-wrap.is-focused .sentence-text {
-  background: var(--c-accent-light); border-radius: var(--radius-md);
-}
-
-/* controls */
-.controls {
-  position: fixed; bottom: 0; left: 0; right: 0;
-  background: linear-gradient(transparent, var(--c-bg) 30%);
-  padding: 20px 0 24px; display: flex; justify-content: center; gap: 10px; z-index: 50;
-}
-.ctrl-btn {
-  font-family: var(--font-ui); font-size: 0.8rem; font-weight: 500;
-  padding: 10px 22px; border-radius: var(--radius-lg);
-  border: 1px solid var(--c-border); background: var(--c-surface);
-  color: var(--c-text); cursor: pointer; transition: all 0.15s ease; box-shadow: var(--shadow-sm);
-}
-.ctrl-btn:hover { border-color: var(--c-accent); color: var(--c-accent) }
-.ctrl-btn.is-primary { background: var(--c-accent); color: #fff; border-color: var(--c-accent) }
-.ctrl-btn.is-primary:hover { filter: brightness(0.9) }
-.ctrl-btn:disabled { opacity: 0.35; pointer-events: none }
-
-/* misc */
-.sidebar-toggle {
-  display: none; position: fixed; top: 10px; left: 12px; z-index: 102;
-  background: var(--c-surface); border: 1px solid var(--c-border);
-  border-radius: var(--radius-md); width: 34px; height: 34px; cursor: pointer;
-  font-size: 1rem; box-shadow: var(--shadow-sm); color: var(--c-text);
-}
-.kb-hint {
-  position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
-  font-family: var(--font-ui); font-size: var(--fs-sm);
-  color: var(--c-text-dim); letter-spacing: 0.04em; opacity: 0.7;
-}
-.kb-hint kbd {
-  background: var(--c-surface); border: 1px solid var(--c-border);
-  border-radius: var(--radius-sm); padding: 1px 5px;
-  font-family: inherit; font-size: 0.6rem; margin: 0 1px;
-}
-
-/* ── 6. @media ── */
-@media (max-width: 800px) {
-  .sidebar {
-    position: fixed; left: 0; top: 0; bottom: 0; z-index: 90;
-    transform: translateX(-100%); padding-top: var(--sp-xl);
-  }
-  .sidebar.is-open { transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,.12) }
-  .sidebar-toggle { display: flex; align-items: center; justify-content: center }
-  .reader { padding: var(--sp-xl) 20px 140px }
-  .kb-hint { display: none }
-  .theme-toggle { right: 52px }
-  .story-selector { margin: var(--sp-xl) auto; padding: 0 20px }
-}
-</style>
+<link rel="stylesheet" href="../shared/projects.css">
+<script defer src="../../js/visits.js"></script>
 </head>
-<body>
+<body data-view="home">
+<div class="lb-projects" role="navigation" aria-label="Portfolio"><a href="../"><span aria-hidden="true">←</span> All projects</a></div>
 
-<div id="app">
-  <!-- Theme toggle (always visible) -->
-  <button class="theme-toggle" @click="toggleTheme"
-    :title="'Switch to ' + (darkMode ? 'light' : 'dark')">
-    {{ darkMode ? '&#9728;&#65039;' : '&#127769;' }}
-  </button>
-
-  <!-- ════════════ STORY SELECTOR ════════════ -->
-  <template v-if="!activeStory">
-    <div class="story-selector">
-      <h1 class="selector-title">Story Reader</h1>
-      <p class="selector-subtitle">Choose a story to begin reading</p>
-      <div v-for="s in storyList" :key="s.id" class="story-card" @click="selectStory(s.id)">
-        <div class="story-card-title">{{ s.title }}</div>
-        <div class="story-card-meta">
-          {{ s.totalSentences }} sentences &middot; ~{{ s.readingTime }} min read
-        </div>
-      </div>
-    </div>
-  </template>
-
-  <!-- ════════════ READER ════════════ -->
-  <template v-else>
-    <div class="progress-track">
-      <div class="progress-fill" :style="{ width: progressPct + '%' }"></div>
-    </div>
-    <div class="progress-pct">{{ Math.round(progressPct) }}%</div>
-
-    <button class="sidebar-toggle" @click="sidebarOpen = !sidebarOpen">&#9776;</button>
-
-    <div class="app">
-      <aside class="sidebar" :class="{ 'is-open': sidebarOpen }">
-        <button v-if="storyList.length > 1" class="back-btn" @click="goBack">&larr; All Stories</button>
-        <div class="sidebar-title">Paragraphs</div>
-        <div v-for="(para, pi) in activeStory.paragraphs" :key="pi"
-          class="para-card" :class="{ 'is-active': currentParaIndex === pi }"
-          @click="jumpToParagraph(pi)">
-          <span class="para-num">{{ pi + 1 }}</span>
-          <span class="para-preview">{{ para.preview }}</span>
-          <span v-if="paraHasImage(pi)" class="has-image-dot"></span>
-        </div>
-      </aside>
-
-      <main class="reader">
-        <h1 class="story-title">{{ activeStory.title }}</h1>
-        <div class="reading-stats">
-          {{ activeStory.totalSentences }} sentences &middot; ~{{ activeStory.readingTime }} min read
-        </div>
-        <div v-for="(para, pi) in activeStory.paragraphs" :key="'p' + pi"
-          class="paragraph-block" :class="{ 'is-dimmed': focusMode }" :id="'para-' + pi">
-          <div v-for="(sent, si) in para.sentences" :key="'s' + pi + '-' + si"
-            class="sentence-wrap"
-            :class="{ 'is-focused': focusMode && currentParaIndex === pi && currentSentIndex === si }"
-            :id="'sent-' + pi + '-' + si">
-            <div v-for="(img, ii) in sent.images" :key="'img' + ii" class="img-slot">
-              <img :src="img.src" :alt="img.alt">
-            </div>
-            <div class="sentence-line">
-              <span class="sentence-text" @click="focusOn(pi, si)">{{ sent.text }}</span>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
-
-    <div class="kb-hint" v-if="focusMode">
-      <kbd>&larr;</kbd> prev &nbsp; <kbd>&rarr;</kbd> next &nbsp; <kbd>Esc</kbd> exit
-    </div>
-    <div class="controls">
-      <button class="ctrl-btn" @click="prevSentence" :disabled="!focusMode || isFirst">&larr; Prev</button>
-      <button class="ctrl-btn is-primary" @click="toggleFocus">
-        {{ focusMode ? 'Exit Focus' : 'Focus Mode' }}
-      </button>
-      <button class="ctrl-btn" @click="nextSentence" :disabled="!focusMode || isLast">Next &rarr;</button>
-    </div>
-  </template>
+<a class="lb-skip" href="#main">Skip to the story</a>
+<header class="top"><a class="brand" href="#home"><svg class="lantern lit" viewBox="0 0 48 64" aria-hidden="true"><path class="cord" d="M24 0v11"/><path class="paper" d="M15 15.500C7 21 5.500 29 6 35.500c.6 7 4 12 9.500 15.500 5.500 1 11.500 1 17.500 0 5.500-3.800 8.600-8.600 9-15.500.4-7-2-14.600-9.500-20-5.500-1-12-1-17.500 0z"/><path class="flame" d="M24 26c4 5 6.500 8.400 6.300 12.300C30 42 27.500 44 24 44s-6-2-6.300-5.700C17.500 34.400 20 31 24 26z"/><path class="rib" d="M8.200 25.500c10 2.700 21.500 2.700 31.700 0M6 35.200c11.500 3 24.500 3 36 0M9 44.600c9.500 2.500 20.500 2.500 30 0"/><path class="cap" d="M15.500 11h17l1.200 5.200c-6.500 1.300-13 1.300-19.400 0zM16 50.500h16.500l-1.400 4.600H17.300z"/></svg>Lantern Stories</a>
+<nav aria-label="Main"><a href="#words">Words</a><a href="#paste">Own text</a><button type="button" id="gear" aria-label="Reading settings" hidden>Aa</button></nav></header>
+<main id="main" tabindex="-1">
+<div id="app"><div class="page home"><section class="hero"><a class="hero-pic" href="#text-manystars" tabindex="-1" aria-hidden="true"><span class="pic"><img src="pics/stars-1-1400.webp" srcset="pics/stars-1-720.webp 720w, pics/stars-1-1400.webp 1400w" sizes="(min-width:1000px) 58vw, 96vw" width="1400" height="756" alt=""></span></a><div class="hero-text"><h1>Eight Hundred Thousand Stars</h1><p class="by">By Larry Battle</p><p class="lead">Pria is afraid of the dark. Her class trip is to an observatory, at night.</p><p class="lb-small">About 5 minutes.</p><p><a class="btn main" href="#text-manystars">Start reading</a></p></div></section><p>Or read <a href="#text-matterville">The Three Kingdoms of Matterville</a>.</p>
+<noscript><p class="banner">Scripts are off, so reading aloud and word meanings will not work. Both stories are below in full.</p></noscript></div></div>
+<div class="plain-page">
+    <section class="guide" aria-labelledby="guide-h">
+      <h2 id="guide-h">Short stories for kids to read online</h2>
+      <p>These stories are for readers aged about 7 to 11, and for anyone who loses their place in a page of text. One sentence is lit up at a time, so there is less to look at and it is easy to stop and start again.</p>
+      <h3>How to read aloud with a child</h3>
+      <ul>
+        <li><b>Take turns.</b> A grown-up reads one sentence and the child reads the next.</li>
+        <li><b>Listen first, then read.</b> Press “Read to me” and follow the lit words. Then read the same scene again without the voice.</li>
+        <li><b>Stop at the lanterns.</b> Each lantern is one scene. Before you go on, ask, “What do you think will happen next?”</li>
+      </ul>
+      <h3>What is reading fluency?</h3>
+      <p>It means reading correctly, at a natural pace, and with expression, so the words sound like someone talking. It matters because a child who is not stuck on each word can think about the story. To build it, read the same short scene two or three times over a few days, and let the child hear it read well first. Aim for smooth, not fast.</p>
+      <h3>Helping with a hard word</h3>
+      <p>Let the reader try it first. Then read to the end of the sentence, because the rest of it often gives a clue. If it is still a puzzle, tap the word. These are from the two stories:</p>
+      <table><thead><tr><th scope="col">Word</th><th scope="col">Say it</th><th scope="col">What it means here</th></tr></thead><tbody>
+        <tr><td>gnarly</td><td>NAR-lee</td><td>rough, lumpy and twisted</td></tr>
+        <tr><td>shrill</td><td>SHRIL</td><td>high, sharp and hard on the ears</td></tr>
+        <tr><td>gnat</td><td>NAT</td><td>a tiny fly</td></tr>
+        <tr><td>observatory</td><td>ub-ZUR-vuh-tor-ee</td><td>a building with telescopes for studying the sky</td></tr>
+      </tbody></table>
+      <h3>The real science behind them</h3>
+      <p><b>Matterville</b> is about solids, liquids and gases. Ice, liquid water and water vapor are all water. Warming ice melts it, and warming water turns it into vapor. Cooling it turns it back. It looks different each time, but it is still the same stuff, just like Bree.</p>
+      <p><b>The Rubin Observatory</b> is a real place, on a mountain in Chile called Cerro Pachón. Its telescope takes pictures of the southern sky again and again, and sends out alerts when something has moved or changed in brightness. Pria, Marco and Doctor Ruiz are made up.</p>
+      <h3>Both stories in full</h3>
+      <p>Here is the plain text, good for printing or for reading straight through: <a href="#text-manystars">Eight Hundred Thousand Stars</a> and <a href="#text-matterville">The Three Kingdoms of Matterville</a>.</p>
+    </section>
+      <article class="plain" id="text-manystars" data-story="manystars">
+        <h2>Eight Hundred Thousand Stars</h2>
+        <p class="by">By Larry Battle</p>
+        <p>Pria had exactly one problem with the field trip to the Rubin Observatory: it was at night. She had been afraid of the dark since she was three, and she had told no one. She prepared a plan: stay near the lights, pretend to be brave, and sneak back to the bus before the main event.</p>
+        <figure><img src="pics/stars-1-1400.webp" srcset="pics/stars-1-720.webp 720w, pics/stars-1-1400.webp 1400w" sizes="(min-width:760px) 660px, 92vw" width="1400" height="756" loading="lazy" decoding="async" alt="Dusk outside the observatory. Pria, a girl in a purple hoodie, looks worried as she checks her glowing watch. Marco stands beside her with his skateboard, and the school bus is parked behind them."></figure>
+        <p>"You seem quiet," her friend Marco said on the walk in.</p>
+        <p>"I am thinking," Pria replied. What she was thinking was: <em>Run.</em></p>
+        <figure><img src="pics/stars-2-1400.webp" srcset="pics/stars-2-720.webp 720w, pics/stars-2-1400.webp 1400w" sizes="(min-width:760px) 660px, 92vw" width="1400" height="767" loading="lazy" decoding="async" alt="A bright room full of screens showing galaxies and stars. Doctor Ruiz, in a white lab coat, points to a large galaxy while Pria smiles."></figure>
+        <p>The observatory was huge. Doctor Ruiz, a woman with a very quick smile, led the class through a bright display room. Screens glowed with pictures of star clusters, strange galaxies, and long streaks of light. When the telescope finds something new, an alert reaches every scientist on Earth. Pria thought they were splendid. She started to relax.</p>
+        <p>Then Doctor Ruiz said, "Now we will see what the telescope discovered. Please turn off the lights."</p>
+        <p>Click. Darkness.</p>
+        <p>Pria's throat tightened. A cold sensation swept through her. She scrambled sideways, knocked a chair into a metal shelf, and splashed her water bottle onto the floor. The chair skidded left. The bottle bounced twice. A shrill scraping noise filled the room. Everyone turned to look.</p>
+        <figure><img src="pics/stars-3-1400.webp" srcset="pics/stars-3-720.webp 720w, pics/stars-3-1400.webp 1400w" sizes="(min-width:760px) 660px, 92vw" width="1400" height="754" loading="lazy" decoding="async" alt="The room is dark. Pria looks frightened, with her hands up, as a metal chair tips over and her water bottle flies through the air. Doctor Ruiz is a shadow behind her."></figure>
+        <p>"Wrong door!" Pria said quickly, her face hot. "I was just reaching for—nothing. I was reaching for nothing." She heard the words come out and knew they made zero sense.</p>
+        <p>Marco whispered, "That was the smoothest thing I have ever seen."</p>
+        <p>"Thank you," Pria replied miserably.</p>
+        <p>Doctor Ruiz did not scold her. She simply said, "This is a safe place. Please stay." Then she switched on the large screen.</p>
+        <figure><img src="pics/stars-4-1400.webp" srcset="pics/stars-4-720.webp 720w, pics/stars-4-1400.webp 1400w" sizes="(min-width:760px) 660px, 92vw" width="1400" height="763" loading="lazy" decoding="async" alt="A huge curved screen fills with thousands of blue-white dots. Pria stares at it in wonder while Doctor Ruiz looks on."></figure>
+        <p>Eight hundred thousand blue-white dots bloomed across the display. Each dot was a star or galaxy the telescope had found in just one night. The room fell into stillness.</p>
+        <p>Pria had never seen anything like it. The dots swirled and glittered, spreading like a living creature from edge to edge. One blinked. Another drifted. She forgot to be afraid.</p>
+        <p>"That one could be a new planet," Doctor Ruiz said, pointing to a dim, gnarly cluster of gas near the center. "That glow at the left might be a star being born. Exactly three of these objects are completely unusual—unlike anything we have ever seen."</p>
+        <p>"Three?" Pria said. Her voice came out soft and small.</p>
+        <p>"Three," Doctor Ruiz replied with a joyful grin. "We wrote about them this morning. We misread one at first, but we found the mistake and fixed it. Good thing we double-checked." She paused. "A measure of careful work makes all the difference."</p>
+        <p>Pria reached forward and touched the screen gently with her thumb. The glass was cool and smooth. She thought of what it would mean to discover something no one had ever seen—a real treasure, hidden in the darkness she feared.</p>
+        <p>"Can I look through the telescope?" she asked. "The real one?"</p>
+        <p>"Of course," said Doctor Ruiz. "But we must climb the tower first. It is dark up there too."</p>
+        <p>Pria took a slow breath and thought of the three unknown objects. The adventure was waiting. She had left her fear on the steps below—a wonderful, strange, splendid position to be in.</p>
+        <figure><img src="pics/stars-5-1400.webp" srcset="pics/stars-5-720.webp 720w, pics/stars-5-1400.webp 1400w" sizes="(min-width:760px) 660px, 92vw" width="1400" height="764" loading="lazy" decoding="async" alt="Pria and Doctor Ruiz smile in front of the screen. They both point at three odd glowing objects: one green, one pink and one gold."></figure>
+        <p>"Good," she said. "Let us go."</p>
+        <figure><img src="pics/stars-6-1400.webp" srcset="pics/stars-6-720.webp 720w, pics/stars-6-1400.webp 1400w" sizes="(min-width:760px) 660px, 92vw" width="1400" height="752" loading="lazy" decoding="async" alt="Pria stands at the great telescope with a wide, starry night sky around it. Its round lens is full of colorful stars."></figure>
+        <p>At the top, the sky spread wide and black. Stars twisted through the night. Pria put her eye to the eyepiece and gasped. She was no longer afraid of the dark. She was thrilled by it. The stillness up here did not exist to frighten her. It existed to show her what had been there all along.</p>
+      </article>
+      <article class="plain" id="text-matterville" data-story="matterville">
+        <h2>The Three Kingdoms of Matterville</h2>
+        <p class="by">By Larry Battle</p>
+        <figure><img src="pics/matter-1-656.webp" srcset="pics/matter-1-420.webp 420w, pics/matter-1-656.webp 656w" sizes="(min-width:760px) 660px, 92vw" width="656" height="354" loading="lazy" decoding="async" alt="Marco, who is made of purple blocks, smiles from a stone window. Rows of neat gray houses stretch away below him, and a tiny gnat sits on the sill."></figure>
+        <p>Marco lived in Solid City, where every brick and block sat in a neat stack. He liked the strict rules. Nothing moved. Nothing changed. Three kingdoms shared the land — Solid City, Liquid Lake, and Gas Galaxy — but they never mixed.</p>
+        <p>“Things should stay exactly how they are,” Marco said each morning. He stood at his window, looked at the still rows of houses, and felt good.</p>
+        <p>Then the heat came.</p>
+        <figure><img src="pics/matter-2-656.webp" srcset="pics/matter-2-420.webp 420w, pics/matter-2-656.webp 656w" sizes="(min-width:760px) 660px, 92vw" width="656" height="354" loading="lazy" decoding="async" alt="Everything has turned orange with heat. Marco looks worried as Bree, a pale blue block, melts into a puddle beside his window."></figure>
+        <p>It crept through the streets like a slow fire. Marco saw his neighbor Bree start to drip. Her sharp edges went soft. She splashed into a puddle on the ground.</p>
+        <p>“Bree!” Marco let out a shrill shriek. He knelt beside the puddle, but she swirled away, sliding downhill toward Liquid Lake.</p>
+        <p>He scrambled after her, tripping over a gnarly tree root near the middle of the path. A gnat buzzed past his ear — annoying little thing. Marco’s foot slipped on wet grass, and he grabbed a branch with his thumb and wrist to stop from falling.</p>
+        <figure><img src="pics/matter-3-656.webp" srcset="pics/matter-3-420.webp 420w, pics/matter-3-656.webp 656w" sizes="(min-width:760px) 660px, 92vw" width="656" height="354" loading="lazy" decoding="async" alt="Marco stands on the shore pointing, and says “This is wrong!” Bree and the Lake citizens float in the water, laughing. The words beside Bree say “ripple shrug!”"></figure>
+        <p>At Liquid Lake, he found Bree floating cheerfully with the Lake citizens. “I’m fine, Marco,” she called. “It’s actually wonderful down here.”</p>
+        <p>“This is wrong!” he shouted. “You shrank from a whole person into... splash!”</p>
+        <p>Bree shrugged — a ripple across her surface. “I didn’t disappear. I just shifted.”</p>
+        <figure><img src="pics/matter-4-656.webp" srcset="pics/matter-4-420.webp 420w, pics/matter-4-656.webp 656w" sizes="(min-width:760px) 660px, 92vw" width="656" height="351" loading="lazy" decoding="async" alt="On an icy cliff, Marco turns the handle of a giant machine made of frosty glass pipes. Blue lightning shoots from it toward the lake."></figure>
+        <p>But Marco knew better. He climbed the frost tower on the north cliff and cranked the huge freeze machine, prepared to blast cold across all three kingdoms. Ice cracked and split down the glass pipe. A quick blue glow swept over everything.</p>
+        <p>The freeze hit Gas Galaxy first. Citizens who had been drifting freely through the sky sank like stones. Twelve of them crashed onto the ground with a thud. One stumbled into a blank wall and went numb.</p>
+        <p>“Make that stop!” a Gas citizen screamed. “We can’t exist as blocks!”</p>
+        <p>Marco stared. He had made a terrible mistake. The point wasn’t to freeze or boil — it was to understand.</p>
+        <p>That stubborn gnat landed on his nose again. Marco squinted at it. The gnat had flown through fire, swum through mist, and now sat calmly on his skin. It didn’t care about kingdoms.</p>
+        <p>“You pretended this whole time,” Marco whispered. “You can be anything.”</p>
+        <p>He thought about Bree — still herself, just flowing. He thought about the Gas citizens — still themselves, just drifting. Slowly, a measure of boldness grew in his chest.</p>
+        <figure><img src="pics/matter-5-656.webp" srcset="pics/matter-5-420.webp 420w, pics/matter-5-656.webp 656w" sizes="(min-width:760px) 660px, 92vw" width="656" height="357" loading="lazy" decoding="async" alt="A bolt of cold hits the cloud city of Gas Galaxy. Its citizens fall as frozen blocks with sad faces, and one hits a stone wall. Marco watches in shock from a cliff."></figure>
+        <p>Marco turned off the machine. He took a deep breath and stepped outside into the swirling warm air. For the first time, he let the heat twist through him. His edges went soft. His feet tingled. He didn’t fight it.</p>
+        <p>“This is the most unusual treasure,” he said quietly. “We’re all the same stuff.”</p>
+        <figure><img src="pics/matter-6-656.webp" srcset="pics/matter-6-420.webp 420w, pics/matter-6-656.webp 656w" sizes="(min-width:760px) 660px, 92vw" width="656" height="360" loading="lazy" decoding="async" alt="Under a golden sky, Marco kneels and scratches the word MATTERVILLE into the ground with a stick. Bree smiles beside him at the edge of the water, and the gnat sits on his nose."></figure>
+        <p>The darkness had lifted from his face. He picked up a stick and, with great care, scratched a new sign into the ground: MATTERVILLE.</p>
+        <p>Bree bubbled up beside him. “Glad you finally discovered that,” she said, smiling. “I was starting to think you’d stay stiff forever.”</p>
+        <p>Marco grinned. “I misread the situation. Just a small error.” He knew it was more than that — a change in direction.</p>
+        <p>Bree snorted. “Slight.”</p>
+        <p>Above them, the sky glowed gold, and a gentle breeze drifted through Matterville — not Solid, not Liquid, not Gas. Just home.</p>
+        <p>A question hung in the stillness: what would he become next? Marco didn’t know. For the first time, that felt like joy.</p>
+      </article>
 </div>
-
-<script type="module">
-import { createApp, ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
-
-/* ═══════════════════════════════════════════════════════════
-   CONFIG
-   ═══════════════════════════════════════════════════════════ */
-const CONFIG = Object.freeze({
-  storageKeys: { theme: 'sr-theme', lastStory: 'sr-last' },
-  posKeyPrefix: 'sr-pos-',
-  wordsPerMinute: 200,
-  scrollDebounceMs: 150,
-  previewLength: 80,
-});
-
-/* ═══════════════════════════════════════════════════════════
-   STORIES
-   ─────────────────────────────────────────────────────────
-   Each story is a { id, text } object. The `text` field
-   uses this format:
-
-     Story Title                         ← first block = title
-
-     First paragraph of the story.       ← text paragraphs
-
-     ![Description](img/image_1.jpg)     ← image block (its own block)
-
-     Next paragraph — the image above    ← image attaches here
-     will display before its 1st sentence.
-
-   RULES:
-   • Blocks are separated by blank lines (double newline).
-   • An image block is a line matching: ![alt text](path/to/image.jpg)
-   • Image blocks attach to the FIRST sentence of the NEXT paragraph.
-   • Multiple image blocks before one paragraph all stack above it.
-   • If only 1 story exists, it auto-selects (no picker shown).
-   ═══════════════════════════════════════════════════════════ */
-const STORIES = [
-  {
-    id: 'manystars',
-    text: `
-    Eight Hundred Thousand Stars - By Larry Battle
-
-Pria had exactly one problem with the field trip to the Rubin Observatory: it was at night. She had been afraid of the dark since she was three, and she had told no one. She prepared a plan: stay near the lights, pretend to be brave, and sneak back to the bus before the main event.
-
-![Pria at the Entrance](img/story_2_image_1.jpg)
-
-"You seem quiet," her friend Marco said on the walk in.
-
-"I am thinking," Pria replied. What she was thinking was: *Run.*
-
-![Pria Inside the Bright Display Gallery](img/story_2_image_2.jpg)
-
-The observatory was huge. Doctor Ruiz, a woman with a very quick smile, led the class through a bright display room. Screens glowed with pictures of star clusters, strange galaxies, and long streaks of light. When the telescope finds something new, an alert reaches every scientist on Earth. Pria thought they were splendid. She started to relax.
-
-Then Doctor Ruiz said, "Now we will see what the telescope discovered. Please turn off the lights."
-
-Click. Darkness.
-
-Pria's throat tightened. A cold sensation swept through her. She scrambled sideways, knocked a chair into a metal shelf, and splashed her water bottle onto the floor. The chair skidded left. The bottle bounced twice. A shrill scraping noise filled the room. Everyone turned to look.
-
-![Pria's Panic in the Darkness](img/story_2_image_3.jpg)
-
-"Wrong door!" Pria said quickly, her face hot. "I was just reaching for—nothing. I was reaching for nothing." She heard the words come out and knew they made zero sense.
-
-Marco whispered, "That was the smoothest thing I have ever seen."
-
-"Thank you," Pria replied miserably.
-
-Doctor Ruiz did not scold her. She simply said, "This is a safe place. Please stay." Then she switched on the large screen.
-
-![The 800,000 Star Reveal](img/story_2_image_4.jpg)
-
-Eight hundred thousand blue-white dots bloomed across the display. Each dot was a star or galaxy the telescope had found in just one night. The room fell into stillness.
-
-Pria had never seen anything like it. The dots swirled and glittered, spreading like a living creature from edge to edge. One blinked. Another drifted. She forgot to be afraid.
-
-"That one could be a new planet," Doctor Ruiz said, pointing to a dim, gnarly cluster of gas near the center. "That glow at the left might be a star being born. Exactly three of these objects are completely unusual—unlike anything we have ever seen."
-
-"Three?" Pria said. Her voice came out soft and small.
-
-"Three," Doctor Ruiz replied with a joyful grin. "We wrote about them this morning. We misread one at first, but we found the mistake and fixed it. Good thing we double-checked." She paused. "A measure of careful work makes all the difference."
-
-Pria reached forward and touched the screen gently with her thumb. The glass was cool and smooth. She thought of what it would mean to discover something no one had ever seen—a real treasure, hidden in the darkness she feared.
-
-"Can I look through the telescope?" she asked. "The real one?"
-
-"Of course," said Doctor Ruiz. "But we must climb the tower first. It is dark up there too."
-
-Pria took a slow breath and thought of the three unknown objects. The adventure was waiting. She had left her fear on the steps below—a wonderful, strange, splendid position to be in.
-
-![Pria Decides to Face the Dark Again](img/story_2_image_5.jpg)
-
-"Good," she said. "Let us go."
-
-![The Summit Telescope and the Deep Dark](img/story_2_image_6.jpg)
-
-At the top, the sky spread wide and black. Stars twisted through the night. Pria put her eye to the eyepiece and gasped. She was no longer afraid of the dark. She was thrilled by it. The stillness up here did not exist to frighten her. It existed to show her what had been there all along.
-
-    `
-  },
-  {
-    id: 'matterville',
-    text: `\u201CThe Three Kingdoms of Matterville - By Larry Battle\u201D
-
-![Solid City](img/image_1.jpg)
-
-Marco lived in Solid City, where every brick and block sat in a neat stack. He liked the strict rules. Nothing moved. Nothing changed. Three kingdoms shared the land \u2014 Solid City, Liquid Lake, and Gas Galaxy \u2014 but they never mixed.
-
-\u201CThings should stay exactly how they are,\u201D Marco said each morning. He stood at his window, looked at the still rows of houses, and felt good.
-
-Then the heat came.
-
-![The heat arrives](img/image_2.jpg)
-
-It crept through the streets like a slow fire. Marco saw his neighbor Bree start to drip. Her sharp edges went soft. She splashed into a puddle on the ground.
-
-\u201CBree!\u201D Marco let out a shrill shriek. He knelt beside the puddle, but she swirled away, sliding downhill toward Liquid Lake.
-
-He scrambled after her, tripping over a gnarly tree root near the middle of the path. A gnat buzzed past his ear \u2014 annoying little thing. Marco\u2019s foot slipped on wet grass, and he grabbed a branch with his thumb and wrist to stop from falling.
-
-![Liquid Lake](img/image_3.jpg)
-
-At Liquid Lake, he found Bree floating cheerfully with the Lake citizens. \u201CI\u2019m fine, Marco,\u201D she called. \u201CIt\u2019s actually wonderful down here.\u201D
-
-\u201CThis is wrong!\u201D he shouted. \u201CYou shrank from a whole person into... splash!\u201D
-
-Bree shrugged \u2014 a ripple across her surface. \u201CI didn\u2019t disappear. I just shifted.\u201D
-
-![The freeze machine](img/image_4.jpg)
-
-But Marco knew better. He climbed the frost tower on the north cliff and cranked the huge freeze machine, prepared to blast cold across all three kingdoms. Ice cracked and split down the glass pipe. A quick blue glow swept over everything.
-
-The freeze hit Gas Galaxy first. Citizens who had been drifting freely through the sky sank like stones. Twelve of them crashed onto the ground with a thud. One stumbled into a blank wall and went numb.
-
-\u201CMake that stop!\u201D a Gas citizen screamed. \u201CWe can\u2019t exist as blocks!\u201D
-
-Marco stared. He had made a terrible mistake. The point wasn\u2019t to freeze or boil \u2014 it was to understand.
-
-That stubborn gnat landed on his nose again. Marco squinted at it. The gnat had flown through fire, swum through mist, and now sat calmly on his skin. It didn\u2019t care about kingdoms.
-
-\u201CYou pretended this whole time,\u201D Marco whispered. \u201CYou can be anything.\u201D
-
-He thought about Bree \u2014 still herself, just flowing. He thought about the Gas citizens \u2014 still themselves, just drifting. Slowly, a measure of boldness grew in his chest.
-
-![Marco steps outside](img/image_5.jpg)
-
-Marco turned off the machine. He took a deep breath and stepped outside into the swirling warm air. For the first time, he let the heat twist through him. His edges went soft. His feet tingled. He didn\u2019t fight it.
-
-\u201CThis is the most unusual treasure,\u201D he said quietly. \u201CWe\u2019re all the same stuff.\u201D
-
-![Matterville](img/image_6.jpg)
-
-The darkness had lifted from his face. He picked up a stick and, with great care, scratched a new sign into the ground: MATTERVILLE.
-
-Bree bubbled up beside him. \u201CGlad you finally discovered that,\u201D she said, smiling. \u201CI was starting to think you\u2019d stay stiff forever.\u201D
-
-Marco grinned. \u201CI misread the situation. Just a small error.\u201D He knew it was more than that \u2014 a change in direction.
-
-Bree snorted. \u201CSlight.\u201D
-
-Above them, the sky glowed gold, and a gentle breeze drifted through Matterville \u2014 not Solid, not Liquid, not Gas. Just home.
-
-A question hung in the stillness: what would he become next? Marco didn\u2019t know. For the first time, that felt like joy.`,
-  },
-
-  // ── ADD MORE STORIES HERE ──────────────────────────────
-  // { id: 'another-story', text: `Title\n\nParagraph one.\n\n![img](path.jpg)\n\nParagraph two.` },
-];
-
-/* ═══════════════════════════════════════════════════════════
-   STORAGE — defensive, injectable
-   ═══════════════════════════════════════════════════════════ */
-const storage = {
-  save(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* silent */ }
-  },
-  load(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw !== null ? JSON.parse(raw) : fallback;
-    } catch { return fallback; }
-  },
-};
-
-/* ═══════════════════════════════════════════════════════════
-   CONTRACTS — sentence splitting + story parsing
-   ═══════════════════════════════════════════════════════════ */
-const IMG_RE = /^!\[([^\]]*)\]\(([^)]+)\)$/;
-
-function splitSentences(text) {
-  const results = [];
-  let buf = '';
-  let inQ = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    const isOpen  = ch === '\u201C' || (ch === '"' && !inQ);
-    const isClose = ch === '\u201D' || (ch === '"' && inQ);
-    if (isOpen)  { inQ = true;  buf += ch; continue; }
-    if (isClose) { inQ = false; buf += ch;
-      const p = buf.length >= 2 ? buf[buf.length - 2] : '';
-      if ('.!?'.includes(p)) {
-        let j = i + 1;
-        while (j < text.length && text[j] === ' ') j++;
-        if (j >= text.length || text[j] === text[j].toUpperCase()) {
-          results.push(buf.trim()); buf = '';
-          if (text[i + 1] === ' ') i++;
-        }
-      }
-      continue;
-    }
-    buf += ch;
-    if (!inQ && '.!?'.includes(ch)) {
-      if (i + 1 < text.length && (text[i + 1] === '\u201D' || text[i + 1] === '"')) continue;
-      let j = i + 1;
-      while (j < text.length && text[j] === ' ') j++;
-      const next = text[j];
-      if (j >= text.length || (next >= 'A' && next <= 'Z') || next === '\u201C' || next === '"') {
-        results.push(buf.trim()); buf = '';
-        if (text[i + 1] === ' ') i++;
-      }
-    }
-  }
-  if (buf.trim()) results.push(buf.trim());
-  return results.filter(s => s.length > 0);
-}
-
-function parseStory(raw) {
-  const blocks = raw.trim().split(/\n\n+/);
-  const title = blocks[0].replace(/[\u201C\u201D"]/g, '').trim();
-  const paragraphs = [];
-  let pendingImages = [];
-
-  for (let i = 1; i < blocks.length; i++) {
-    const block = blocks[i].trim();
-    const imgMatch = block.match(IMG_RE);
-    if (imgMatch) {
-      pendingImages.push({ alt: imgMatch[1], src: imgMatch[2] });
-      continue;
-    }
-    // Text paragraph — may also start with image lines
-    const lines = block.split('\n');
-    const localImages = [...pendingImages];
-    pendingImages = [];
-    const textLines = [];
-    for (const line of lines) {
-      const lm = line.trim().match(IMG_RE);
-      if (lm && textLines.length === 0) {
-        localImages.push({ alt: lm[1], src: lm[2] });
-      } else {
-        textLines.push(line);
-      }
-    }
-    const text = textLines.join(' ').trim();
-    if (!text) continue;
-    const sentTexts = splitSentences(text);
-    const sentences = sentTexts.map((s, idx) => ({
-      text: s,
-      images: idx === 0 ? localImages : [],
-    }));
-    paragraphs.push({
-      sentences,
-      preview: text.slice(0, CONFIG.previewLength) + (text.length > CONFIG.previewLength ? '\u2026' : ''),
-    });
-  }
-
-  const totalSentences = paragraphs.reduce((s, p) => s + p.sentences.length, 0);
-  const wordCount = raw.split(/\s+/).length;
-  const readingTime = Math.max(1, Math.round(wordCount / CONFIG.wordsPerMinute));
-  return { title, paragraphs, totalSentences, readingTime };
-}
-
-/* ═══════════════════════════════════════════════════════════
-   PRE-PARSE all stories (cheap, do once)
-   ═══════════════════════════════════════════════════════════ */
-const parsedStories = STORIES.map(s => ({ id: s.id, ...parseStory(s.text) }));
-
-/* ═══════════════════════════════════════════════════════════
-   APP
-   ═══════════════════════════════════════════════════════════ */
-createApp({
-  setup() {
-    // ── Story list for selector ──
-    const storyList = parsedStories.map(s => ({
-      id: s.id, title: s.title,
-      totalSentences: s.totalSentences, readingTime: s.readingTime,
-    }));
-
-    // ── Auto-select if single story ──
-    const initialId = storyList.length === 1
-      ? storyList[0].id
-      : storage.load(CONFIG.storageKeys.lastStory, null);
-    const selectedStoryId = ref(initialId);
-
-    const activeStory = computed(() =>
-      selectedStoryId.value ? parsedStories.find(s => s.id === selectedStoryId.value) || null : null
-    );
-
-    function selectStory(id) {
-      selectedStoryId.value = id;
-      storage.save(CONFIG.storageKeys.lastStory, id);
-      resetPosition(id);
-    }
-    function goBack() {
-      selectedStoryId.value = null;
-      focusMode.value = false;
-    }
-
-    // ── Position (per-story) ──
-    function posKey(id) { return CONFIG.posKeyPrefix + (id || 'x'); }
-    function loadPos(id) {
-      return storage.load(posKey(id), { pi: 0, si: 0, focus: false });
-    }
-    function resetPosition(id) {
-      const saved = loadPos(id);
-      const story = parsedStories.find(s => s.id === id);
-      if (!story) return;
-      const maxPi = story.paragraphs.length - 1;
-      const pi = Math.min(saved.pi, maxPi);
-      const maxSi = story.paragraphs[pi].sentences.length - 1;
-      currentParaIndex.value = pi;
-      currentSentIndex.value = Math.min(saved.si, maxSi);
-      focusMode.value = saved.focus;
-      if (saved.focus) scrollToSent(pi, Math.min(saved.si, maxSi));
-    }
-
-    const savedPos = initialId ? loadPos(initialId) : { pi: 0, si: 0, focus: false };
-    const focusMode = ref(savedPos.focus);
-    const currentParaIndex = ref(savedPos.pi);
-    const currentSentIndex = ref(savedPos.si);
-    const sidebarOpen = ref(false);
-    const darkMode = ref(storage.load(CONFIG.storageKeys.theme, false));
-    const scrollProgress = ref(0);
-
-    if (darkMode.value) document.documentElement.setAttribute('data-theme', 'dark');
-
-    // ── Progress ──
-    function flatIndex(pi, si) {
-      if (!activeStory.value) return 0;
-      let idx = 0;
-      for (let i = 0; i < pi; i++) idx += activeStory.value.paragraphs[i].sentences.length;
-      return idx + si;
-    }
-    const progressPct = computed(() => {
-      if (!activeStory.value) return 0;
-      if (focusMode.value) {
-        return ((flatIndex(currentParaIndex.value, currentSentIndex.value) + 1)
-          / activeStory.value.totalSentences) * 100;
-      }
-      return scrollProgress.value;
-    });
-    const isFirst = computed(() => currentParaIndex.value === 0 && currentSentIndex.value === 0);
-    const isLast = computed(() => {
-      if (!activeStory.value) return true;
-      const lp = activeStory.value.paragraphs.length - 1;
-      return currentParaIndex.value === lp &&
-        currentSentIndex.value === activeStory.value.paragraphs[lp].sentences.length - 1;
-    });
-
-    // ── Scroll tracking ──
-    let scrollTimer = null;
-    function onScroll() {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        if (docH > 0) scrollProgress.value = Math.min(100, (window.scrollY / docH) * 100);
-      }, CONFIG.scrollDebounceMs);
-    }
-
-    // ── Navigation ──
-    function scrollToSent(pi, si) {
-      nextTick(() => {
-        const el = document.getElementById(`sent-${pi}-${si}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    }
-    function focusOn(pi, si) {
-      focusMode.value = true; currentParaIndex.value = pi;
-      currentSentIndex.value = si; scrollToSent(pi, si);
-    }
-    function toggleFocus() {
-      focusMode.value
-        ? (focusMode.value = false)
-        : (focusMode.value = true, scrollToSent(currentParaIndex.value, currentSentIndex.value));
-    }
-    function nextSentence() {
-      if (!focusMode.value || !activeStory.value) return;
-      const paras = activeStory.value.paragraphs;
-      let pi = currentParaIndex.value, si = currentSentIndex.value;
-      si < paras[pi].sentences.length - 1 ? si++ : pi < paras.length - 1 ? (pi++, si = 0) : null;
-      currentParaIndex.value = pi; currentSentIndex.value = si; scrollToSent(pi, si);
-    }
-    function prevSentence() {
-      if (!focusMode.value || !activeStory.value) return;
-      const paras = activeStory.value.paragraphs;
-      let pi = currentParaIndex.value, si = currentSentIndex.value;
-      si > 0 ? si-- : pi > 0 ? (pi--, si = paras[pi].sentences.length - 1) : null;
-      currentParaIndex.value = pi; currentSentIndex.value = si; scrollToSent(pi, si);
-    }
-    function jumpToParagraph(pi) {
-      currentParaIndex.value = pi; currentSentIndex.value = 0;
-      focusMode.value = true; sidebarOpen.value = false; scrollToSent(pi, 0);
-    }
-
-    // ── Image helpers ──
-    function paraHasImage(pi) {
-      if (!activeStory.value) return false;
-      return activeStory.value.paragraphs[pi].sentences.some(s => s.images.length > 0);
-    }
-
-    // ── Theme ──
-    function toggleTheme() {
-      darkMode.value = !darkMode.value;
-      document.documentElement.setAttribute('data-theme', darkMode.value ? 'dark' : 'light');
-    }
-
-    // ── Persistence ──
-    watch([currentParaIndex, currentSentIndex, focusMode], ([pi, si, fm]) => {
-      if (selectedStoryId.value) {
-        storage.save(posKey(selectedStoryId.value), { pi, si, focus: fm });
-      }
-    });
-    watch(darkMode, v => storage.save(CONFIG.storageKeys.theme, v));
-
-    // ── Keyboard ──
-    function onKey(e) {
-      if (!activeStory.value) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); nextSentence(); }
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prevSentence(); }
-      else if (e.key === 'Escape') focusMode.value = false;
-    }
-
-    onMounted(() => {
-      window.addEventListener('keydown', onKey);
-      window.addEventListener('scroll', onScroll, { passive: true });
-      if (activeStory.value && focusMode.value) {
-        scrollToSent(currentParaIndex.value, currentSentIndex.value);
-      }
-    });
-    onUnmounted(() => {
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('scroll', onScroll);
-    });
-
-    return {
-      storyList, activeStory, selectedStoryId,
-      selectStory, goBack,
-      focusMode, currentParaIndex, currentSentIndex,
-      sidebarOpen, progressPct, isFirst, isLast, darkMode,
-      focusOn, toggleFocus, nextSentence, prevSentence, jumpToParagraph,
-      paraHasImage, toggleTheme,
-    };
-  },
-}).mount('#app');
-</script>
+</main>
+<footer class="foot"><p class="lb-creator">Made by <a href="https://larrybattle.me">Larry Battle, Software Engineer</a>. Visit his site to get in touch or to find out more. <a href="../../privacy.html">Privacy</a></p></footer>
 </body>
 </html>

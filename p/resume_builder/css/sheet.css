@@ -1,0 +1,70 @@
+/* The résumé on the page. Used for the preview and for print, so units here are em and % only. */
+.r { --c:#16161a; --g:#45454d; font:calc(10.5pt * var(--rs,1))/1.35 'Helvetica Neue',Helvetica,Arial,'Liberation Sans',sans-serif; color:var(--c); text-align:left; overflow-wrap:break-word; text-rendering:geometricPrecision; font-kerning:normal; hyphens:manual }
+.r p,.r ul { margin:0; padding:0 }
+.r a { color:inherit; text-decoration:none }
+.r-p a,.r li a { text-decoration:underline; text-underline-offset:.15em }
+.r-top { margin-bottom:.9em }
+.r-name { font-size:2.15em; line-height:1.12; font-weight:700; letter-spacing:-.01em }
+.r-title { font-size:1.14em; color:var(--g); margin-top:.15em!important }
+.r-contact { font-size:.93em; color:var(--g); margin-top:.45em!important }
+.r-c { display:inline-block; max-width:100% }
+.r-dot { margin:0 .3em 0 .15em; color:#8a8a92 }
+.r-h { font-size:1.08em; line-height:1.25; font-weight:700; color:var(--rc); margin:.95em 0 .42em }
+.r-main>.r-sec:first-child>.r-h,.r-side>.r-sec:first-child>.r-h { margin-top:0 }
+.r-e+.r-e { margin-top:.75em }
+.r-l1 { display:flex; justify-content:space-between; gap:0 1.2em; align-items:baseline }
+.r-t { font-weight:700 }
+.r-d { flex:none; max-width:45%; color:var(--g); font-size:.95em; font-variant-numeric:tabular-nums }
+.r-s { color:var(--g) }
+.r-p,.r-line { margin-top:.2em!important }
+.r ul { padding-left:1.15em; margin-top:.2em; list-style:disc }
+.r li { margin-top:.16em; padding-left:.1em }
+.r li::marker { color:var(--rc) }
+.r-certifications .r-e+.r-e,.r-awards .r-e+.r-e,.r-references .r-e+.r-e,.r-publications .r-e+.r-e { margin-top:.35em }
+.two::after { content:''; display:block; clear:both }
+
+.r--plain .r-h { text-transform:uppercase; letter-spacing:.07em; font-size:.95em; border-bottom:1px solid var(--rc); padding-bottom:.2em }
+
+.r--classic { font-family:Georgia,'Times New Roman','Liberation Serif',serif; font-size:calc(10.2pt * var(--rs,1)) }
+.r--classic .r-top { text-align:center; border-bottom:2px solid var(--rc); padding-bottom:.7em }
+.r--classic .r-name { font-weight:400; font-size:2.3em; letter-spacing:.01em; color:var(--rc) }
+.r--classic .r-title { font-style:italic }
+.r--classic .r-h { font-size:1.2em; font-weight:400; border-bottom:1px solid #9a9aa2; padding-bottom:.12em }
+.r--classic .r-s { font-style:italic }
+
+.r--bold .r-name { font-size:2.7em; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--rc) }
+.r--bold .r-title { font-size:1.3em; font-weight:700; color:var(--c); margin-top:.3em!important }
+.r--bold .r-h { border-top:4px solid var(--rc); padding-top:.3em; font-size:1.12em; font-weight:800; margin-bottom:.25em }
+.r--bold .r-d { color:var(--rc); font-weight:700 }
+
+.r--compact { font-size:calc(9.6pt * var(--rs,1)); line-height:1.3 }
+.r--compact .r-top { display:flex; justify-content:space-between; align-items:flex-end; gap:1em 2.2em; margin-bottom:.55em }
+.r--compact .r-top>div { flex:0 1 auto; min-width:38% }
+.r--compact .r-contact { text-align:right; flex:0 1 55%; margin-top:0!important }
+.r--compact .r-name { font-size:1.75em }
+.r--compact .r-title { font-size:1.05em }
+.r--compact .r-h { font-size:1em; margin:.75em 0 .3em; border-top:1px solid var(--rc); padding-top:.3em }
+.r--compact .r-e+.r-e { margin-top:.45em }
+.r--compact .r li { margin-top:.06em }
+
+.r--side .r-top { border-bottom:2px solid var(--rc); padding-bottom:.75em; margin-bottom:1em }
+.r--side .r-h { text-transform:uppercase; letter-spacing:.06em; font-size:.95em }
+/* Browsers paint floats before other text, and programs read a PDF in paint order. Layers keep the name first. */
+.r-top,.r-main,.r-side { position:relative; z-index:0 }
+.two .r-main { float:left; width:66% }
+.two .r-side { float:right; width:29.500% }
+.two .r-side .r-l1 { display:block }
+.two .r-side .r-d { display:block; max-width:none }
+.two .r-side .r-s { font-size:.95em }
+
+/* Page breaks. paginate() in js/sheet.js follows the same rules for the estimate. */
+.r .u { break-inside:avoid }
+.r .keep { break-after:avoid }
+.r li:last-child:not(:nth-child(-n+2)) { break-before:avoid }
+
+#print { display:none }
+@media print {
+  html,body { background:#fff!important; margin:0!important; padding:0!important }
+  body>*:not(#print) { display:none!important }
+  #print { display:block }
+}
