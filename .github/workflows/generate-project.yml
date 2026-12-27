@@ -5,7 +5,7 @@ on:
     branches: [master]
     paths:
       - "p/**"
-      - ".github/workflows/generate-projects.yml"
+      - ".github/workflows/generate-project.yml"
   workflow_dispatch:
 
 permissions:
@@ -24,29 +24,16 @@ jobs:
           set -euo pipefail
 
           TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-          PROJECTS="[]"
+          # The live apps and their names come from the JSON-LD list in p/index.html.
+          # Retired apps (redirect pages) are not in that list.
+          PROJECTS=$(grep -oP '(?<=<script type="application/ld\+json">).*?(?=</script>)' p/index.html \
+            | jq -s '[.[] | .mainEntity?.itemListElement[]?
+                | {name, path: (.url | rtrimstr("/") | split("/") | last)}]')
 
-          for dir in p/*/; do
-            # Skip if not a directory or has no index.html
-            [ -f "${dir}index.html" ] || continue
-
-            # Folder name is the project slug
-            slug=$(basename "$dir")
-
-            # Extract <title> content from index.html
-            title=$(grep -ioP '(?<=<title>).*?(?=</title>)' "${dir}index.html" | head -1 || echo "")
-
-            # Fall back to folder name if no title found
-            if [ -z "$title" ]; then
-              title="$slug"
-            fi
-
-            # Append entry
-            PROJECTS=$(echo "$PROJECTS" | jq \
-              --arg name "$title" \
-              --arg path "$slug" \
-              '. += [{"name": $name, "path": $path}]'
-            )
+          # Fail rather than publish an empty or broken list
+          [ "$(echo "$PROJECTS" | jq length)" -gt 0 ] || { echo "No apps found in p/index.html" >&2; exit 1; }
+          for slug in $(echo "$PROJECTS" | jq -r '.[].path' | tr -d '\r'); do
+            [ -f "p/${slug}/index.html" ] || { echo "Missing p/${slug}/index.html" >&2; exit 1; }
           done
 
           # Sort by name (case-insensitive)
