@@ -1,5 +1,5 @@
 // Small pieces used by several views.
-import { h, computed } from 'vue';
+import { h, computed } from '../../shared/vue.js';
 import { monthGrid, day } from '../../shared/dates.js';
 import { DAY_NAMES, show, showLong, showMonth, showTime } from './logic/rules.js';
 import { D, ui, itemsOn, tasksOn } from './state.js';

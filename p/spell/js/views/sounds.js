@@ -1,4 +1,4 @@
-import { ref, computed, nextTick, onBeforeUnmount } from 'vue';
+import { ref, computed, nextTick, onBeforeUnmount } from '../../../shared/vue.js';
 import { d, voice, ready, tell, quiet, route } from '../state.js';
 import { round, LETTER_SETS, VOWEL_SETS } from '../phonics.js';
 import { Letters } from './bits.js';

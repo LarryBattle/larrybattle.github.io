@@ -1,5 +1,5 @@
 // The 7 days as order tickets on a rail.
-import { ref, computed, nextTick } from 'vue';
+import { ref, computed, nextTick } from '../../../shared/vue.js';
 import { data, now, find, swap, put, entryName, current, nextStart, all } from '../state.js';
 import { SLOTS, slotName, minutesText, fits } from '../recipes.js';
 import { DAYS, dayEstimate } from '../planner.js';

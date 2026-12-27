@@ -1,5 +1,5 @@
 // The reading page: one highlighted line, lanterns for the scenes, reading aloud and the ending.
-import { h, ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
+import { h, ref, computed, watch, nextTick, onMounted, onUnmounted } from '../../shared/vue.js';
 import { data, ui, today, savedWord } from './state.js';
 import { sceneOf } from './text.js';
 import { lookup } from './glossary.js';

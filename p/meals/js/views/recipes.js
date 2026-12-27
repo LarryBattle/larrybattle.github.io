@@ -1,4 +1,4 @@
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch } from '../../../shared/vue.js';
 import { data, all, find, like, dislike, removeOwn, saveOwn, now, current, swap, cookFor, put } from '../state.js';
 import { DIETS, CONTAINS, FOODS } from '../foods.js';
 import { KINDS, SLOTS, minutesText, fits, slotName, lineText } from '../recipes.js';

@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed } from '../../../shared/vue.js';
 import { TEMPLATES, COLORS, PAPERS, MARGINS, SECTIONS } from '../model.js';
 import { cur, fit } from '../state.js';
 import { SortList } from '../parts.js';

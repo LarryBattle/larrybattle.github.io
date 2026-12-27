@@ -1,5 +1,5 @@
 // Small shared pieces: a word drawn letter by letter, and the writing pad.
-import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from '../../../shared/vue.js';
 
 /** A word with its missed letters marked by a gold block and a thick underline. */
 export const Letters = {

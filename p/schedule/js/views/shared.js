@@ -1,5 +1,5 @@
 // What someone sees when they open a link. Nothing is saved until they choose to.
-import { ref, computed } from 'vue';
+import { ref, computed } from '../../../shared/vue.js';
 import { D, ui, addSet, addTask, say, newId } from '../state.js';
 import { clearLink } from '../../../shared/share.js';
 import { addMonths } from '../../../shared/dates.js';

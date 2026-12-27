@@ -40,7 +40,7 @@ export function parseTask(text, times, now = new Date()) {
   take(/ (?:every day|daily) /i, () => { out.days = null; })
     || take(/ (?:on |every )?weekdays /i, () => { out.days = [1, 2, 3, 4, 5]; })
     || take(/ (?:on |every )?weekends? /i, () => { out.days = [0, 6]; })
-    || take(/(?<!for) today /i, () => { out.on = dateKey(now); })
+    || ([...rest.matchAll(/ today(?= )/gi)].some(m => !/for$/i.test(rest.slice(0, m.index))) && take(/ today /i, () => { out.on = dateKey(now); }))
     || take(/ tomorrow /i, () => { const d = new Date(now); d.setDate(d.getDate() + 1); out.on = dateKey(d); })
     || take(new RegExp(` (?:(?:on|every) ${DAY}(?:(?: ?, ?(?:and )?| and | & | )${DAY})*|${FULL_DAY}(?:(?: ?, ?(?:and )?| and | & | )${FULL_DAY})*)(?= |,)`, 'i'),
       m => { out.days = [...new Set(m[0].match(new RegExp('\\b' + DAY + '\\b', 'gi')).map(dayNumber))].sort(); });

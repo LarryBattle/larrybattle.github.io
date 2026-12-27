@@ -1,5 +1,5 @@
 // Form pieces shared by the views.
-import { ref, nextTick } from 'vue';
+import { ref, nextTick } from '../../shared/vue.js';
 import { say } from '../../shared/ui.js';
 export const live = ref('');
 export const tell = t => { live.value = ''; nextTick(() => live.value = t); };

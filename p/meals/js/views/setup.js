@@ -1,5 +1,5 @@
 // Limits, people and one button: the first screen, and the start of every new week.
-import { ref, computed } from 'vue';
+import { ref, computed } from '../../../shared/vue.js';
 import { data, now, nextStart, current, makePlan, overlapping, useUpFoods, all, options, like, find, SIZES, TIMES, own } from '../state.js';
 import { DIETS } from '../foods.js';
 import { SLOTS, fits } from '../recipes.js';

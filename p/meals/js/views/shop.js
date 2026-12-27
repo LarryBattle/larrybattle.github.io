@@ -1,4 +1,4 @@
-import { ref, computed, nextTick } from 'vue';
+import { ref, computed, nextTick } from '../../../shared/vue.js';
 import { data, now, current, find } from '../state.js';
 import { SECTIONS } from '../foods.js';
 import { shopping, DAYS } from '../planner.js';

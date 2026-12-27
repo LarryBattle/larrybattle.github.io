@@ -1,5 +1,5 @@
 // The set editor, the calendar file dialog and the share dialog. They open from ui.editing, ui.calendarFor and ui.sharing.
-import { ref, reactive, computed, watch, nextTick } from 'vue';
+import { ref, reactive, computed, watch, nextTick } from '../../shared/vue.js';
 import { ModalBox, ShareBox, say } from '../../shared/ui.js';
 import { saveCalendar } from '../../shared/remind.js';
 import { isDay } from '../../shared/dates.js';

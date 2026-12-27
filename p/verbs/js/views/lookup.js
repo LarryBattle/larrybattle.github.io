@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed } from '../../../shared/vue.js';
 import { ui } from '../state.js';
 import { lookup, roles } from '../verbs.js';
 import { VerbCard } from '../parts.js';

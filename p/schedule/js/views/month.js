@@ -1,4 +1,4 @@
-import { ref, computed, watch, nextTick, onMounted } from 'vue';
+import { ref, computed, watch, nextTick, onMounted } from '../../../shared/vue.js';
 import { D, ui, addSet, addTask, toggleSkip, tick, itemsOn, tasksOn, nextColor, say, addDays, shownSets } from '../state.js';
 import { addMonths, range } from '../../../shared/dates.js';
 import { copy } from '../../../shared/share.js';
@@ -33,7 +33,7 @@ const QuickEntry = {
     };
   },
   template: `<form class="quick" @submit.prevent="save"><label for="quick">Type dates the way you would say them</label>
-    <div class="say"><input id="quick" v-model="text" maxlength="300" autocomplete="off" enterkeyhint="done" placeholder="Soccer every Tuesday at 4pm until June" aria-describedby="quick-out"><button class="main" :disabled="!got.set&&!got.task">Save</button></div>
+    <div class="say"><input id="quick" v-model="text" maxlength="300" autocomplete="off" enterkeyhint="done" placeholder="Soccer every Tuesday at 4pm until June" aria-describedby="quick-out"><button class="main" :disabled="!text.trim()">Save</button></div>
     <div id="quick-out" aria-live="polite">
       <div v-if="got.set&&got.clean" class="heard"><p><shape-mark :c="got.clean.color"/> <b>{{got.set.name||'No name yet'}}.</b> {{describe(got.clean)}}. {{count===null?'No end date.':count+(count===1?' date.':' dates.')}} <button type="button" class="text" @click="jump">Starts {{showYear(dates[0])}}</button></p>
         <p v-for="n in got.notes" :key="n" class="note">{{n}}</p>

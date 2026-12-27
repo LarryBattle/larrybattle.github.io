@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed } from '../../../shared/vue.js';
 import { store, data, find, dislike } from '../state.js';
 import { FOODS } from '../foods.js';
 import { DataBox } from '../../../shared/ui.js';

@@ -1,4 +1,4 @@
-import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
+import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from '../../../shared/vue.js';
 import { data, today, begin, go, answer, finish, leaveLink, store } from '../state.js';
 import { byId, make, spoken } from '../logic/skills.js';
 import { value, big } from '../logic/numbers.js';

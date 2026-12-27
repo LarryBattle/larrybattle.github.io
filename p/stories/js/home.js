@@ -1,5 +1,5 @@
 // The library page and the page for pasted text.
-import { ref, computed, nextTick } from 'vue';
+import { ref, computed, nextTick } from '../../shared/vue.js';
 import { data, textById, today, cardIds, LANGS, MAX_TEXT, MAX_TEXTS } from './state.js';
 import { STORIES } from './stories.js';
 import { LanternArt, StoryPic, MoreStories } from './art.js';

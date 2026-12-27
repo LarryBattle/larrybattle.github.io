@@ -1,5 +1,5 @@
 // All drawings, made for this app. Nothing here copies a real coin or bill.
-import { h } from 'vue';
+import { h } from '../../shared/vue.js';
 import { piece } from './money.js';
 const at = (n, r, from = -90) => Array.from({ length: n }, (_, i) => { const a = (from + i * 360 / n) * Math.PI / 180; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; });
 const f = n => n.toFixed(2);

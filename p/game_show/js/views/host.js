@@ -1,4 +1,4 @@
-import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from '../../../shared/vue.js';
 import { D, go, startHost, finishHost, hostLessons, markSeen } from '../state.js';
 import { LEVELS, pool } from '../logic/bank.js';
 import { ready } from '../logic/packs.js';

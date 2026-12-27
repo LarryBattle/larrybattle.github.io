@@ -1,4 +1,4 @@
-import { ref, computed, onUnmounted } from 'vue';
+import { ref, computed, onUnmounted } from '../../../shared/vue.js';
 import { data, now, current, find, entryName, like, dislike, nextStart, cookFor } from '../state.js';
 import { SLOTS, minutesText, thaws } from '../recipes.js';
 import { DAYS, dayEstimate, prepFor, shopping } from '../planner.js';

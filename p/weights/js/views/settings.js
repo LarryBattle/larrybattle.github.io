@@ -1,4 +1,4 @@
-import { ref } from 'vue';
+import { ref } from '../../../shared/vue.js';
 import * as S from '../state.js';
 import { RULE, RULE_LIMITS, cleanRule } from '../logic/suggest.js';
 import { csv } from '../logic/history.js';

@@ -1,4 +1,4 @@
-import { ref, computed, onBeforeUnmount, onMounted, nextTick } from 'vue';
+import { ref, computed, onBeforeUnmount, onMounted, nextTick } from '../../../shared/vue.js';
 import { data, now, keep, dailyResult } from '../state.js';
 import { newRound, nextDigits, expected, mark } from '../logic/digits.js';
 import { newSeed } from '../logic/board.js';

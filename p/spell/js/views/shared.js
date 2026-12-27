@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed } from '../../../shared/vue.js';
 import { addOnce, go, tell, spoken, voice, d } from '../state.js';
 import { start } from '../run.js';
 import { clearLink } from '../../../shared/share.js';

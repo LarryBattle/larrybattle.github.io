@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue';
+import { computed, ref } from '../../../shared/vue.js';
 import { data, newSetId } from '../state.js';
 import { FAMILIES, VERB, inFamily } from '../verbs.js';
 import { start, goPractice } from './practice.js';

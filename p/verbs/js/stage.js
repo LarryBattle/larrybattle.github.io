@@ -1,5 +1,5 @@
 // The time line. Dot waits in the present with the base form, then carries it to where the action happens.
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch } from '../../shared/vue.js';
 import { SCENES, dot } from './art.js';
 import { animate, reduced } from '../../shared/motion.js';
 const art = Object.fromEntries(Object.entries(SCENES).map(([k, template]) => [k, { template }]));

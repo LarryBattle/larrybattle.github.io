@@ -1,4 +1,4 @@
-import { ref, computed, watch, nextTick, reactive } from 'vue';
+import { ref, computed, watch, nextTick, reactive } from '../../shared/vue.js';
 import { MoneyPiece, Thing, Tanpo, Customer, folkName } from './art.js';
 import { Pile, MoneyTill, quiet } from './pieces.js';
 import { TaskCard } from './task.js';

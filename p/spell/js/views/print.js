@@ -1,4 +1,4 @@
-import { ref, watch, nextTick } from 'vue';
+import { ref, watch, nextTick } from '../../../shared/vue.js';
 import { ModalBox } from '../../../shared/ui.js';
 import { sentenceFor } from '../words.js';
 /** Chooses a sheet, then prints only that sheet. */

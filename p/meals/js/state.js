@@ -1,5 +1,5 @@
 // Everything the app remembers, and the actions that change it.
-import { ref, computed } from 'vue';
+import { ref, computed } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { clean } from '../../shared/share.js';
 import { today, addDays, isDay } from '../../shared/dates.js';

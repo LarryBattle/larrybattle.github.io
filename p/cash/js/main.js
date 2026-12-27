@@ -1,5 +1,5 @@
 import { voicePicker } from '../../shared/voice-picker.js';
-import { createApp, ref, computed, watch, nextTick } from 'vue';
+import { createApp, ref, computed, watch, nextTick } from '../../shared/vue.js';
 import { ToastBar, say } from '../../shared/ui.js';
 import { readLink, clearLink } from '../../shared/share.js';
 import { today } from '../../shared/dates.js';

@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue';
+import { computed, ref } from '../../../shared/vue.js';
 import { data, ui } from '../state.js';
 import { VERB, TENSES, TENSE, familyOf, inFamily, three, isIrregular, falseRegular } from '../verbs.js';
 import { SentenceLine, LevelTag, StarButton, HearButton } from '../parts.js';

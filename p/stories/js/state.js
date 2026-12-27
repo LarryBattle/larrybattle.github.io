@@ -1,5 +1,5 @@
 // Everything saved on this device, and how old or imported data is checked.
-import { reactive } from 'vue';
+import { reactive } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { clean } from '../../shared/share.js';
 import { iso, isDay, today } from '../../shared/dates.js';

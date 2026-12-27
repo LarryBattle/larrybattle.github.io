@@ -1,5 +1,5 @@
 // One landscape page. Always in the document and hidden, so the browser's own Print works too.
-import { computed } from 'vue';
+import { computed } from '../../shared/vue.js';
 import { D, ui, itemsOn, tasksOn } from './state.js';
 import { monthGrid } from '../../shared/dates.js';
 import { showMonth, showTime, show } from './logic/rules.js';

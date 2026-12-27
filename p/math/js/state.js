@@ -1,5 +1,5 @@
 // What is saved, and the few actions that change it.
-import { ref, computed, watch, nextTick } from 'vue';
+import { ref, computed, watch, nextTick } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { today as now } from '../../shared/dates.js';
 import { clean, readLink, clearLink } from '../../shared/share.js';

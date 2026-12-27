@@ -1,4 +1,4 @@
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount } from '../../../shared/vue.js';
 import { big } from '../logic/units.js';
 import { fmt, day } from '../../../shared/dates.js';
 /** Round axis numbers covering lo..hi. */

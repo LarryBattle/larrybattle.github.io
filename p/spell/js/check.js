@@ -56,7 +56,7 @@ export const BLANK = '_____';
 /** The sentence with the word taken out, including longer forms such as "cats" for "cat". */
 export function mask(sentence, word) {
   const s = straight(sentence), w = esc(plainText(word)); if (!w) return s;
-  const letters = "[\\p{L}\\p{M}]", whole = new RegExp(`(?<!${letters})${w}(?!${letters})`, 'giu'); let out = s.replace(whole, BLANK);
+  const letters = "[\\p{L}\\p{M}]", whole = new RegExp(`(^|[^\\p{L}\\p{M}])${w}(?!${letters})`, 'giu'); let out = s.replace(whole, '$1' + BLANK);
   if ([...word].length > 2) out = out.replace(new RegExp(`[\\p{L}\\p{M}'-]*${w}[\\p{L}\\p{M}'-]*`, 'giu'), BLANK);
   return out;
 }

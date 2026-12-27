@@ -1,5 +1,5 @@
 // One playable board. `slot` says which saved game it shows: daily, free or link.
-import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from '../../../shared/vue.js';
 import { data, store, keep, drop, begin, rules, now } from '../state.js';
 import { makeBoard, turn, settle, SETS } from '../logic/board.js';
 import { usual, clock, when } from '../logic/trend.js';

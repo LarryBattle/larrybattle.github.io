@@ -1,5 +1,5 @@
 // Vue pieces every app shares. They take their colors and fonts from the variables in base.css.
-import { ref, reactive, watch, nextTick, computed } from 'vue';
+import { ref, reactive, watch, nextTick, computed } from './vue.js';
 import { makeLink, send, copy, canShare } from './share.js';
 export const toast = reactive({ text: '', undo: null, id: 0 });
 /** say('Removed', () => putBack()) shows a message, with Undo when a function is given. */

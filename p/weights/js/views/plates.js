@@ -1,4 +1,4 @@
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch } from '../../../shared/vue.js';
 import { data, unit, save } from '../state.js';
 import { load, warmups } from '../logic/plates.js';
 import { parse } from '../logic/units.js';

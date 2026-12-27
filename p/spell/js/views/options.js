@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed } from '../../../shared/vue.js';
 import { store, d, voice, tell } from '../state.js';
 import { DataBox } from '../../../shared/ui.js';
 export const OptionsView = {

@@ -1,5 +1,5 @@
 // "Which days work?" Questions and answers both travel as links.
-import { ref, computed } from 'vue';
+import { ref, computed } from '../../../shared/vue.js';
 import { D, ui, itemsOn, addSet, say, newId } from '../state.js';
 import { addMonths, range, daysInMonth } from '../../../shared/dates.js';
 import { ShareBox } from '../../../shared/ui.js';

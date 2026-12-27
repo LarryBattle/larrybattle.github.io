@@ -1,5 +1,5 @@
 // Dates from the old Calendar Picker may be a day off. They are shown once and the person decides.
-import { ref, computed } from 'vue';
+import { ref, computed } from '../../../shared/vue.js';
 import { D, addSet, say } from '../state.js';
 import { addDays, weekday } from '../../../shared/dates.js';
 import { DAY_NAMES, showYear, listText, hits } from '../logic/rules.js';

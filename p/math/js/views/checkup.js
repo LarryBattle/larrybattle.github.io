@@ -1,4 +1,4 @@
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch } from '../../../shared/vue.js';
 import { data, today, place, begin } from '../state.js';
 import { byId, GRADES } from '../logic/skills.js';
 import { CHECKS, REPEAT_DAYS, checkup } from '../logic/sets.js';

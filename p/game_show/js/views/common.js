@@ -1,5 +1,5 @@
 // Pieces used by more than one view.
-import { computed } from 'vue';
+import { computed } from '../../../shared/vue.js';
 import { D } from '../state.js';
 import { MARKS, winners } from '../logic/game.js';
 export const letters = ['1', '2', '3', '4'];

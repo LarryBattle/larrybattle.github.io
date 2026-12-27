@@ -1,4 +1,4 @@
-import { computed, ref, reactive, nextTick } from 'vue';
+import { computed, ref, reactive, nextTick } from '../../../shared/vue.js';
 import { D, cur, title } from '../state.js';
 import { SECTIONS, KEYS, bullet, entryName, uid } from '../model.js';
 import { Sato } from '../sato.js';

@@ -1,4 +1,4 @@
-import { ref, computed, nextTick } from 'vue';
+import { ref, computed, nextTick } from '../../../shared/vue.js';
 import { data, begin, rules, chosenSet, touched, makeId } from '../state.js';
 import { SETS, SIZES, LIMITS, parsePairs } from '../logic/board.js';
 import { suggest } from '../logic/trend.js';

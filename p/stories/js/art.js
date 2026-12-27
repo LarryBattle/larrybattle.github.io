@@ -1,5 +1,5 @@
 // Small drawings and the picture frame. Everything here is decoration except the picture's own description.
-import { computed } from 'vue';
+import { computed } from '../../shared/vue.js';
 /** A paper lantern on a cord. `lit` fills it with light. */
 export const LanternArt = {
   props: { lit: Boolean, big: Boolean },

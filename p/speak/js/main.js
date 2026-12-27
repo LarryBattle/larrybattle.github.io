@@ -1,6 +1,6 @@
 // Starts the app and connects the address bar to the views. Addresses: #today, #phrases[/lang[/situation]],
 // #say/lang-situation, #list/id, #edit, #tricky, #drill, #settings, and #s=list.… for shared lists.
-import { createApp, ref, reactive, computed, watch, nextTick } from 'vue';
+import { createApp, ref, reactive, computed, watch, nextTick } from '../../shared/vue.js';
 import { ToastBar, say as tell } from '../../shared/ui.js';
 import { readLink, clearLink } from '../../shared/share.js';
 import { today } from '../../shared/dates.js';

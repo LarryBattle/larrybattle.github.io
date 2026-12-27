@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue';
+import { computed, ref } from '../../../shared/vue.js';
 import { review } from '../review.js';
 import { toText } from '../convert.js';
 import { cur, fit } from '../state.js';

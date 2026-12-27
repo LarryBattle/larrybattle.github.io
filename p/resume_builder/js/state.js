@@ -1,5 +1,5 @@
 // Saved data, the résumé being worked on, and what is being looked at.
-import { reactive, computed, ref } from 'vue';
+import { reactive, computed, ref } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { say } from '../../shared/ui.js';
 import { clean } from '../../shared/share.js';

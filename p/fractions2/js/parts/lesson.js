@@ -1,5 +1,5 @@
 // Plays one lesson. Used on the lesson page and inside "How does this work?".
-import { ref, computed, watch, nextTick, reactive } from 'vue';
+import { ref, computed, watch, nextTick, reactive } from '../../../shared/vue.js';
 import { LESSONS } from '../lessons.js';
 import { Rich } from './bits.js';
 import { MODELS } from './models.js';

@@ -1,5 +1,5 @@
 // Reading aloud. A person's own text is only given to voices that run on this device.
-import { reactive } from 'vue';
+import { reactive } from '../../shared/vue.js';
 import { speak, hush, voices, canSpeak } from '../../shared/speech.js';
 import { data, LANGS } from './state.js';
 export { hush };

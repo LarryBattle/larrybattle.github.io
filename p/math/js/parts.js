@@ -1,5 +1,5 @@
 // Pieces used in several places: fractions in text, figures, and the column board.
-import { computed, ref, watch, nextTick, onMounted } from 'vue';
+import { computed, ref, watch, nextTick, onMounted } from '../../shared/vue.js';
 import { animate, reduced } from '../../shared/motion.js';
 import { work, problem } from './logic/column.js';
 import { PerryAnt } from './art.js';

@@ -1,5 +1,5 @@
 // The same lake, cottage and tree in every month of the year. Original artwork drawn in code.
-import { h, computed, Transition } from 'vue';
+import { h, computed, Transition } from '../../shared/vue.js';
 
 const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const r1 = n => Math.round(n * 10) / 10;

@@ -1,5 +1,5 @@
 // Practicing one phrase at a time: check the words, compare by ear, or shadow the voice.
-import { ref, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
+import { ref, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount } from '../../shared/vue.js';
 import { canListen } from '../../shared/speech.js';
 import { ModalBox } from '../../shared/ui.js';
 import { reveal } from '../../shared/motion.js';

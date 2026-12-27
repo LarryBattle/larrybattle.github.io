@@ -1,0 +1,13 @@
+{
+  "name": "larrybattle-site-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "playwright install webkit",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "vue": "^3.5.13"
+  }
+}

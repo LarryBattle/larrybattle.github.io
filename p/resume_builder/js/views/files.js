@@ -1,4 +1,4 @@
-import { ref, computed } from 'vue';
+import { ref, computed } from '../../../shared/vue.js';
 import { D, cur, store, bringIn, title } from '../state.js';
 import { readResume, toJsonResume, toText, toWord } from '../convert.js';
 import { COLORS, PAPERS, MARGINS } from '../model.js';

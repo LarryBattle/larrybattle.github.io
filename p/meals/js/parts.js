@@ -1,5 +1,5 @@
 // Small pieces used by several screens.
-import { h, ref, computed } from 'vue';
+import { h, ref, computed } from '../../shared/vue.js';
 import { dish, bao } from './art.js';
 import { SLOTS, KINDS, slotName, lineText, minutesText, labelChecks, notes, goodFor, fits } from './recipes.js';
 import { DIETS, CONTAINS, ALLERGENS } from './foods.js';

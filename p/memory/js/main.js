@@ -1,5 +1,5 @@
 import { voicePicker } from '../../shared/voice-picker.js';
-import { createApp, ref, computed, nextTick } from 'vue';
+import { createApp, ref, computed, nextTick } from '../../shared/vue.js';
 import { store, data, begin, now, touched, openDaily, makeId } from './state.js';
 import { cleanSpec, cleanVs, dailySpec, SETS } from './logic/board.js';
 import { when } from './logic/trend.js';

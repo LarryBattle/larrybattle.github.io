@@ -1,5 +1,5 @@
 // Mika and her booth. Original artwork, drawn as SVG. Her face follows what the studio is doing.
-import { computed } from 'vue';
+import { computed } from '../../shared/vue.js';
 import { studio } from './studio.js';
 export const Mika = {
   props: { mood: String },

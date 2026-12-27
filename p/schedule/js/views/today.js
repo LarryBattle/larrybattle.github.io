@@ -1,4 +1,4 @@
-import { ref, computed } from 'vue';
+import { ref, computed } from '../../../shared/vue.js';
 import { D, ui, itemsOn, tasksOn, upcoming, nextFree, isWeekend, leftOver, tick, addTask, toggleSkip, reviewReady, addDays, diffDays } from '../state.js';
 import { showLong, show, showTime, showMonth, DAY_NAMES } from '../logic/rules.js';
 import { ShapeMark } from '../parts.js';

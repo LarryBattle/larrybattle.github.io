@@ -1,5 +1,5 @@
 // Everything that is saved, the import of both old apps, and small actions used by several views.
-import { reactive, computed } from 'vue';
+import { reactive, computed } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { say } from '../../shared/ui.js';
 import { clean } from '../../shared/share.js';

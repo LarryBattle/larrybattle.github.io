@@ -1,4 +1,4 @@
-import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from '../../../shared/vue.js';
 import { D, go, again, sameAgain, spare, finishSolo, markSeen, soloLessons } from '../state.js';
 import { right, coins, cutTwo, prize, present, value } from '../logic/game.js';
 import { challengePayload } from '../logic/share.js';

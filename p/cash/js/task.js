@@ -1,5 +1,5 @@
 // One customer, from question to answer.
-import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, nextTick, onBeforeUnmount } from '../../shared/vue.js';
 import { Customer, Tanpo, Thing, MoneyPiece } from './art.js';
 import { Pile, MoneyTill, quiet } from './pieces.js';
 import { money, sum, fewest, describe, noun, SETS, piece } from './money.js';

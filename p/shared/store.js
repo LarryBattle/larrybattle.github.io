@@ -1,5 +1,5 @@
 // Saving on this device. Data is a Vue reactive object; every change is saved shortly after.
-import { reactive, watch, nextTick } from 'vue';
+import { reactive, watch, nextTick } from './vue.js';
 import { saveFile } from './files.js';
 const plain = x => x && typeof x === 'object' && !Array.isArray(x);
 /** Adds missing defaults without touching what the person already has. */

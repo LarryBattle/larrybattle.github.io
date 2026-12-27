@@ -1,5 +1,5 @@
 // What is saved on this device, and the checks for anything that comes from a file or a link.
-import { reactive } from 'vue';
+import { reactive } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { clean } from '../../shared/share.js';
 import { isDay } from '../../shared/dates.js';

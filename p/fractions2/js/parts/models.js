@@ -1,5 +1,5 @@
 // Movable models used by the lessons and by the cutting, joining and adding orders.
-import { ref, reactive, computed, nextTick } from 'vue';
+import { ref, reactive, computed, nextTick } from '../../../shared/vue.js';
 import { Frac, Pieces, Stepper, Rich } from './bits.js';
 import { animate } from '../../../shared/motion.js';
 import { top, mixed, pieces, count, recut, cmp, lcm } from '../frac.js';

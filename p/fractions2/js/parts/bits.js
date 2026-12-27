@@ -1,5 +1,5 @@
 // Small pieces used on every page: drawn fractions, bars and tarts, the answer box and the +/- control.
-import { h, ref, computed, nextTick } from 'vue';
+import { h, ref, computed, nextTick } from '../../../shared/vue.js';
 import { spoken, parse, count } from '../frac.js';
 
 /** One fraction, drawn stacked. Screen readers hear "2 and 1 third". */

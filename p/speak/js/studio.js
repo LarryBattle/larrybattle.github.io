@@ -1,5 +1,5 @@
 // The one place that uses the voice, the microphone and recordings, so everything can be switched off at once.
-import { reactive } from 'vue';
+import { reactive } from '../../shared/vue.js';
 import { speak, hush, listen } from '../../shared/speech.js';
 /** phase: off, asking, voice, listen, record, playback. level: 0 to 1 while the microphone is open here. */
 export const studio = reactive({ phase: 'off', level: 0, metered: false, quiet: false });

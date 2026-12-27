@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed } from '../../../shared/vue.js';
 import { data } from '../state.js';
 import { TOPICS, topicById, topicState, STATE } from '../skills.js';
 import { Lesson } from '../parts/lesson.js';

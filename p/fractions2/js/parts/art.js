@@ -1,5 +1,5 @@
 // Charlie, a young baker, and the small food drawings. Original artwork drawn for this app.
-import { h } from 'vue';
+import { h } from '../../../shared/vue.js';
 const EYES = {
   happy: `<g fill="#43261f"><ellipse cx="82" cy="113" rx="7" ry="9"/><ellipse cx="122" cy="113" rx="7" ry="9"/></g><g fill="#fff"><circle cx="84.5" cy="109" r="2.8"/><circle cx="124.5" cy="109" r="2.8"/><circle cx="80" cy="117" r="1.4"/><circle cx="120" cy="117" r="1.4"/></g><path d="M73 98q8-6 16-2M115 96q8-4 16 2" class="ln"/><path d="M93 128q9 9 18 0" class="ln"/>`,
   think: `<g fill="#43261f"><ellipse cx="85" cy="111" rx="6.5" ry="8.5"/><ellipse cx="125" cy="111" rx="6.5" ry="8.5"/></g><g fill="#fff"><circle cx="87.5" cy="106.5" r="2.7"/><circle cx="127.5" cy="106.5" r="2.7"/></g><path d="M75 97q8-3 15 1M116 92q9-5 16 0" class="ln"/><path d="M96 130q6-3 12 1" class="ln"/>`,

@@ -1,5 +1,5 @@
 // Kazu the fox apprentice and Perry the ant. Drawn for this app as plain SVG.
-import { h } from 'vue';
+import { h } from '../../shared/vue.js';
 const INK = '#221a16', FUR = '#e2752a', CREAM = '#fff6e2', DARK = '#4a2a1c', RED = '#b8281c', GI = '#fffdf6', BLUE = '#2b4a63';
 const brush = `<g><path d="M-5 0h10v150h-10z" fill="#d6a04e"/><path d="M-5 30h10M-5 84h10M-5 138h10" stroke-width="3"/><path d="M-9 -10h18v14h-18z" fill="${RED}"/><path d="M0 -62C15 -44 16 -26 10 -10H-10C-16 -26 -15 -44 0 -62Z" fill="${CREAM}"/><path d="M0 -62C10 -50 14 -38 13 -29C5 -35 -5 -23 -13 -30C-13 -40 -9 -51 0 -62Z" fill="${INK}"/></g>`;
 const ARMS = {

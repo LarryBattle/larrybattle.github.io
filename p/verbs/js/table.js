@@ -1,5 +1,5 @@
 // The verb table is plain HTML in index.html. This file only hides rows and labels it; it is never drawn twice.
-import { computed, watch, ref } from 'vue';
+import { computed, watch, ref } from '../../shared/vue.js';
 import { data, filter } from './state.js';
 import { FAMILIES, VERB, isIrregular, slots } from './verbs.js';
 import { weakVerbs } from './practice.js';

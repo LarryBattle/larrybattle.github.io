@@ -1,5 +1,5 @@
 // Practice and tests. While a word is being asked, it is not in the page at all: not as text, label or attribute.
-import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from '../../../shared/vue.js';
 import { d, voice, tell, quiet, spoken, masked, lookUp, tricky, go, list, planOf, today } from '../state.js';
 import { word, answer, writeAgain, next, useMethod, usePen, markInk, missedIds, start } from '../run.js';
 import { tipFor, soundsLike } from '../words.js';

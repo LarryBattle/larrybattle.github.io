@@ -93,7 +93,7 @@ export function buyText(food, g, units) {
 export const minutesText = r => (r.minutes >= 60 ? `${Math.floor(r.minutes / 60)} hr${r.minutes % 60 ? ` ${r.minutes % 60} min` : ''}` : `${r.minutes} min`) + (r.wait ? r.wait >= 480 && /overnight/i.test(r.steps.join()) ? ' + overnight' : ` + ${r.wait / 60} hr wait` : '');
 /** Timers named in a step: 'for 20 to 25 minutes' gives 20 minutes. */
 export function timers(step) {
-  const out = []; for (const m of step.matchAll(/(?<!within |than |in )\b(\d+)(?: to (\d+))? (second|minute|hour)s?\b/g)) { const k = { second: 1, minute: 60, hour: 3600 }[m[3]], s = m[1] * k; if (s >= 20 && s <= 86400) out.push({ label: m[0], seconds: s }); }
+  const out = []; const re = /\b(\d+)(?: to (\d+))? (second|minute|hour)s?\b/g; for (let m; (m = re.exec(step));) { if (/(within|than|in) $/.test(step.slice(0, m.index))) { re.lastIndex = m.index + m[1].length; continue; } const k = { second: 1, minute: 60, hour: 3600 }[m[3]], s = m[1] * k; if (s >= 20 && s <= 86400) out.push({ label: m[0], seconds: s }); }
   return out;
 }
 /** Short safety notes that follow from the ingredients. */

@@ -65,7 +65,8 @@ export function parseTime(text, heard = false) {
   if (heard) for (const [a, b] of SOUNDS) s = s.replace(a, b);
   s = s.replace(/^(it is|it's|its|at)\s+/, '');
   let half = ''; const strip = (re, v) => { if (re.test(s)) { half = v; s = s.replace(re, '').trim(); } };
-  strip(/\s*(\ba\.?\s?m\.?|(?<=\d)a\.?m\.?|\bin the morning)$/, 'am'); if (!half) strip(/\s*(\bp\.?\s?m\.?|(?<=\d)p\.?m\.?|\bin the (afternoon|evening))$/, 'pm'); s = s.replace(/ at night$/, '');
+  s = s.replace(/(\d)(?=[ap]\.?m\.?$)/, '$1 '); // '3pm' to '3 pm'
+  strip(/\s*(\ba\.?\s?m\.?|\bin the morning)$/, 'am'); if (!half) strip(/\s*(\bp\.?\s?m\.?|\bin the (afternoon|evening))$/, 'pm'); s = s.replace(/ at night$/, '');
   if (/^(12(:00)? |twelve )?(noon|midday)$/.test(s)) return half ? null : { t: 0, half: 'pm' };
   if (/^(12(:00)? |twelve )?midnight$/.test(s)) return half ? null : { t: 0, half: 'am' };
   const make = (h, m) => {

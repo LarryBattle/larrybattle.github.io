@@ -1,4 +1,4 @@
-import { computed, reactive, watch } from 'vue';
+import { computed, reactive, watch } from '../../../shared/vue.js';
 import { data, isOpen } from '../state.js';
 import { RECIPES, SCALES, scaled, makes, unitName, whatName, measure } from '../recipes.js';
 import { topicById } from '../skills.js';

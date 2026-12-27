@@ -1,5 +1,5 @@
 // The live waveform. With reduced motion it is one level bar.
-import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
+import { ref, watch, onMounted, onBeforeUnmount } from '../../shared/vue.js';
 import { reduced } from '../../shared/motion.js';
 import { studio } from './studio.js';
 export const Wave = {

@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed } from '../../../shared/vue.js';
 import { READY } from '../words.js';
 import { addOnce, go } from '../state.js';
 import { start } from '../run.js';

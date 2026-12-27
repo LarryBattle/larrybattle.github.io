@@ -1,4 +1,4 @@
-import { createApp, ref, computed, watch, nextTick, onMounted } from 'vue';
+import { createApp, ref, computed, watch, nextTick, onMounted } from '../../shared/vue.js';
 import { ToastBar, ModalBox, ShareBox, say } from '../../shared/ui.js';
 import { readLink, clearLink } from '../../shared/share.js';
 import { D, store, cur, viewer, shown, title, example, bringIn, ensure, fit } from './state.js';

@@ -1,4 +1,4 @@
-import { computed, ref, nextTick } from 'vue';
+import { computed, ref, nextTick } from '../../../shared/vue.js';
 import { d, route, go, removeList, undoImport, today, idsOf, addList } from '../state.js';
 import { idOf, when } from '../plan.js';
 import { tidy, isWord, MAX_WORDS, MAX_SENTENCE } from '../parse.js';

@@ -1,5 +1,5 @@
 // Phrase lists, the list editor, tricky words and settings.
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch } from '../../shared/vue.js';
 import { ShareBox, DataBox, say as tell } from '../../shared/ui.js';
 import { level } from '../../shared/srs.js';
 import { canListen } from '../../shared/speech.js';

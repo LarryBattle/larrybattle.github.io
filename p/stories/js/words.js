@@ -1,5 +1,5 @@
 // Word cards, the saved word list, review and sending words to the spelling app.
-import { ref, computed, watch, nextTick, onUnmounted } from 'vue';
+import { ref, computed, watch, nextTick, onUnmounted } from '../../shared/vue.js';
 import { data, ui, today, store, savedWord, saveWord, dropWord, cardIds, textById } from './state.js';
 import { lookup, entry, choices } from './glossary.js';
 import { sayAloud, talk, hush } from './voice.js';
@@ -42,7 +42,7 @@ export const LineWords = {
 };
 
 const rowOf = id => data.words.find(w => 'w:' + w.w === id);
-const mark = (s, w) => { const forms = entry(w)?.forms ?? [w], low = s.toLowerCase().replace(/’/g, "'"); for (const f of forms) { const at = low.search(new RegExp(`(?<![\\p{L}])${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u')); if (at >= 0) return [s.slice(0, at), s.slice(at, at + f.length), s.slice(at + f.length)]; } const at = low.indexOf(w); return at < 0 ? [s, '', ''] : [s.slice(0, at), s.slice(at, at + w.length), s.slice(at + w.length)]; };
+const mark = (s, w) => { const forms = entry(w)?.forms ?? [w], low = s.toLowerCase().replace(/’/g, "'"); for (const f of forms) { const m = low.match(new RegExp(`(^|[^\\p{L}])${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u')), at = m ? m.index + m[1].length : -1; if (at >= 0) return [s.slice(0, at), s.slice(at, at + f.length), s.slice(at + f.length)]; } const at = low.indexOf(w); return at < 0 ? [s, '', ''] : [s.slice(0, at), s.slice(at, at + w.length), s.slice(at + w.length)]; };
 export const WordsView = {
   components: { ModalBox },
   setup() {

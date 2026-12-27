@@ -1,4 +1,4 @@
-import { computed, ref, nextTick } from 'vue';
+import { computed, ref, nextTick } from '../../../shared/vue.js';
 import { terms, compare } from '../tailor.js';
 import { toText } from '../convert.js';
 import { diff } from '../diff.js';

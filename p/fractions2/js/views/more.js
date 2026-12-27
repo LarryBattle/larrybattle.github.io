@@ -1,5 +1,5 @@
 // Progress, and making an order for someone else.
-import { computed, reactive, ref } from 'vue';
+import { computed, reactive, ref } from '../../../shared/vue.js';
 import { data, store } from '../state.js';
 import { TOPICS, topicState, skillState, STATE } from '../skills.js';
 import { ticket, fromText } from '../orders.js';

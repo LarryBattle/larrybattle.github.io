@@ -1,4 +1,4 @@
-import { ref, reactive, computed } from 'vue';
+import { ref, reactive, computed } from '../../../shared/vue.js';
 import { D, ui, GOALS, addTask, removeTask, tick, say } from '../state.js';
 import { addMonths, isDay } from '../../../shared/dates.js';
 import { show, showMonth } from '../logic/rules.js';

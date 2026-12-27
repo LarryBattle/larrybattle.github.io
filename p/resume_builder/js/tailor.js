@@ -9,8 +9,8 @@ const WANT = /require|qualif|must|you have|you.ll need|you bring|responsib|what 
 const WORD = /[\p{L}\p{N}][\p{L}\p{N}+#.&'’/-]*/gu;
 /** 'planning', 'planned' and 'plans' become the same stem. Deliberately simple. */
 export function stem(w) {
-  w = w.toLowerCase().replace(/[’']s?$/, '').replace(/[’']/g, ''); if (/[^a-zà-ÿ-]/.test(w) || w.length < 5) return w.replace(/(?<=[a-z]{3})s$/, '');
-  let s = w.replace(/ies$/, 'y').replace(/(?<=.{4})(ements?|ments?|ations?|ators?|ating|ated|ates?|ings?|ers?|ed|es|s|e)$/, ''); s = s.replace(/([bdgklmnprt])\1$/, '$1'); return s.replace(/(?<=.{4})y$/, 'i').replace(/i$/, '');
+  w = w.toLowerCase().replace(/[’']s?$/, '').replace(/[’']/g, ''); if (/[^a-zà-ÿ-]/.test(w) || w.length < 5) return w.replace(/([a-z]{3})s$/, '$1');
+  let s = w.replace(/ies$/, 'y').replace(/^(.{4,}?)(ements?|ments?|ations?|ators?|ating|ated|ates?|ings?|ers?|ed|es|s|e)$/, '$1'); s = s.replace(/([bdgklmnprt])\1$/, '$1'); return s.replace(/^(.{4,})y$/, '$1i').replace(/i$/, '');
 }
 const tokens = s => [...s.matchAll(WORD)].map(m => ({ w: m[0].replace(/[.'’/&-]+$/, ''), at: m.index })).filter(t => t.w)
   .flatMap(t => /^[a-z]{4,}(\/[a-z]{4,})+$/.test(t.w) ? t.w.split('/').map(w => ({ w, at: t.at, cut: true })) : [t]);

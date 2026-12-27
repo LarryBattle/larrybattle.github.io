@@ -1,4 +1,4 @@
-import { ref, watch, computed } from 'vue';
+import { ref, watch, computed } from '../../../shared/vue.js';
 import { data, place } from '../state.js';
 import { problem, LIMITS } from '../logic/column.js';
 import { ColumnWork } from '../parts.js';

@@ -1,5 +1,5 @@
 // Saved data, the address bar, and the actions that several views share.
-import { ref } from 'vue';
+import { ref } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { today } from '../../shared/dates.js';
 import { LEVELS, TOPICS, pool } from './logic/bank.js';

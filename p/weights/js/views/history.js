@@ -1,4 +1,4 @@
-import { ref, computed } from 'vue';
+import { ref, computed } from '../../../shared/vue.js';
 import * as S from '../state.js';
 import { setText, setCount, csv, readSet, counts } from '../logic/history.js';
 import { norm } from '../data/program.js';

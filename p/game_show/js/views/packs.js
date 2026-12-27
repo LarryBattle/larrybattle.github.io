@@ -1,4 +1,4 @@
-import { ref, computed, nextTick } from 'vue';
+import { ref, computed, nextTick } from '../../../shared/vue.js';
 import { D, go, playPack, findPack } from '../state.js';
 import { problems, ready, readPaste, toSheet, MAX, COLUMNS } from '../logic/packs.js';
 import { newId } from '../logic/game.js';

@@ -1,5 +1,5 @@
 // Tone shapes, the tone quiz and the tracing pad.
-import { h, ref, computed, watch, onBeforeUnmount, nextTick } from 'vue';
+import { h, ref, computed, watch, onBeforeUnmount, nextTick } from '../../shared/vue.js';
 import { data } from './state.js';
 import { LESSONS } from './content.js';
 import { syllables, toneOf, plain } from './pinyin.js';

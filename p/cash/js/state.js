@@ -1,5 +1,5 @@
 // What is saved on this device, and the checks that anything from a file or a link must pass.
-import { reactive } from 'vue';
+import { reactive } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { clean } from '../../shared/share.js';
 import { review, seeded, isStrong } from '../../shared/srs.js';

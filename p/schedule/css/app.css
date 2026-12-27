@@ -169,7 +169,7 @@ main button.day.preview { border:2px dashed var(--accent); padding:3px 4px; anim
   .scene { height:clamp(112px,31vw,200px) } #main { padding:0 0 28px } .board,.page { margin-top:-14px; border-width:1px 0; border-radius:14px 14px 0 0; padding:18px 14px 26px } .board { display:block } .board>*+* { margin-top:22px }
   .cols,.exportg,.freeg { grid-template-columns:minmax(0,1fr) } .exportg .card:nth-child(2) { border-top:1px solid var(--line); padding-top:18px } .result { order:0 }
   .linkbad { margin:10px 14px 28px } .stick { display:flex; position:sticky; z-index:5; bottom:calc(70px + env(safe-area-inset-bottom)); justify-content:space-between; align-items:center; margin:10px 0 0; padding:6px 6px 6px 16px; border-radius:10px; background:var(--ink); color:var(--sheet); font-weight:700 } .stick button { color:var(--ink) }
-  .bar h2 { font-size:1.3rem; flex:1 0 auto; min-width:0 } .cal .now { padding-inline:10px } .cal .bar { gap:8px 6px } .quick>label { font-size:1.12rem } .page h2 { font-size:1.6rem } .howmany { margin-left:0; flex:1 1 120px } .howmany select { width:100% } .guide { padding-inline:16px }
+  .bar h2 { font-size:1.3rem; flex:1 0 auto; min-width:0 } .page .bar h2 { flex:1 1 0; font-size:1.3rem } .cal .now { padding-inline:10px } .cal .bar { gap:8px 6px } .quick>label { font-size:1.12rem } .page h2 { font-size:1.6rem } .howmany { margin-left:0; flex:1 1 120px } .howmany select { width:100% } .guide { padding-inline:16px }
   .lb-toast { bottom:calc(74px + env(safe-area-inset-bottom)) }
 }
 @media (max-width:620px) {

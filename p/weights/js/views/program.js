@@ -1,4 +1,4 @@
-import { ref, nextTick } from 'vue';
+import { ref, nextTick } from '../../../shared/vue.js';
 import * as S from '../state.js';
 import { CATALOG, KINDS, cleanExercise, known, newId, reps, starter, forLink } from '../data/program.js';
 import { stepFor, cleanRule } from '../logic/suggest.js';

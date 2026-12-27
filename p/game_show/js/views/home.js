@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed } from '../../../shared/vue.js';
 import { D, go, playLevel } from '../state.js';
 import { LEVELS, TOPICS, pool, BANK } from '../logic/bank.js';
 import { say } from '../../../shared/ui.js';

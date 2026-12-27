@@ -1,5 +1,5 @@
 // Start-up and places in the app: #home, #read/<id>, #words, #paste, and shared links (#s=…).
-import { createApp, reactive, computed, watch, nextTick } from 'vue';
+import { createApp, reactive, computed, watch, nextTick } from '../../shared/vue.js';
 import { data, ui, store, textById } from './state.js';
 import { story } from './stories.js';
 import { HomeView, PasteView } from './home.js';

@@ -1,5 +1,5 @@
 // One question from start to finish: ask, hint, try again, explain. Works on a `work` object so a refresh loses nothing.
-import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, nextTick, onBeforeUnmount } from '../../shared/vue.js';
 import { monthGrid, weekday, day as dateOf, fmt, addDays, iso } from '../../shared/dates.js';
 import { reveal } from '../../shared/motion.js';
 import { canListen, listen, localSpeech } from '../../shared/speech.js';

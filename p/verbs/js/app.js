@@ -1,5 +1,5 @@
 import { voicePicker } from '../../shared/voice-picker.js';
-import { createApp, ref, computed, nextTick, onMounted } from 'vue';
+import { createApp, ref, computed, nextTick, onMounted } from '../../shared/vue.js';
 import { store, data, ui, cleanSet, filter } from './state.js';
 import { VERB, VERBS } from './verbs.js';
 import { ModalBox, DataBox, ToastBar } from '../../shared/ui.js';

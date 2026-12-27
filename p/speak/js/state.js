@@ -1,5 +1,5 @@
 // Saved data and the settings every view reads from it.
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { voices, canListen, localSpeech } from '../../shared/speech.js';
 import { DEFAULTS, checkData } from './saved.js';

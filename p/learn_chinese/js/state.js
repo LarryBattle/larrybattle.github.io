@@ -1,5 +1,5 @@
 // Saved data, the current page and the things every view needs.
-import { reactive, computed } from 'vue';
+import { reactive, computed } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { today } from '../../shared/dates.js';
 import { checkData, dueIds } from './logic.js';

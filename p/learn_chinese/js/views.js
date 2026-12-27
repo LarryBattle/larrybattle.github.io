@@ -1,5 +1,5 @@
 // One component for each page.
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch } from '../../shared/vue.js';
 import { data, store, clock, route, share, shareCard, start, dueCount } from './state.js';
 import { LESSONS, DRILLS, lesson, level, item, FIRST, hanzi } from './content.js';
 import { planReview, planWeak, weakPatterns, nextPattern, finishLesson, lessonState, record } from './logic.js';

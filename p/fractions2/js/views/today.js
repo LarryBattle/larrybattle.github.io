@@ -1,4 +1,4 @@
-import { computed, ref, onMounted, onUnmounted } from 'vue';
+import { computed, ref, onMounted, onUnmounted } from '../../../shared/vue.js';
 import { data, openShop, startPractice, finishedSet, next } from '../state.js';
 import { TOPICS, topicState, topicById, topicOf, STATE } from '../skills.js';
 import { RECIPES } from '../recipes.js';

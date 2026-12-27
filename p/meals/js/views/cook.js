@@ -1,5 +1,5 @@
 // Large steps, timers and a screen that stays on.
-import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from '../../../shared/vue.js';
 import { data, find, startTimer, stopTimer, countdown, like } from '../state.js';
 import { lineText, timers, notes } from '../recipes.js';
 import { DishArt, BaoArt } from '../parts.js';

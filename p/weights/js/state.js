@@ -1,4 +1,4 @@
-import { reactive, shallowRef, computed, ref } from 'vue';
+import { reactive, shallowRef, computed, ref } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { saveFile } from '../../shared/files.js';
 import { today as todayIso, addMonths } from '../../shared/dates.js';

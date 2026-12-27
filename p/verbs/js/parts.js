@@ -1,5 +1,5 @@
 // Small pieces used by several views.
-import { computed, ref } from 'vue';
+import { computed, ref } from '../../shared/vue.js';
 import { data, toggleMine } from './state.js';
 import { VERB, TENSES, TENSE, three, itemsOf } from './verbs.js';
 import { pieces } from './explain.js';

@@ -1,5 +1,5 @@
 // Small pieces of the page.
-import { h, ref, computed, watch } from 'vue';
+import { h, ref, computed, watch } from '../../shared/vue.js';
 import { toned } from './pinyin.js';
 import { data } from './state.js';
 import { say } from './audio.js';

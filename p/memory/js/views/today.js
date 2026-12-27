@@ -1,4 +1,4 @@
-import { computed, watch } from 'vue';
+import { computed, watch } from '../../../shared/vue.js';
 import { data, now, openDaily, touched, dailyResult } from '../state.js';
 import { BoardGame } from './board.js';
 import { when } from '../logic/trend.js';

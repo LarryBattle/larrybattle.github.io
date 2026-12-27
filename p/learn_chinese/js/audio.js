@@ -1,4 +1,4 @@
-import { reactive } from 'vue';
+import { reactive } from '../../shared/vue.js';
 import { speak, voices, canSpeak } from '../../shared/speech.js';
 import { say as toast } from '../../shared/ui.js';
 import { data } from './state.js';

@@ -1,4 +1,4 @@
-import { ref, computed, reactive } from 'vue';
+import { ref, computed, reactive } from '../../../shared/vue.js';
 import * as S from '../state.js';
 import { series, metric, record, setText, isBody, chartKind } from '../logic/history.js';
 import { big } from '../logic/units.js';

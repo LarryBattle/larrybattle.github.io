@@ -8,7 +8,7 @@ export async function picture(draw, { w = 1200, h = 630 } = {}) {
 /** Wraps text and returns the y position after the last line. */
 export function wrap(ctx, text, x, y, width, line, max = 6) {
   const rows = []; let row = '';
-  for (const word of String(text).split(/(?<=\s)|(?=[\u3040-\u30ff\u4e00-\u9fff])/)) { if (row && ctx.measureText(row + word.trimEnd()).width > width) { rows.push(row.trim()); row = word; } else row += word; }
+  for (const word of String(text).match(/[\u3040-\u30ff\u4e00-\u9fff][^\s\u3040-\u30ff\u4e00-\u9fff]*\s?|[^\s\u3040-\u30ff\u4e00-\u9fff]+\s?|\s/g) ?? []) { if (row && ctx.measureText(row + word.trimEnd()).width > width) { rows.push(row.trim()); row = word; } else row += word; }
   if (row.trim()) rows.push(row.trim());
   rows.slice(0, max).forEach((r, i) => ctx.fillText(i === max - 1 && rows.length > max ? r + '…' : r, x, y + i * line)); return y + Math.min(rows.length, max) * line;
 }

@@ -1,5 +1,5 @@
 // The résumé itself. One component draws both the preview and the printed copy, so they cannot drift apart.
-import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from '../../shared/vue.js';
 import { blocks, contact, COLORS, PAPERS, MARGINS, SIDE } from './model.js';
 import { Rich, Address } from './richview.js';
 import { showUrl } from './rich.js';

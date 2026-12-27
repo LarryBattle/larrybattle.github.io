@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed } from '../../../shared/vue.js';
 import { pages, d, today, go, comingBack } from '../state.js';
 import { start } from '../run.js';
 import { when } from '../plan.js';

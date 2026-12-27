@@ -1,4 +1,4 @@
-import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue';
+import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from '../../../shared/vue.js';
 import { D, ui, shownSets, say, newId } from '../state.js';
 import { addMonths } from '../../../shared/dates.js';
 import { copy } from '../../../shared/share.js';

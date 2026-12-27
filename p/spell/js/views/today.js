@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed } from '../../../shared/vue.js';
 import { d, list, today, planOf, sittingOf, comingBack, idsOf, voice, go } from '../state.js';
 import { start, word } from '../run.js';
 import { dayText, when, events, MAX_AHEAD, seen } from '../plan.js';

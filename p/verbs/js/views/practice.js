@@ -1,4 +1,4 @@
-import { ref, computed, watch, nextTick, onMounted } from 'vue';
+import { ref, computed, watch, nextTick, onMounted } from '../../../shared/vue.js';
 import { data, ui, keepRun, newSetId } from '../state.js';
 import { FAMILIES, VERB, TENSE, slots, falseRegular, three } from '../verbs.js';
 import * as P from '../practice.js';

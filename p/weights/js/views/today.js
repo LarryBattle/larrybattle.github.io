@@ -1,4 +1,4 @@
-import { ref, computed, watch, nextTick } from 'vue';
+import { ref, computed, watch, nextTick } from '../../../shared/vue.js';
 import * as S from '../state.js';
 import { cards as cardsOf, rows as rowsOf, offer, has, filled, started, bad } from '../logic/draft.js';
 import { stepFor, cleanRule } from '../logic/suggest.js';

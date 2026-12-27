@@ -1,4 +1,4 @@
-import { computed, ref, nextTick } from 'vue';
+import { computed, ref, nextTick } from '../../../shared/vue.js';
 import { BASICS, SECTIONS, KEYS, entry, bullet, entryName, isEmpty, uid } from '../model.js';
 import { cur, viewer, example, D } from '../state.js';
 import { SortList, FieldBox } from '../parts.js';

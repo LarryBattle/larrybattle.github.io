@@ -1,5 +1,5 @@
 // Reading settings, and sharing a story or a line.
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch } from '../../shared/vue.js';
 import { data, ui, store, LANGS, THEMES, SPEEDS } from './state.js';
 import { sayAloud, talk } from './voice.js';
 import { ModalBox, ShareBox, DataBox } from '../../shared/ui.js';

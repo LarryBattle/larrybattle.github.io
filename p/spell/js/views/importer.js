@@ -1,5 +1,5 @@
 // Paste or type a list. The preview updates as you type; nothing is saved until a button is pressed.
-import { ref, computed, watch, nextTick } from 'vue';
+import { ref, computed, watch, nextTick } from '../../../shared/vue.js';
 import { d, list, importWords, go } from '../state.js';
 import { parse, allCaps, MAX_WORDS } from '../parse.js';
 import { soundsLike, sentenceFor } from '../words.js';

@@ -9,11 +9,13 @@ export function safeUrl(text) {
 /** How an address is printed: without the parts nobody types. */
 export const showUrl = s => String(s ?? '').trim().replace(/^https?:\/\/(www\.)?/i, '').replace(/^mailto:|^tel:/i, '').replace(/\/$/, '');
 
-const MARK = /\*\*(?=\S)([^\n]*?\S)\*\*(?![\w*])|(?<![\w*])\*(?=[^\s*])([^*\n]*?[^\s*])\*(?![\w*])|\[([^\]\n]+)\]\(([^()\s]+)\)/g;
+const MARK = /\*\*(?=\S)([^\n]*?\S)\*\*(?![\w*])|\*(?=[^\s*])([^*\n]*?[^\s*])\*(?![\w*])|\[([^\]\n]+)\]\(([^()\s]+)\)/g;
 /** 'Cut **40%** of waste' becomes [{t:'Cut '},{t:'40%',b:true},{t:' of waste'}]. */
 export function pieces(text) {
   const out = []; let at = 0; const s = String(text ?? '');
-  for (const m of s.matchAll(MARK)) {
+  MARK.lastIndex = 0;
+  for (let m; (m = MARK.exec(s));) {
+    if (m[2] !== undefined && /[\w*]/.test(s[m.index - 1] ?? '')) { MARK.lastIndex = m.index + 1; continue; } // 2*3*4 is not italic
     if (m.index > at) out.push({ t: s.slice(at, m.index) });
     if (m[1] !== undefined) out.push({ t: m[1], b: true });
     else if (m[2] !== undefined) out.push({ t: m[2], i: true });

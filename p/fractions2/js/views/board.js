@@ -1,5 +1,5 @@
 // A free workspace for explaining. Large and simple, so it can be put on a classroom screen.
-import { computed, ref, nextTick, onMounted, onUnmounted } from 'vue';
+import { computed, ref, nextTick, onMounted, onUnmounted } from '../../../shared/vue.js';
 import { data } from '../state.js';
 import { Pieces, Frac, Stepper } from '../parts/bits.js';
 import { say } from '../../../shared/ui.js';
@@ -18,7 +18,7 @@ export const Board = {
     const ticks = computed(() => Array.from({ length: b.line * b.ticks + 1 }, (_, i) => ({ i, x: 30 + i / (b.line * b.ticks) * (W.value - 60), whole: i % b.ticks === 0 })));
     const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => say('This browser cannot fill the screen.'));
     // Draw the line at its real width, so letters stay readable on a phone.
-    const size = new ResizeObserver(e => { W.value = Math.max(240, Math.round(e[0].contentRect.width)); }), screen = () => { big.value = !!document.fullscreenElement; document.body.classList.toggle('big', big.value); };
+    const size = new ResizeObserver(e => { const w = Math.max(240, Math.round(e[0].contentRect.width)); requestAnimationFrame(() => { W.value = w; }); }), screen = () => { big.value = !!document.fullscreenElement; document.body.classList.toggle('big', big.value); };
     onMounted(() => { size.observe(line.value); document.addEventListener('fullscreenchange', screen); }); onUnmounted(() => { size.disconnect(); document.removeEventListener('fullscreenchange', screen); document.body.classList.remove('big'); if (document.fullscreenElement) document.exitFullscreen(); });
     return { b, root, line, W, big, n, letter, add, recut, split, canJoin, join, whole, drop, clear, marks, ticks, full, mixed, canFull: !!document.documentElement.requestFullscreen, high: computed(() => 78 + Math.max(0, ...marks.value.map(m => m.r)) * 34) };
   },

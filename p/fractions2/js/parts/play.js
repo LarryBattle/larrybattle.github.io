@@ -1,5 +1,5 @@
 // One set of orders at the counter: ticket, tray, hints and the answer. Used for daily, practice, shared and lesson orders.
-import { ref, computed, nextTick, watch } from 'vue';
+import { ref, computed, nextTick, watch } from '../../../shared/vue.js';
 import { Rich, Frac, Pieces, FracField } from './bits.js';
 import { Cutter, JoinUp, Loose, run } from './models.js';
 import { Charlie } from './art.js';

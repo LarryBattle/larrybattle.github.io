@@ -1,5 +1,5 @@
 // The clock, drawn from scratch as SVG. The hour hand always follows from the time, so the hands cannot disagree.
-import { ref, computed, watch, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, onBeforeUnmount } from '../../shared/vue.js';
 import { reduced } from '../../shared/motion.js';
 import { angles, digital, describe, mod, HALF, minuteOf, hourOf } from './time.js';
 const at = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r];

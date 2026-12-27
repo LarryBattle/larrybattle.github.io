@@ -1,5 +1,5 @@
 // What a person sees after opening a link. Nothing here changes saved data until they choose to.
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch } from '../../../shared/vue.js';
 import { data, find, now, addPlan, overlapping, saveOwn, own } from '../state.js';
 import { SECTIONS } from '../foods.js';
 import { SLOTS, minutesText } from '../recipes.js';

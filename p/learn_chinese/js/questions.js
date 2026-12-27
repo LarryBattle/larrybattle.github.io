@@ -1,5 +1,5 @@
 // The question types and the session that runs through a list of them.
-import { ref, computed, watch, nextTick } from 'vue';
+import { ref, computed, watch, nextTick } from '../../shared/vue.js';
 import { data, clock, sharePuzzle } from './state.js';
 import { item, lesson, hanzi } from './content.js';
 import { gradeOrder, tray, mixed, record, patternQuestion } from './logic.js';

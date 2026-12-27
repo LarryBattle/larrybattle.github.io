@@ -1,9 +1,10 @@
 # Shared code
 
-Plain ES modules used by the apps in `p/`. There is no build step. Vue 3.5.13 comes from a CDN through an import map.
+Plain ES modules used by the apps in `p/`. There is no build step. Vue 3.5.13 comes from a CDN through `vue.js`.
 
 | File | Use |
 | --- | --- |
+| `vue.js` | The only place that names Vue. Import it by path, so iPhones before iOS 16.4 work |
 | `base.css` | Focus, dialogs, print and reduced-motion rules. Apps set the `--lb-*` colors. |
 | `store.js` | `createStore`: saving, old-data import, export and import |
 | `ui.js` | `ModalBox`, `ShareBox`, `DataBox`, `ToastBar`, `say` |

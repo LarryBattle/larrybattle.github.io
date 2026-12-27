@@ -1,5 +1,5 @@
 // Everything the views share: saved data, today's date, the voice, and actions on lists.
-import { reactive, computed, ref } from 'vue';
+import { reactive, computed, ref } from '../../shared/vue.js';
 import { createStore } from '../../shared/store.js';
 import { today as now } from '../../shared/dates.js';
 import { voices, speak, hush } from '../../shared/speech.js';

@@ -1,4 +1,4 @@
-import { ref, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
+import { ref, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount } from '../../shared/vue.js';
 import { today as now, addMonths, fmt } from '../../shared/dates.js';
 import { ModalBox, ShareBox, DataBox, say } from '../../shared/ui.js';
 import { level as strength, isStrong } from '../../shared/srs.js';

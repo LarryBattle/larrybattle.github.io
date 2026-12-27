@@ -1,5 +1,5 @@
 import { voicePicker } from '../../shared/voice-picker.js';
-import { createApp, computed, watch, onMounted } from 'vue';
+import { createApp, computed, watch, onMounted } from '../../shared/vue.js';
 import { data, store, place, route, linkError, focusHead } from './state.js';
 import { ToastBar } from '../../shared/ui.js';
 import { clearLink } from '../../shared/share.js';

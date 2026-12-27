@@ -1,5 +1,5 @@
 // The counter: a pile of money that can count itself, and a tray to pay from.
-import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, nextTick, onBeforeUnmount } from '../../shared/vue.js';
 import { MoneyPiece } from './art.js';
 import { SETS, piece, value, sum, money, spoken, bigFirst, ordered, low } from './money.js';
 import { data, MAX_PLACED } from './state.js';

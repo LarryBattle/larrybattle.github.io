@@ -1,7 +1,7 @@
 // Turning text into paragraphs, sentences and words. No page access here, so it can be tested in Node.
 const ABBR = /(?:^|[\s("“‘])(?:Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr|Mt|vs|e\.g|i\.e|approx|Capt|Gen|Rev|[A-Z])\.$/;
 const SAID = /^(?:[\p{L}’'.-]+\s+){1,3}?(?:said|asked|replied|whispered|called|cried|shouted|screamed|yelled|answered|added|muttered|laughed)\b/u;
-const END = /([.!?…]+|[。！？]+)(["'”’)\]»」』*]*)(\s+|$|(?<=[。！？][」』”’]*))/gu;
+const END = /([.!?…]+(?=["'”’)\]»」』*]*(?:\s|$))|[。！？]+)(["'”’)\]»」』*]*(?=\s|$)|[」』”’]*)(\s+|$|)/gu;
 const MAX = 320;
 
 /** Sentences of one paragraph, as [start, end] places in the text. */
