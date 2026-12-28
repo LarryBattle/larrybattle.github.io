@@ -36,12 +36,22 @@ export const TodayView = {
       const v = cur === null ? (base ?? (c.ex.kind === 'bar' ? data.settings.bar[unit.value] : step)) : Math.max(0, tidy(cur + dir * step)); const u = f === 'w' ? setUnit(c, i) : ''; S.type(id.value, c, i, f, String(Math.min(f === 'w' ? 9999 : 999, v)), u);
     }
     const live = ref('');
+    const demo = ref({weight:20, reps:8, unit:unit.value}), sample = ref(null);
+    const review = computed(() => cards.value.flatMap(c => c.rows.flatMap((s,i) => filled(s) ? [{key:c.key, name:c.ex.name, i}] : [])));
+    async function inspect(row) {
+      go(row.key,row.i); await nextTick();
+      const button = document.getElementById('set-done'); button?.focus({preventScroll:true}); if (button) reveal(button);
+    }
     async function tickSet(c, i) {
-      const on = !c.rows[i].d; S.wakeAudio(); S.setDone(id.value, c, i, on); const now = cards.value.find(x => x.key === c.key); if (!on) { live.value = `Set ${i + 1} is no longer ticked.`; return; }
+      const on = !c.rows[i].d; S.wakeAudio(); S.setDone(id.value, c, i, on); const now = cards.value.find(x => x.key === c.key); await nextTick();
+      if (!on) {
+        animate(document.querySelectorAll(`[data-card="${CSS.escape(c.key)}"] .setbar rect`)[now.done], [{opacity:.1}, {opacity:1}], 180);
+        live.value = `Set ${i + 1} is no longer ticked.`; return; }
       if (data.settings.rest.auto) S.startRest(c.ex.rest, c.ex.name);
       animate(document.querySelectorAll(`[data-card="${CSS.escape(c.key)}"] .setbar .on`)[now.done - 1], [{ transform: 'translateX(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260);
       const s = now.rows[i], next = now.rows.findIndex(x => !x.d), nc = next >= 0 ? now : cards.value.find(x => x.rows.some(y => !y.d)); live.value = `Set ${i + 1} saved: ${say1(now, s)}. ${nc ? (nc === now ? '' : 'Next: ' + nc.ex.name) : 'Every set is ticked.'}`;
       if (!nc) return; go(nc.key, nc === now ? next : firstOpen(nc)); await nextTick(); const b = document.getElementById('set-done'); b?.focus({ preventScroll: true });
+      animate(b?.closest('li'), [{boxShadow:'inset 0 0 0 2px var(--signal)'}, {boxShadow:'inset 0 0 0 2px transparent'}], 650);
       const r = b?.getBoundingClientRect(); if (r && (r.bottom > innerHeight - 150 || r.top < 60)) reveal(b);
     }
     const say1 = (c, s) => `${s.w !== '' ? s.w + ' ' + s.u + ' × ' : ''}${s.r !== '' ? s.r + ' reps' : 'done'}`;
@@ -57,12 +67,25 @@ export const TodayView = {
     const drop = () => { const back = S.discard(id.value); S.picked.value = ''; place(); say('Workout discarded', () => { back(); place(); }); };
     watch(todayDay, () => { summary.value = null; }); // Yesterday's summary has had its moment.
     watch(history, h => { if (summary.value && !h.some(w => w.id === summary.value.id)) summary.value = null; });
-    return { S, data, unit, todayDay, id, day, draft, cards, isOn, late, doneToday, last, total, at, go, toggle, type, hint, hasWeight, setUnit, bump, tickSet, useTarget, useLast, pick, plates, summary, doneBox, finish, drop, live, when, reps, setText, filled, has, bad, isBody, say1, addSet: c => { S.moreSets(id.value, c, c.rows.length + 1); go(c.key, c.rows.length); } };
+    return { demo, sample, review, inspect, S, data, unit, todayDay, id, day, draft, cards, isOn, late, doneToday, last, total, at, go, toggle, type, hint, hasWeight, setUnit, bump, tickSet, useTarget, useLast, pick, plates, summary, doneBox, finish, drop, live, when, reps, setText, filled, has, bad, isBody, say1, addSet: c => { S.moreSets(id.value, c, c.rows.length + 1); go(c.key, c.rows.length); } };
   },
   template: `<div>
 <section v-if="summary" ref="doneBox" class="done-box" tabindex="-1" aria-labelledby="done-h"><unit03 crop :scene="false" :level="S.unitArmor.value.level"/><div><h2 id="done-h">{{summary.title}} is saved</h2><p>{{summary.sets}} {{summary.sets===1?'set':'sets'}} recorded.<template v-if="summary.skipped">{{' '+summary.skipped}} filled in but never ticked {{summary.skipped===1?'was':'were'}} left out.</template></p><ul v-if="summary.best.length"><li v-for="b in summary.best"><b>New best on {{b.name}}:</b> {{b.text}}</li></ul><p><a href="#progress">See your progress</a></p></div></section>
 <header class="day-head"><p class="kicker">{{late?'Started '+when(draft.day,todayDay):isOn?'In progress':summary||doneToday.length?'Next, whenever you are ready':'Next workout'}}</p><h2 tabindex="-1" data-focus>{{day?.name||draft?.title||'No workout yet'}}</h2>
-<p v-if="late">This one is still open and will be saved under {{when(draft.day,todayDay)}}. Finish it, or carry on.</p><p v-else-if="!isOn&&last">Last recorded: {{last.title}}, {{when(last.day,todayDay)}}.</p><p v-else-if="!isOn&&S.vaultState.ready">Tap a set, enter what you lift, and it is saved at once.</p></header>
+<p v-if="late">This one is still open and will be saved under {{when(draft.day,todayDay)}}. Finish it, or carry on.</p><p v-else-if="!isOn&&last">Last recorded: {{last.title}}, {{when(last.day,todayDay)}}.</p><p v-else-if="!isOn&&S.vaultState.ready">Log each set and compare it with your last workout. Tap a set to enter what you lifted.</p></header>
+<details v-if="!last&&!isOn&&S.vaultState.ready" class="lift"><summary style="padding:.8rem;cursor:pointer">Compare workouts or try a practice set</summary>
+  <div style="padding:0 1rem 1rem">
+    <p v-for="d in data.program.days" :key="d.id"><b>{{d.name}}</b> · {{d.ex.map(e=>e.name).join(', ')}}</p>
+    <form @submit.prevent="sample={...demo}">
+      <p>Practice bench press · nothing goes into your workout log.</p>
+      <label>Weight <input style="width:6em" required type="number" min="0" max="9999" step="any" v-model.number="demo.weight"></label>
+      <select v-model="demo.unit" aria-label="Practice unit"><option>kg</option><option>lb</option></select>
+      <label> Reps <input style="width:5em" required type="number" min="1" max="999" v-model.number="demo.reps"></label>
+      <button type="submit">Try logging</button>
+      <p role="status" v-if="sample"><b>History preview</b> · Bench press · {{sample.weight}} {{sample.unit}} × {{sample.reps}} reps</p>
+    </form>
+  </div>
+</details>
 <nav class="days" aria-label="Choose a workout"><button v-for="d in data.program.days" :key="d.id" type="button" :aria-pressed="d.id===id" @click="pick(d.id)">{{d.name}}<span v-if="S.started(data.drafts[d.id])" class="open-tag">open</span></button><button v-for="d in S.strays.value" :key="d.id" type="button" :aria-pressed="d.id===id" @click="pick(d.id)">{{d.name}}<span class="open-tag">open</span></button></nav>
 <p v-if="!cards.length" class="empty">This day has no exercises. <a href="#program">Add some in the program</a>.</p>
 <ol class="lifts"><li v-for="c in cards" :key="c.key" class="lift" :class="{open:at.key===c.key}" :data-card="c.key">
@@ -71,13 +94,17 @@ export const TodayView = {
 <p v-if="c.past" class="past">{{when(c.past.day,todayDay).replace(/^./,x=>x.toUpperCase())}}: <span v-for="(s,i) in c.past.sets" :key="i">{{setText(s,unit,c.ex.kind)}}{{i<c.past.sets.length-1?', ':''}}</span></p></div>
  <div v-if="c.past||c.t.w!==null" class="tools"><button v-if="c.past" type="button" @click="useLast(c)">Fill from last time</button><button v-if="c.t.w!==null" type="button" @click="useTarget(c)">Fill with target</button></div>
 <ol class="sets"><li v-for="(s,i) in c.rows" :key="i" :class="{now:at.i===i,did:s.d}">
-<button v-if="at.i!==i" type="button" class="set-row" @click="go(c.key,i)"><span class="set-n">Set {{i+1}}</span><span class="set-v" :class="{ghost:!has(s)}">{{has(s)||filled(s)?say1(c,s):'tap to enter'}}</span><span class="set-s">{{s.d?'✓ Done':filled(s)?'filled in':has(s)?'saved':''}}</span></button>
+<button v-if="at.i!==i" type="button" class="set-row" @click="go(c.key,i)"><span class="set-n">Set {{i+1}}</span><span class="set-v" :class="{ghost:!has(s)}">{{has(s)||filled(s)?say1(c,s):'tap to enter'}}</span><span class="set-s">{{s.d?'✓ Done':filled(s)?'Draft · tick to count':has(s)?'Logged':''}}</span></button>
 <div v-else class="set-edit" role="group" :aria-label="'Set '+(i+1)"><p class="set-n">Set {{i+1}} <span v-if="s.d">✓ Done</span><span v-else-if="has(s)">saved</span></p><div class="dials">
 <div v-if="hasWeight(c,s)" class="dial"><label :for="'w'+i">{{isBody(c.ex.kind)?'Added weight':'Weight'}}, {{setUnit(c,i)}}</label><div><button type="button" :aria-label="'Less weight, set '+(i+1)" @click="bump(c,i,'w',-1)">−</button><input :id="'w'+i" :value="s.w" :placeholder="hint(c,i)" inputmode="decimal" autocomplete="off" maxlength="8" :aria-invalid="bad(s).w||null" :class="{pre:s.f}" @input="type(c,i,'w',$event)" @focus="$event.target.select()"><button type="button" :aria-label="'More weight, set '+(i+1)" @click="bump(c,i,'w',1)">+</button></div></div>
 <div class="dial"><label :for="'r'+i">Reps{{c.ex.each?', each side':''}}</label><div><button type="button" :aria-label="'Fewer reps, set '+(i+1)" @click="bump(c,i,'r',-1)">−</button><input :id="'r'+i" :value="s.r" :placeholder="c.t.r" inputmode="numeric" autocomplete="off" maxlength="4" :aria-invalid="bad(s).r||null" :class="{pre:s.f}" @input="type(c,i,'r',$event)" @focus="$event.target.select()"><button type="button" :aria-label="'More reps, set '+(i+1)" @click="bump(c,i,'r',1)">+</button></div></div></div>
 <p v-if="bad(s).w||bad(s).r" class="lb-bad">{{bad(s).w?'That weight':'Those reps'}} can’t be read as a number. It will be kept as typed.</p>
+<p v-if="filled(s)">Draft · tick or edit this set to count it.</p>
 <button id="set-done" type="button" class="big" :class="{undo:s.d}" @click="tickSet(c,i)">{{s.d?'Untick set '+(i+1):'Set '+(i+1)+' done'}}</button></div></li></ol>
 <div class="tools"><button type="button" @click="addSet(c)">Add a set</button><button v-if="c.ex.kind==='bar'" type="button" @click="plates={w:c.rows[at.i]?.w||c.t.w||'',name:c.ex.name}">Plates and warm-up</button></div></div></li></ol>
+<details v-if="review.length" class="lift" style="padding:1rem"><summary>{{review.length}} draft sets will be left out · review</summary>
+  <button type="button" v-for="row in review" :key="row.key+':'+row.i" @click="inspect(row)">{{row.name}} · set {{row.i+1}}</button>
+</details>
 <div v-if="cards.length||isOn" class="finish"><button type="button" class="big dark" @click="finish">Finish workout</button><p v-if="isOn">{{total}} {{total===1?'set':'sets'}} saved so far. Nothing is lost if you close this page.</p><button v-if="isOn" type="button" class="link" @click="drop">Discard this workout</button></div>
 <p class="lb-sr" role="status">{{live}}</p>
 <modal-box :open="!!plates" title="Plates and warm-up" @update:open="plates=null"><p v-if="plates?.name">{{plates.name}}</p><plate-helper :start="plates?.w"/></modal-box></div>`,

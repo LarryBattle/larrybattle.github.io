@@ -35,5 +35,13 @@ img,svg,canvas { max-width:100% }
 .lb-toast[data-on] { transform:translate(-50%,0); visibility:visible }
 .lb-creator { font-size:.95rem }
 .lb-creator a { color:inherit; font-weight:700; text-underline-offset:3px }
+.lb-fig { position:relative; width:100%; margin:12px 0 22px; break-inside:avoid }
+figure.lb-fig.lb-fig { max-width:440px }
+.lb-fig img { display:block; width:100%; height:auto }
+.lb-pause { position:absolute; right:0; bottom:0; width:44px; height:44px; padding:0; border:0; background:none }
+.lb-pause::before { content:""; position:absolute; right:6px; bottom:6px; width:26px; height:26px; border-radius:50%; background:#1b1b1fcc }
+.lb-pause::after { content:""; position:absolute; right:15px; bottom:14px; width:8px; height:10px; border:solid #fff; border-width:0 3px }
+.is-still .lb-pause::after { right:13px; width:0; height:0; border-width:5px 0 5px 9px; border-color:transparent #fff }
+@media (min-width:720px) { .lb-show { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px); gap:0 32px; align-items:center; margin-bottom:14px } figure.lb-fig.lb-side { margin:6px 0 } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; animation-delay:0s!important; transition-duration:.01ms!important; transition-delay:0s!important; scroll-behavior:auto!important } }
 @media print { .lb-toast,.lb-skip,.lb-dialog,.lb-noprint { display:none!important } }

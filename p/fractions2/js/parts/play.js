@@ -15,13 +15,21 @@ export const Play = {
     const s = computed(() => props.set), o = computed(() => s.value.orders[s.value.i]), w = computed(() => s.value.work);
     const head = ref(null), nextBtn = ref(null), tray = ref(null), reply = ref(null), mark = ref({});
     // After a refresh, a finished order still shows its result.
-    const restore = () => { mark.value = {}; reply.value = !s.value.solved ? null : s.value.shown ? { status: 'shown', text: answer(o.value) } : check(o.value, w.value); };
+    const tart = ref(null), plate = ref(null);
+    const quarters = computed(() => o.value?.type === 'build' && o.value.a.d === 4 && o.value.a.n === 3 && o.value.shape !== 'round');
+    const restore = () => { tart.value = null; mark.value = {}; reply.value = !s.value.solved ? null : s.value.shown ? { status: 'shown', text: answer(o.value) } : check(o.value, w.value); };
     watch(() => [props.set, s.value.i], restore, { immediate: true });
     watch(() => JSON.stringify(w.value), () => { if (!s.value.solved && reply.value?.status !== 'hint') reply.value = null; if (o.value?.type === 'build') mark.value = {}; });
     const mood = computed(() => reply.value?.status === 'right' ? 'cheer' : reply.value ? 'think' : 'happy');
     async function send() {
       if (s.value.solved) return go(); mark.value = {}; const r = serve(s.value); reply.value = r;
-      if (r.status === 'right') { await nextTick(); nextBtn.value?.focus({ preventScroll: false }); burst(nextBtn.value, { colors: ['#f8dc92', '#fff', '#f1b5b0'], count: 10 }); }
+      if (r.status === 'right') { await nextTick();
+        if (plate.value) {
+          const start = tray.value.querySelector('.bar').getBoundingClientRect();
+          const end = plate.value.getBoundingClientRect();
+          animate(plate.value, [{transform: 'translateY('+(start.top-end.top)+'px)'}, {transform:'none'}], 370);
+        }
+        nextBtn.value?.focus({ preventScroll: false }); burst(nextBtn.value, { colors: ['#f8dc92', '#fff', '#f1b5b0'], count: 10 }); }
       else if (r.status === 'wrong') animate(tray.value, [{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 260);
     }
     function help() { const h = askHint(s.value); nextTick(() => { reply.value = { status: 'hint', text: h.text }; mark.value = h.mark ?? {}; }); }
@@ -31,7 +39,7 @@ export const Play = {
     const bars = computed(() => w.value.on ? w.value.on.length / o.value.a.d : 0), n = computed(() => w.value.on?.filter(Boolean).length ?? 0);
     const addBar = () => { w.value.on.push(...Array(o.value.a.d).fill(false)); }, dropBar = () => { w.value.on.splice(-o.value.a.d); };
     const arr = f => [f.n, f.d], seen = computed(() => s.value.solved || s.value.hints > 1), helped = computed(() => s.value.solved || s.value.hints > 0);
-    return { s, o, w, head, nextBtn, tray, reply, mark, mood, tk: computed(() => ticket(o.value)), opts: computed(() => choices(o.value)), send, help, show, go, flip, fill, bars, n, addBar, dropBar, arr, seen, helped, top, mixed, run, WHO, rightPick, target, recut, emit };
+    return { tart, plate, quarters, s, o, w, head, nextBtn, tray, reply, mark, mood, tk: computed(() => ticket(o.value)), opts: computed(() => choices(o.value)), send, help, show, go, flip, fill, bars, n, addBar, dropBar, arr, seen, helped, top, mixed, run, WHO, rightPick, target, recut, emit };
   },
   template: `<section class="play" :class="{small}" :aria-label="small?'Try it':'Order'">
   <div class="left">
@@ -43,6 +51,27 @@ export const Play = {
   <div ref="tray" class="tray" :class="{solved:s.solved}">
     <template v-if="o.type==='build'">
       <pieces :d="o.a.d" :on="w.on" :shape="o.shape" :live="!s.solved" :mark="mark" :fill-all="bars>1||o.a.n>o.a.d" @toggle="flip" @fill="fill"/>
+      <div v-if="bars===1" style="border:solid currentColor;border-width:0 2px 2px;text-align:center;padding:4px">
+        {{o.a.d}} equal pieces · <strong aria-live="polite">{{n}} selected</strong>
+      </div>
+      <template v-if="quarters && s.solved && !s.shown">
+        <div ref="plate" style="margin:12px auto;padding:10px 20px;border-radius:50%;background:#fff9ee;border:3px double #97634a;max-width:240px">
+          <svg viewBox="0 0 160 36" style="display:block;width:100%" role="img" aria-label="Three quarters of chocolate served">
+            <g v-for="(on,i) in w.on" :key="i" :transform="'translate('+(40*i)+' 0)'">
+              <rect x="2" y="2" width="36" height="32" rx="4" :fill="on?'#74402b':'none'" stroke="#97634a" :stroke-dasharray="on?'none':'3 3'"/>
+              <rect v-if="on" x="7" y="7" width="26" height="22" rx="3" fill="#9c5a3c"/>
+            </g>
+          </svg>
+        </div>
+        <button type="button" v-if="!tart" class="btn" @click="tart=[false,false,false,false]">Try 3/4 of a berry tart</button>
+        <div v-else>
+          <p role="status">{{tart.filter(Boolean).length===3?'Both show 3/4. Different shapes, same fraction!':'Choose three quarters of the tart.'}}</p>
+          <div class="pair">
+            <pieces v-if="tart.filter(Boolean).length===3" :d="4" :on="w.on" label="Three quarters of chocolate"/>
+            <pieces :d="4" :on="tart" live shape="round" @toggle="tart[$event]=!tart[$event]"/>
+          </div>
+        </div>
+      </template>
       <p class="readout"><span>On the tray:</span> <frac :t="n+'/'+o.a.d"/><template v-if="n>=o.a.d"> <span>=</span> <frac :t="mixed({n,d:o.a.d})"/></template></p>
       <div v-if="!s.solved&&(o.a.n>o.a.d||bars>1)" class="lb-row"><button type="button" class="btn" :class="{hit:mark.addBar}" :disabled="bars>=5" @click="addBar">Add another</button><button v-if="bars>1" type="button" class="btn" @click="dropBar">Take one off</button></div>
     </template>

@@ -17,8 +17,49 @@ const D = store.data;
 const longDay = d => fmt(d, { weekday: 'long', month: 'long', day: 'numeric' });
 const makeToday = check => { D.today = { date: now(), check, refs: check ? checkup() : daily(D.progress, { level: D.level, set: D.settings.set, dates: D.settings.dates }), results: [], work: newWork() }; D.today.work = newWork(D.today.refs[0]); };
 
+const SchoolTrip = {
+  components: { ClockFace, ClockSetter },
+  setup() {
+    const goal = D.level >= 2 ? 510 : 480;
+    const time = ref(420), step = ref('set'), tip = ref(''), replay = ref(480);
+    function check(answer) {
+      if (answer !== goal) {
+        tip.value = answer % 60 !== goal % 60
+          ? 'Follow the long minute hand to the outer marks. Each number adds five minutes.'
+          : 'Follow the short hour hand. If it is between numbers, use the one it passed.';
+        return;
+      }
+      tip.value = '';
+      step.value = step.value === 'set' ? 'read' : 'done';
+    }
+    return { goal, time, step, tip, check, digital, replay };
+  },
+  template: `<details class="plate" style="margin-bottom:12px"><summary style="padding:8px;cursor:pointer">Try one departure · no score</summary>
+    <div style="max-width:360px;margin:auto;text-align:center;padding:8px">
+      <h3><svg viewBox="0 0 48 48" width="40" style="vertical-align:middle" aria-hidden="true" stroke="#174a3f" stroke-width="3"><path fill="none" d="M18 10V7Q24 0 30 7V10"/><rect x="8" y="10" width="32" height="34" rx="10" fill="#dda844"/><rect x="14" y="26" width="20" height="13" rx="3" fill="#fff6d8"/><path d="M18 19h12"/></svg> School train · {{step==='read'?'— : —':digital(goal)}}</h3>
+      <template v-if="step==='set'">
+        <p>Drag the hands or use the buttons to set the school train’s departure time.</p>
+        <clock-setter v-model:t="time" colors names :labels="!!tip"/>
+        <button type="button" class="go" @click="check(time)">Check my clock</button>
+      </template>
+      <template v-else-if="step==='read'">
+        <p>Read the station clock. When does the train leave?</p>
+        <clock-face :t="goal" :labels="!!tip" :names="!!tip"/>
+        <div class="lb-row"><button type="button" v-for="t in [420,480,510]" :key="t" @click="check(t)">{{digital(t)}}</button></div>
+      </template>
+      <template v-else>
+        <p>Right! Watch how far the short hand travels in half an hour.</p>
+        <clock-face :t="replay" trace/>
+        <p role="status">{{digital(replay)}} · {{replay===480?'The short hand starts at eight.':replay===495?'A quarter of the way to nine.':'Halfway to nine.'}}</p>
+        <button type="button" @click="replay=replay===510?480:replay+15">{{replay===510?'Replay from eight':'Move 15 minutes'}}</button>
+      </template>
+      <p role="status">{{tip}}</p>
+    </div>
+  </details>`,
+};
+
 export const TodayView = {
-  components: { QuestionCard, TrainTrack, TockCat },
+  components: { QuestionCard, TrainTrack, TockCat, SchoolTrip },
   setup() {
     const T = computed(() => D.today), finish = ref(null), calm = ref(fluent(D.progress) && D.today.date !== now());
     const stale = () => D.today.date !== now();
@@ -48,6 +89,7 @@ export const TodayView = {
     <p v-if="checkDue">It has been a month. Eight questions will show if it has stuck.</p><p v-else>Next check: {{longDay(D.check.next)}}. Eight questions, about three minutes.</p>
     <div class="lb-row"><button type="button" class="lb-main" @click="start(true)">{{checkDue?'Do the monthly check':'Do the check now'}}</button><button type="button" @click="start(false)">Practice eight anyway</button><button v-if="!checkDue" type="button" @click="remind">Add it to my calendar</button></div></section></template>
   <template v-else><div class="bar"><h2 tabindex="-1">{{T.check?'Monthly check':'Today’s departures'}}</h2><p>{{first?'Eight trains leave today. Read the clock to send each one off.':over?'All eight have left.':'Level '+D.level+': '+names(D.level)}}</p></div>
+  <school-trip v-if="!over && !T.check"/>
   <question-card v-if="!over" tower :work="T.work" :where="'Departure '+index+' of '+PER_DAY" :next="T.results.length>=PER_DAY?'See today’s board':'Next train'" @settle="settle" @next="next"/>
   <section v-else class="plate solo"><tock-cat mood="happy"/><h3 ref="finish" tabindex="-1">All eight trains are on their way.</h3><p>{{right}} of 8 were right on the first try.<template v-if="right<8"> The others will come back first next time.</template></p>
     <p v-if="fluent&&D.check.next">You read every kind of time easily now. One check a month is enough. The next is {{longDay(D.check.next)}}.</p>

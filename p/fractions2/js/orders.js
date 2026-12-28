@@ -87,7 +87,7 @@ export const shown = o => o.top ? top(o.a) : mixed(o.a);
 export function ticket(o) {
   const g = goods(o), one = o.a.n <= o.a.d;
   switch (o.type) {
-    case 'build': return one ? { title: `Cut {${shown(o)}} of a ${g}.`, how: `The ${o.shape === 'round' ? 'tart' : 'bar'} is already cut into equal pieces. Tap the pieces to take.` } : { title: `We need {${shown(o)}} ${g}s.`, how: 'Tap pieces to fill them. Add another when one is full.' };
+    case 'build': return one ? { title: `Take {${shown(o)}} of a ${g}.`, how: `Tap ${o.a.n} of the ${o.a.d} equal pieces.` } : { title: `We need {${shown(o)}} ${g}s.`, how: 'Tap pieces to fill them. Add another when one is full.' };
     case 'name': return one ? { title: `How much of the ${g} is filled?`, how: 'Write it as a fraction.' } : { title: `How many ${g}s are filled altogether?`, how: 'One whole is one full ' + (o.shape === 'round' ? 'tart' : 'bar') + '. Any correct way to write it counts.' };
     case 'idea': return { title: { bottom: `In {${top(o.a)}}, which number says how many equal pieces make one whole?`, top: `In {${top(o.a)}}, which number says how many pieces we have?`, smaller: `A bar was cut into ${o.a.d - 1} equal pieces. Now we cut the same size bar into ${o.a.d}. What happens to each piece?`, more: `We change {${o.a.n}/${o.a.d}} to {${o.a.n + 1}/${o.a.d}}. What happens?`, fair: `Which bar has exactly {${top(o.a)}} filled?` }[o.ask], how: 'Pick one.' };
     case 'cut': return { title: `Serve {${top(o.a)}} of a bar in pieces of {1/${o.a.d * o.k}}.`, how: 'Cut the pieces smaller. Keep the amount the same.' };

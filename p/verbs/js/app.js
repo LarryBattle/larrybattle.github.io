@@ -41,7 +41,7 @@ const SheetView = { template: `<section class="view" aria-labelledby="sheet-h"><
 const App = {
   components: { PracticeView, VerbView, LookupView, FamiliesView, SetsView, SheetView, TableTools, ModalBox, DataBox, ToastBar },
   setup() { const saved = ref(false); return { ui, store, saved, views: { practice: 'PracticeView', verb: 'VerbView', lookup: 'LookupView', families: 'FamiliesView', sets: 'SetsView', sheet: 'SheetView' }, viewKey: computed(() => ui.view === 'verb' ? 'verb-' + ui.verb : ui.view) }; },
-  template: `<p v-if="ui.linkError" class="notice bad" role="alert"><span>{{ui.linkError}} Your own practice is below.</span></p><p v-if="!store.status.ok||store.status.message" class="notice bad" role="alert"><span>{{store.status.message}}</span></p>
+  template: `<p v-if="ui.linkError" class="notice bad" role="alert"><span>{{ui.linkError}} Your own practice is below.</span></p><details v-if="!store.status.ok" class="save-warning"><summary>Progress isn’t saving</summary>{{store.status.message}}</details><p v-else-if="store.status.message" class="notice bad" role="alert"><span>{{store.status.message}}</span></p>
   <component :is="views[ui.view]" :key="viewKey"/><p class="saved"><button type="button" class="btn quiet" @click="saved=true">Settings and saved data</button></p>
   <teleport to="#table-tools"><table-tools/></teleport><modal-box v-model:open="saved" title="Settings and saved data"><voice-picker/><data-box :store="store"/></modal-box><toast-bar/>`,
 };

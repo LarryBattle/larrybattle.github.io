@@ -10,7 +10,7 @@ const Setup = {
   setup() {
     const error = ref(''), p = D.hostPrefs, packs = computed(() => D.packs.map(k => ({ id: k.id, title: k.title || 'Untitled pack', n: ready(k).length }))), have = computed(() => p.src in LEVELS ? pool(p.src).length : packs.value.find(k => k.id === p.src)?.n ?? 0);
     if (!(p.src in LEVELS) && !D.packs.some(k => k.id === p.src)) p.src = 'family';
-    return { D, p, LEVELS, packs, have, error, MARKS: G.MARKS,
+    return { team: ref(""), revealed: ref(false), D, p, LEVELS, packs, have, error, MARKS: G.MARKS,
       add() { const free = G.KEYS.find(k => !D.teams.some(t => t.key === k)) ?? ''; D.teams.push({ name: `Team ${D.teams.length + 1}`, key: free }); },
       key(t, e) { t.key = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(-1); e.target.value = t.key; },
       start() {
@@ -20,6 +20,14 @@ const Setup = {
       } };
   },
   template: `<form class="card host-setup" @submit.prevent="start"><div class="split"><h2 data-focus tabindex="-1">Host a game</h2><button type="submit" class="btn big">Start the game</button></div><p v-if="error" class="lb-bad" role="alert">{{error}}</p>
+<details class="rehearsal"><summary>Rehearse one question · no scores saved</summary>
+<p>With a second screen, you see the answer and teams see the question. Keep the host window private.</p>
+<div class="two"><div v-for="side in ['Host','Teams']" :key="side">
+<svg width="96" height="56" viewBox="0 0 96 56" aria-hidden="true"><rect x="8" y="4" width="80" height="42" rx="5" fill="#fff8de" stroke="currentColor" stroke-width="3"/><path d="M28 52h40" stroke="currentColor" stroke-width="4"/><path d="M35 25l10 9 16-19" v-if="side==='Host'||revealed" fill="none" stroke="#007052" stroke-width="5"/><circle v-else cx="48" cy="25" r="12" fill="#e07610"/></svg>
+<p><b>{{side}}</b> · How many sides has a triangle?</p><p>{{side==='Host'||revealed?'3 sides':'2, 3 or 4 sides?'}}</p></div></div>
+<div class="lb-row"><button v-for="name in ['Foxes','Owls']" :key="name" type="button" class="btn small" :disabled="!!team" @click="team=name">{{name}} buzz</button>
+<button type="button" class="btn small" :disabled="!team||revealed" @click="revealed=true">Show answer</button><button type="button" class="link" @click="team='';revealed=false">Reset rehearsal</button></div>
+<p role="status">{{revealed?'The answer is now visible on both screens.':team?team+' buzzed. Ask for their answer, then reveal it.':'Tap a team to buzz in.'}}</p></details>
 <div class="two"><fieldset><legend>Teams</legend><ul class="teams"><li v-for="(t,i) in D.teams" :key="i"><mark-icon :name="MARKS[i]" :data-team="i"/><label><span class="lb-sr">Team {{i+1}} name</span><input v-model="t.name" maxlength="24" autocomplete="off"></label><label class="keybox"><span>Key</span><input :value="t.key" @input="key(t,$event)" @focus="$event.target.select()" maxlength="2" autocomplete="off" autocapitalize="characters" :aria-label="'Buzz key for '+(t.name||'team '+(i+1))"></label><button v-if="D.teams.length>2" type="button" class="x" :aria-label="'Remove '+(t.name||'team '+(i+1))" @click="D.teams.splice(i,1)">×</button></li></ul><button v-if="D.teams.length<6" type="button" class="btn small" @click="add">Add a team</button><p class="fine">Teams share one keyboard to buzz in, or the host taps the team's name.</p></fieldset>
 <div class="fields"><label>Questions<select v-model="p.src"><optgroup label="Ready to play"><option v-for="(l,k) in LEVELS" :key="k" :value="k">{{l.name}}, all topics</option></optgroup><optgroup v-if="packs.length" label="My packs"><option v-for="k in packs" :key="k.id" :value="k.id" :disabled="!k.n">{{k.title}} ({{k.n}})</option></optgroup></select></label>
 <label>How many<select v-model.number="p.len"><option v-for="n in [5,10,15,20]" :key="n" :value="n">{{n}}</option><option :value="200">All {{have}}</option></select></label>

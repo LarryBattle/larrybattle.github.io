@@ -27,6 +27,7 @@ addEventListener('load', () => document.head.append(Object.assign(document.creat
 </script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&display=swap"></noscript>
 <link rel="stylesheet" href="../shared/base.css">
+<script type="module" src="../shared/figures.js"></script>
 <link rel="stylesheet" href="css/app.css">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js">
 <link rel="modulepreload" href="js/state.js"><link rel="modulepreload" href="js/scene.js"><link rel="modulepreload" href="js/dialogs.js"><link rel="modulepreload" href="js/logic/rules.js"><link rel="modulepreload" href="js/logic/template.js"><link rel="modulepreload" href="js/views/month.js"><link rel="modulepreload" href="js/views/free.js"><link rel="modulepreload" href="js/views/markdown.js">
@@ -44,7 +45,8 @@ addEventListener('load', () => document.head.append(Object.assign(document.creat
 
 <article class="guide lb-noprint">
 <h2>How repeating dates and calendar files work</h2>
-<p>Most plans are not a single date. They are a pattern with a few exceptions: practice every Tuesday except school holidays, bills on the first Monday, four shifts on and four off. Month Board keeps the pattern, not only the list, so one change updates every date.</p>
+<div class="lb-show"><p>Most plans are not a single date. They are a pattern with a few exceptions: practice every Tuesday except school holidays, bills on the first Monday, four shifts on and four off. Month Board keeps the pattern, not only the list, so one change updates every date.</p>
+<figure class="lb-fig lb-side" data-moves><img src="figures/pattern-with-exception.svg" width="400" height="230" loading="lazy" decoding="async" alt="A month with every Tuesday colored in and one Tuesday crossed out for a holiday."></figure></div>
 <h3>Ways to describe a repeat</h3>
 <div class="scroll" tabindex="0" role="region" aria-label="Examples of repeats"><table><thead><tr><th scope="col">You want</th><th scope="col">You can type</th><th scope="col">Good to know</th></tr></thead><tbody>
 <tr><td>Every week</td><td>Soccer every Tuesday at 4pm until June 15</td><td>Without an end date it keeps going.</td></tr>
@@ -53,23 +55,30 @@ addEventListener('load', () => document.head.append(Object.assign(document.creat
 <tr><td>Same day each month</td><td>Rent on the 31st of every month</td><td>Months without a 31st are skipped. Use “last day of the month” to include them all.</td></tr>
 <tr><td>Shift pattern</td><td>Work 4 on 4 off starting Jan 3</td><td>A cycle ignores the days of the week, so it moves through them.</td></tr>
 <tr><td>Exceptions</td><td>Choir every Thursday except Dec 24 and Dec 31</td><td>Skipped dates are left out of the calendar file.</td></tr>
-</tbody></table></div>
+</tbody></table>
+<figure class="lb-fig"><img src="figures/kinds-of-repeat.svg" width="400" height="260" loading="lazy" decoding="async" alt="Four small months: every Tuesday, every other Friday, the first Monday, and the last day of the month."></figure></div>
 <h3>How does a 4 on 4 off schedule work?</h3>
-<p>You work four days, then have four days off, and the pattern starts again every eight days. Because a week has seven days, each block starts one weekday later than the last, so weekends off come and go. It adds up to about 182 shifts a year. With 12-hour shifts, that averages 42 hours a week. Type the pattern once with your first working day to see any month ahead.</p>
+<div class="lb-show"><p>You work four days, then have four days off, and the pattern starts again every eight days. Because a week has seven days, each block starts one weekday later than the last, so weekends off come and go. It adds up to about 182 shifts a year. With 12-hour shifts, that averages 42 hours a week. Type the pattern once with your first working day to see any month ahead.</p>
+<figure class="lb-fig lb-side" data-moves><img src="figures/four-on-four-off.svg" width="400" height="200" loading="lazy" decoding="async" alt="Four weeks of a 4 on, 4 off pattern. The blocks of work move one weekday later each time around."></figure></div>
 <h3>What is an ICS file?</h3>
-<p>It is the standard file for moving dates between calendars. Google Calendar, Apple Calendar and Outlook can all read it. The file holds the title, the date, the time, an optional alert and the repeat rule, so a weekly practice arrives as one repeating event, not thirty separate ones. Opening a file copies the dates into your calendar. It does not stay connected, so make a new file if the plan changes, and remove the old event first to avoid seeing it twice.</p>
+<div class="lb-show"><p>It is the standard file for moving dates between calendars. Google Calendar, Apple Calendar and Outlook can all read it. The file holds the title, the date, the time, an optional alert and the repeat rule, so a weekly practice arrives as one repeating event, not thirty separate ones. Opening a file copies the dates into your calendar. It does not stay connected, so make a new file if the plan changes, and remove the old event first to avoid seeing it twice.</p>
+<figure class="lb-fig lb-side"><img src="figures/what-is-ics.svg" width="400" height="190" loading="lazy" decoding="async" alt="One ICS file holds the title, date, time, alert and repeat rule. Google Calendar, Apple Calendar and Outlook can all open it."></figure></div>
 <h3>How to add an ICS file to Google Calendar, iPhone or Outlook</h3>
-<ul>
+<div class="lb-show"><ul>
 <li><b>Google Calendar:</b> use a computer, because the phone app can’t import files. Open Settings, then Import &amp; export, choose the file and pick a calendar. After that the dates appear on your phone as well.</li>
 <li><b>iPhone, iPad or Mac:</b> open the file and choose Add All. If it is on another device, email it to yourself and tap the attachment.</li>
 <li><b>Outlook:</b> open the file, or in the calendar choose Add calendar, then Upload from file.</li>
 </ul>
+<figure class="lb-fig lb-side"><img src="figures/add-an-ics-file.svg" width="400" height="190" loading="lazy" decoding="async" alt="Three routes. Google Calendar: on a computer, Settings, then Import. iPhone or Mac: open the file, then Add All. Outlook: Add calendar, then Upload from file."></figure></div>
 <h3>Finding a day that suits a group</h3>
-<p>Pick a few possible days and send the link. Each person marks yes, maybe or no and sends a link back to you. Open those links on your device and Month Board adds up the answers. The answers are inside the links, so nobody needs an account, and nobody sees your calendar.</p>
+<div class="lb-show"><p>Pick a few possible days and send the link. Each person marks yes, maybe or no and sends a link back to you. Open those links on your device and Month Board adds up the answers. The answers are inside the links, so nobody needs an account, and nobody sees your calendar.</p>
+<figure class="lb-fig lb-side" data-moves><img src="figures/find-a-day.svg" width="400" height="190" loading="lazy" decoding="async" alt="Three people mark three days yes, maybe or no. Saturday has a yes from everyone, so it is the best day."></figure></div>
 <h3>Planning a month in Markdown</h3>
-<p>Markdown is plain text with simple marks: <code>#</code> for a heading and <code>- [ ]</code> for a checkbox. Notes apps such as Obsidian and many editors read it. The Export page makes a page for the month with your goals, dates and a checklist for each day. This is the Monthly Todo Generator that used to have its own page. Its date formats and categories are still here, and the tasks can now be ticked off in the app. You can also write your own layout as a small template and share it.</p>
+<div class="lb-show"><p>Markdown is plain text with simple marks: <code>#</code> for a heading and <code>- [ ]</code> for a checkbox. Notes apps such as Obsidian and many editors read it. The Export page makes a page for the month with your goals, dates and a checklist for each day. This is the Monthly Todo Generator that used to have its own page. Its date formats and categories are still here, and the tasks can now be ticked off in the app. You can also write your own layout as a small template and share it.</p>
+<figure class="lb-fig lb-side"><img src="figures/markdown-to-page.svg" width="400" height="155" loading="lazy" decoding="async" alt="On the left, plain text: # June, - [ ] Pay rent, - [x] Book club. On the right, how it looks: a heading and two checkboxes, one ticked."></figure></div>
 <h3>Where your dates are kept</h3>
-<p>Everything is saved in this browser on this device. Your dates are not sent to a server. A shared link holds only what you choose to put in it: notes, tasks and your name are left out unless you tick them. Clearing the browser's data also clears your dates, so save a backup under Settings now and then.</p>
+<div class="lb-show"><p>Everything is saved in this browser on this device. Your dates are not sent to a server. A shared link holds only what you choose to put in it: notes, tasks and your name are left out unless you tick them. Clearing the browser's data also clears your dates, so save a backup under Settings now and then.</p>
+<figure class="lb-fig lb-side"><img src="figures/dates-stay-here.svg" width="400" height="145" loading="lazy" decoding="async" alt="Dates are saved on this device, not on a server. Save a backup file now and then."></figure></div>
 </article>
 <footer class="foot lb-noprint"><p class="lb-creator">Made by <a href="https://larrybattle.me">Larry Battle, Software Engineer</a>. For more information or to talk about a project, get in touch there. <a href="../../privacy.html">Privacy</a></p><p>For steps you repeat every day, there is <a href="../daily-tasks/">Daily Tasks</a>.</p></footer>
 </body>

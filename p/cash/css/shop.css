@@ -78,7 +78,7 @@ fieldset { border:0; padding:0; margin:12px 0; min-width:0 } legend { font-weigh
 .guide { list-style:none; margin:0 0 12px; padding:0; display:grid; gap:10px } .guide li { display:flex; gap:14px; align-items:center; background:var(--card); border:2px solid var(--ink); padding:10px; --mm:3.6px } .guide li button { background:none; border:0; border-radius:6px; padding:4px; min-width:122px; display:grid; place-items:center } .guide li:has(.bill) { --mm:2.4px } .guide p { margin:0; font-size:.98rem } .worth { background:var(--gold); padding:0 8px; font-weight:700; border-radius:3px }
 .ticks label { display:flex; gap:10px; align-items:center; min-height:44px }
 
-.about { max-width:1240px; margin:44px auto 0; padding:26px 16px 30px; background:var(--paper); border-top:3px solid var(--ink) } .about>* { max-width:760px; margin-left:auto; margin-right:auto } .about h2 { font:400 1.6rem/1.2 var(--show); margin-top:8px } .about h3 { margin-top:24px; font-size:1.2rem } .about table { width:100%; border-collapse:collapse; margin-top:12px } .about th,.about td { text-align:left; padding:8px 6px; border-bottom:2px solid #d9c9a6; vertical-align:top } .about td,.about th { overflow-wrap:break-word } .about tr>:nth-child(2) { white-space:nowrap } .about caption { text-align:left; font-weight:700 }
+.about { max-width:1240px; margin:44px auto 0; padding:26px 16px 30px; background:var(--paper); border-top:3px solid var(--ink) } .about>* { max-width:760px; margin-left:auto; margin-right:auto } .about>.lb-fig { margin-left:max(0px,calc(50% - 380px)) } .about h2 { font:400 1.6rem/1.2 var(--show); margin-top:8px } .about h3 { margin-top:24px; font-size:1.2rem } .about table { width:100%; border-collapse:collapse; margin-top:12px } .about th,.about td { text-align:left; padding:8px 6px; border-bottom:2px solid #d9c9a6; vertical-align:top } .about td,.about th { overflow-wrap:break-word } .about tr>:nth-child(2) { white-space:nowrap } .about caption { text-align:left; font-weight:700 }
 footer { background:var(--ink); color:var(--paper); padding:20px 16px 100px; text-align:center } footer p { margin:4px auto; max-width:60ch }
 .print { display:none }
 
@@ -102,8 +102,45 @@ footer { background:var(--ink); color:var(--paper); padding:20px 16px 100px; tex
 }
 @media (max-width:360px) { :root { --mm:2.4px } .scene { grid-template-columns:76px minmax(0,1fr) 64px; gap:6px } main { padding-left:8px; padding-right:8px } }
 @media (prefers-reduced-motion:reduce) { .blink { animation:none } }
+.pencil-demo { margin: 12px 0; background:var(--paper); padding:0 12px; border:2px dashed var(--line); border-radius:8px }
+.pencil-demo summary { cursor:pointer; padding:12px 0; font-weight:700 }
+.coin-slot { display:grid; place-items:center; width:52px; height:52px; border:2px dashed var(--line); border-radius:50% }
+.coin-slot .money { max-width:44px; max-height:44px }
+.bubble strong { width:100%; color:var(--teal) }
+@media(max-width:480px) {
+  .scene { grid-template-columns:52px minmax(0,1fr); gap:8px; padding:8px 8px 0 }
+  .scene .bubble { grid-column:2; grid-row:1 / 3; overflow-wrap:anywhere }
+  .scene .who,.scene > :last-child { grid-column:1; max-width:100% }
+  .queue li { min-width:0 }
+  .queue .customer { max-width:100% }
+  .pencil-demo { padding:0 6px }
+  table { table-layout:fixed; min-width:0; width:100%; overflow-wrap:anywhere }
+  table th,table td { padding:5px 3px }
+}
+@media (max-width:480px) {
+  .top { margin-bottom:6px;gap:4px }
+  .queue li { height:32px }
+  .queue .customer { width:25px }
+  .count .scene { grid-template-columns:50px minmax(0,1fr) 44px; gap:6px; border-bottom-width:6px }
+  .count .scene .bubble { grid-row:1; gap:2px; margin-bottom:6px; padding:6px 9px }
+  .count .scene .keeper { grid-column:3 }
+  .count .work { padding:6px 8px 12px }
+  .count .work h3 { font-size:1rem }
+  .count .ask { margin-bottom:4px }
+  .count .mat { min-height:96px; padding:8px }
+  .answers { margin-top:8px; gap:6px }
+  .answers button { min-height:48px; font-size:1.15rem; padding-inline:2px }
+  .answers.compact { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
 @media print {
   body,html { background:#fff } .awning,.about,footer,.tabs,.tools,.banner,.room section>:not(.print) { display:none!important } main { padding:0; max-width:none } .print { display:block; color:#000 } .print * { -webkit-print-color-adjust:exact; print-color-adjust:exact }
   .sheet { --mm:1mm } .sheet .row { display:flex; flex-wrap:wrap; gap:3mm; align-items:center; margin:0 0 5mm } .sheet h3 { width:100%; font-size:11pt; break-after:avoid } .sheet .money { break-inside:avoid; filter:none } .sheet .bill { width:calc(var(--w)*.5mm) }
   .prices h2 { font:400 30pt/1.2 var(--show) } .prices ul { list-style:none; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:4mm 10mm } .prices li { display:flex; gap:4mm; align-items:center; font-size:15pt; border-bottom:1px dotted #555; padding:2mm 0; break-inside:avoid } .prices li b { margin-left:auto } .prices .thing { width:14mm }
 }
+
+.save-warning { background:#ffe1d6; border-radius:6px; padding:0 8px; margin-bottom:4px }
+.save-warning summary { cursor:pointer; font-weight:bold; padding:9px 0 }
+.save-warning[open] { padding-bottom:8px }
+
+.save-warning { margin-right:110px; min-height:48px }
+.save-warning ~ section .top h2 { padding-right:0 }

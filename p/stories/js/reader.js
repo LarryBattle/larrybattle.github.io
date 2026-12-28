@@ -6,7 +6,7 @@ import { lookup } from './glossary.js';
 import { openWord, wordKey } from './words.js';
 import { sayAloud, hush, talk } from './voice.js';
 import { LanternArt, StoryPic, MoreStories } from './art.js';
-import { reveal, burst } from '../../shared/motion.js';
+import { reveal, burst, animate } from '../../shared/motion.js';
 
 /** One line of a story. Hard words are buttons; other words answer to a tap when their line is lit. */
 const StoryLine = {
@@ -60,7 +60,20 @@ export const ReaderView = {
     const again = () => { n.value = 0; scene.value = 0; ended.value = false; keep(); scrollTo(0, 0); document.getElementById('view-h').focus({ preventScroll: true }); };
     const next = () => n.value === last ? finish() : go(n.value + 1), back = () => go(n.value - 1);
     const toMine = () => { hold.value = false; banner.value = false; emit('settle'); go(mine); keep(); }, stay = () => { hold.value = false; banner.value = false; keep(); emit('settle'); };
-    const onWord = (line, t) => { stop(); if (line.n !== n.value) go(line.n); openWord({ t: t.t, first: line.tokens.find(x => x.word) === t, s: line.text, story: s }); };
+    let origin;
+    watch(() => ui.word, card => {
+      if (card || !origin) return;
+      const el = origin;
+      origin = null;
+      nextTick(() => {
+        if (!el.isConnected) return;
+        el.focus({ preventScroll: true });
+        animate(el, [{ outline: '3px solid currentColor' }, { outline: '0px solid transparent' }], 650);
+      });
+    }, { flush: 'post' });
+    const onWord = (line, t) => {
+      origin = document.getElementById('line-' + line.n)?.querySelectorAll('.w')[line.tokens.filter(x => x.word && x.at < t.at).length];
+      stop(); if (line.n !== n.value) go(line.n); openWord({ t: t.t, first: line.tokens.find(x => x.word) === t, s: line.text, story: s }); };
     const allWords = () => { stop(); ui.list = { line: s.lines[n.value], story: s }; };
     const share = () => { stop(); ui.share = { story: s, n: n.value }; };
     const key = e => { if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || document.querySelector('dialog[open]') || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') { e.preventDefault(); if (!ended.value) next(); } if (e.key === 'ArrowLeft') { e.preventDefault(); ended.value ? go(last) : back(); } };
@@ -82,12 +95,12 @@ export const ReaderView = {
     return { s, n, last, playing, now, ended, spoken, hold, banner, scene, pic, saved, english, isWide, talk, data, ui, go, next, back, toggle, finish, again, toMine, stay, onWord, allWords, share, wake, kept, lit: computed(() => ended.value ? s.scenes.length : scene.value + 1), sceneName: i => s.lines[s.scenes[i].first].text.split(/\s+/).slice(0, 7).join(' ') };
   },
   template: `<article class="reader" :class="{own:s.own}" :lang="s.own?s.lang:null">
-    <div v-if="banner" class="banner" lang="en"><p><b>Someone shared this {{shared.line?'line':'story'}}.</b> <template v-if="hold">Your own place is saved.</template></p><div v-if="hold" class="lb-row"><button type="button" @click="toMine">Go to my place</button><button type="button" @click="stay">Read on from here</button></div><button v-else type="button" class="textbtn" @click="banner=false">OK</button></div>
+    <div v-if="banner" class="banner" lang="en"><p><b v-if="shared.savedWord">Here’s the sentence you saved.</b><b v-else>Someone shared this {{shared.line?'line':'story'}}.</b> <template v-if="hold">Your own place is saved.</template></p><div v-if="hold" class="lb-row"><button type="button" @click="toMine">Go to my place</button><button type="button" @click="stay">Read on from here</button></div><button v-else type="button" class="textbtn" @click="banner=false">OK</button></div>
     <header class="r-head"><h1 id="view-h" tabindex="-1">{{s.title}}</h1><p class="by">{{s.by}}</p><p v-if="english&&!s.own&&!data.words.length" class="lb-small" lang="en">Tap a word with dots under it to see what it means.</p></header>
     <aside class="stage" lang="en" aria-label="Scenes">
       <figure v-if="pic&&isWide" class="now-pic"><transition name="wash"><story-pic :key="pic.src" :pic="pic" eager/></transition></figure>
       <nav v-if="s.scenes.length>1" class="string" aria-label="Go to a scene"><button v-for="(c,i) in s.scenes" :key="i" type="button" :class="{here:i===scene}" :aria-current="i===scene?'true':null" :aria-label="'Scene '+(i+1)+' of '+s.scenes.length+': '+sceneName(i)" @click="go(c.first)"><lantern-art :lit="i<lit"/></button></nav>
-      <p v-if="!ended" class="count">Line {{n+1}} of {{last+1}}</p>
+      <p v-if="!ended && !s.own && !data.words.length && !n" class="lb-small">Tap a dotted word for its meaning. Find it again in Your words.</p><p v-if="!ended" class="count">Line {{n+1}} of {{last+1}}</p>
     </aside>
     <div class="book" :class="['f-'+data.set.font,'g'+data.set.gap,{dim:data.set.dim&&!ended}]" :style="{'--size':[1,1.120,1.250,1.450,1.700,2.050][data.set.size]+'rem'}">
       <template v-for="(p,i) in s.paras" :key="i"><figure v-if="p.pic&&!isWide"><story-pic :pic="p.pic" :eager="i<3"/></figure><p><story-line v-for="l in p.lines" :key="l.n" :line="l" :on="l.n===n&&!ended" :now="l.n===n?now:-1" :own="s.own" :english="english" :saved="saved" @pick="go(l.n)" @word="t=>onWord(l,t)"/></p></template>

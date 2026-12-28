@@ -1,5 +1,6 @@
 // The library page and the page for pasted text.
-import { ref, computed, nextTick } from '../../shared/vue.js';
+import { sayAloud, talk, hush } from './voice.js';
+import { ref, computed, nextTick, onUnmounted } from '../../shared/vue.js';
 import { data, textById, today, cardIds, LANGS, MAX_TEXT, MAX_TEXTS } from './state.js';
 import { STORIES } from './stories.js';
 import { LanternArt, StoryPic, MoreStories } from './art.js';
@@ -19,13 +20,22 @@ export const HomeView = {
     const pic = s => s.scenes?.[0]?.pic, scenePic = computed(() => { const { s, n } = hero.value; return s.scenes.findLast(c => c.first <= n)?.pic ?? pic(s); });
     const words = s => data.words.filter(w => w.from === s.id).length, ready = computed(() => due(data.cards, cardIds()).length);
     const state = s => under(s.id) ? `You are on line ${under(s.id).n + 1} of ${s.lines.length}` : data.done[s.id] ? 'Finished' + (words(s) ? `. ${words(s)} saved word${words(s) === 1 ? '' : 's'} marked` : '') : `About ${s.minutes} minutes`;
-    return { data, hero, scenePic, others: computed(() => STORIES.filter(s => s.id !== hero.value.s.id)), pic, words, ready, state };
+    const previewing = ref(false);
+    onUnmounted(() => { hush(); talk.error = ''; });
+    async function preview() {
+      if (previewing.value) { hush(); return; }
+      const s = hero.value.s;
+      previewing.value = true;
+      try { await sayAloud(s.lines[0].text, { lang: s.lang }); }
+      finally { previewing.value = false; }
+    }
+    return { preview, previewing, talk, data, hero, scenePic, others: computed(() => STORIES.filter(s => s.id !== hero.value.s.id)), pic, words, ready, state };
   },
   template: `<div class="page home"><p v-if="error" class="banner err" role="alert">{{error}} You can still pick a story below.</p>
     <section class="hero" aria-labelledby="view-h"><a :href="'#read/'+hero.s.id" class="hero-pic" tabindex="-1" aria-hidden="true"><story-pic v-if="scenePic" :pic="scenePic" eager silent sizes="(min-width:1000px) 58vw, 96vw"/><lantern-art v-else lit big/></a>
       <div class="hero-text"><h1 id="view-h" tabindex="-1">{{hero.s.title}}</h1><p class="by">{{hero.s.by}}</p>
         <template v-if="hero.mode==='go'"><p>You stopped here, on line {{hero.n+1}} of {{hero.s.lines.length}}:</p><blockquote :lang="hero.s.lang">{{hero.s.lines[hero.n].text}}</blockquote><p><a class="btn main" :href="'#read/'+hero.s.id">Keep reading</a></p></template>
-        <template v-else-if="hero.mode==='new'"><p class="lead">{{hero.s.blurb}}</p><p class="lb-small">About {{hero.s.minutes}} minutes, one line at a time.</p><p><a class="btn main" :href="'#read/'+hero.s.id">Start reading</a></p></template>
+        <template v-else-if="hero.mode==='new'"><p class="lead">{{hero.s.blurb}}</p><p class="lb-small">About {{hero.s.minutes}} minutes. Read one line at a time, listen, or tap a dotted word for help.</p><p class="lb-row"><button type="button" class="btn" @click="preview">{{previewing?'Stop listening':'Listen to the first line'}}</button><a class="btn main" :href="'#read/'+hero.s.id">Start reading</a></p><p v-if="talk.error" role="status">{{talk.error}}</p></template>
         <template v-else><p class="lead">You have finished both stories.</p><p>{{words(hero.s)?'Read this one again and look for the words you saved. They are marked.':'You can read this one again at any time.'}}</p><p><a class="btn main" :href="'#read/'+hero.s.id">Read it again</a></p></template></div></section>
     <div class="shelf"><section v-for="s in others" :key="s.id" class="other"><a :href="'#read/'+s.id"><story-pic :pic="pic(s)" silent still sizes="(min-width:1000px) 30vw, 96vw"/><h2>{{s.title}}</h2></a><p>{{s.blurb}}</p><p class="lb-small">{{s.by}}. {{state(s)}}.</p></section>
       <div class="side"><section><h2><a href="#words">Your words</a></h2><p v-if="data.words.length">{{data.words.length}} saved. {{ready?ready+' ready to go over.':'None are due today.'}}</p><p v-else>Tap a word while you read to see what it means. It is kept for you here.</p></section>

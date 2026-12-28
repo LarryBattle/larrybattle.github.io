@@ -20,8 +20,49 @@ createApp({
     const view = computed(() => tab.value === 'page' && desk.value ? 'write' : tab.value);
     watch(() => D.resumes.length, n => { if (!n) ensure(); }, { flush: 'sync' });
 
+    // Keep the editor mounted while a phone shows the page.
+    let lastField, returnTo;
+    function remember({ target }) {
+      if (target.matches('input, textarea') && target.closest('[aria-labelledby="t-write"]')) lastField = target;
+    }
+    function savePosition() {
+      if (view.value !== 'write' || !lastField?.isConnected) return;
+      const section = [...lastField.closest('fieldset').classList].find(c => c.startsWith('sec-'));
+      returnTo = { field: lastField, y: scrollY, start: lastField.selectionStart, end: lastField.selectionEnd,
+        selector: section ? '.r-' + section.slice(4) : '.r-top' };
+    }
+    function showPosition(t) {
+      if (!returnTo?.field.isConnected) return;
+      const { field, y, start, end, selector } = returnTo;
+      if (t === 'write') {
+        field.focus({ preventScroll: true });
+        if (start != null) field.setSelectionRange(start, end);
+        scrollTo(0, y);
+        returnTo = null;
+      } else if (t === 'page') {
+        const target = document.querySelector('.pv-body ' + selector);
+        if (!target) return;
+        target.scrollIntoView({block:'nearest'});
+        if (target.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+          target.animate([{outline:'4px solid #bc562b'}, {outline:'4px solid transparent'}], 1300);
+      }
+    }
     async function open() {
-      const got = await readLink(); if (!got) { const t = tabOf(); if (t) { if (t !== tab.value) { tab.value = t; viewer.value = null; await nextTick(); (document.querySelector(t === 'page' ? '#t-page' : '#t-' + t))?.focus({ preventScroll: true }); toTop(); } else if (viewer.value) viewer.value = null; } return; }
+      const got = await readLink();
+      if (!got) {
+        const t = tabOf();
+        if (!t) return;
+        viewer.value = null;
+        if (t === tab.value) return;
+        if (t === 'page') savePosition();
+        else if (tab.value !== 'page' || t !== 'write') returnTo = null;
+        tab.value = t;
+        await nextTick();
+        document.querySelector('#t-' + t)?.focus({ preventScroll: true });
+        toTop();
+        showPosition(t);
+        return;
+      }
       clearLink(); if (got.error || !['layout', 'resume'].includes(got.kind) || (got.kind === 'resume' && !got.payload?.resume)) { linkError.value = got.error || 'This link is damaged. Ask for it again.'; return; }
       linkError.value = ''; const { layout, resume } = readPayload(got.payload); viewer.value = got.kind === 'resume' ? { kind: 'resume', resume, layout } : { kind: 'layout', resume: example(), layout };
     }
@@ -44,7 +85,7 @@ createApp({
     const includes = computed(() => box.value === 'layout' ? [`${TEMPLATES[cur.value.layout.template][0]} template`, 'color', 'text size', 'paper and margins', 'section order'] : ['your name', 'work history', 'everything else on the page', ...Object.keys(LABELS).filter(k => may.value[k]).map(k => LABELS[k].toLowerCase())]);
     const leaves = computed(() => box.value === 'layout' ? ['all your words'] : [...Object.keys(LABELS).filter(k => !may.value[k]).map(k => LABELS[k].toLowerCase()), 'job notes', 'wins log']);
     return {
-      D, store, cur, r, tab, view, TABS, desk, big, viewer, shown, title, fit, linkError, live, print, share, ask, box, may, agree, payload, LABELS, includes, leaves, ...acts, isEmpty,
+      remember, D, store, cur, r, tab, view, TABS, desk, big, viewer, shown, title, fit, linkError, live, print, share, ask, box, may, agree, payload, LABELS, includes, leaves, ...acts, isEmpty,
       got: f => Object.assign(fit, f), page: computed(() => { const s = size(shown.value.layout); return `@page{size:${(s.w / 96).toFixed(4)}in ${(s.h / 96).toFixed(4)}in;margin:${s.m / 96}in}`; }),
       length: computed(() => !fit.pages || isEmpty(shown.value.resume) ? '' : fit.pages === 1 ? 'About 1 page' : `About ${fit.pages} pages. The last is ${Math.max(5, Math.round(fit.last * 20) * 5)}% full`),
       go: () => { ask.value = false; box.value = 'resume'; },
@@ -60,7 +101,7 @@ createApp({
     <div v-if="viewer" class="work"><section class="panel plainp guest" aria-live="polite"><template v-if="viewer.kind==='resume'"><h2>{{viewer.resume.name||'A résumé'}}</h2><p>Someone shared this résumé with you. Your own work has not changed.</p><div class="lb-row"><button type="button" class="lb-main" @click="print">Print or save PDF</button><button type="button" @click="start">Keep a copy here</button><button type="button" @click="leave">Close</button></div></template>
       <template v-else-if="viewer.kind==='layout'"><h2>A layout for you</h2><p>Someone shared this layout. Rowan is a made-up person, there to show how it looks.</p><div class="lb-row"><button v-if="!isEmpty(r)" type="button" class="lb-main" @click="useLayout">Use it on my résumé</button><button v-else type="button" class="lb-main" @click="useLayout">Write mine in this layout</button><button type="button" @click="start">Edit the example</button><button type="button" @click="leave">Close</button></div></template>
       <template v-else><h2>An example</h2><p>Rowan Ashdown is a made-up person. Notice that most bullets say what changed and by how much.</p><div class="lb-row"><button type="button" class="lb-main" @click="leave">Write my own</button><button type="button" @click="start">Edit the example</button></div></template></section></div>
-    <div v-else-if="view!=='page'" class="work"><keep-alive><component :is="view" :key="view==='write'?cur.id:view" @print="print" @share="share"/></keep-alive></div>
+    <div v-else v-show="view!=='page'" class="work" @focusin="remember"><keep-alive><component :is="view==='page'?'write':view" :key="view==='write'||view==='page'?cur.id:view" @print="print" @share="share"/></keep-alive></div>
     <section class="side" :class="{away:!desk&&view!=='page'&&!viewer}" aria-labelledby="t-page"><div class="sidebar"><h2 id="t-page" tabindex="-1">{{viewer?'Preview':'Your page'}}</h2><span class="len">{{length}}</span><button type="button" :aria-pressed="big" @click="big=!big">{{big?'Fit':'Zoom'}}</button><button type="button" class="red" @click="print">Print or save PDF</button></div>
       <preview :resume="shown.resume" :layout="shown.layout" :big="big" :ghost="isEmpty(shown.resume)" @fit="got"/></section></div>
   <div v-if="!desk&&!viewer" class="dock"><a :href="view==='page'?'#write':'#page'">{{view==='page'?'Back to writing':'See the page'}}</a><span>{{length}}</span><button type="button" @click="print">PDF</button></div>

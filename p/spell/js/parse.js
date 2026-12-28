@@ -33,9 +33,18 @@ function entry(piece) { // "word", "word - meaning", "word (meaning)"
 export function parse(text, { spaces = 'auto', lower = false } = {}) {
   let src = straight(String(text ?? '').slice(0, 60000)).replace(/\r\n?|[\u2028\u2029\v\f]/g, '\n').replace(/\u00a0/g, ' ');
   if (/^\s*\{/.test(src)) try { const o = JSON.parse(src); if (Array.isArray(o.words)) src = o.words.map(x => typeof x === 'string' ? x : x?.w ?? '').join('\n'); } catch { }
-  const lines = src.split('\n').flatMap(l => /(?:^|\s)\(?\d{1,3}[.)]\s*\p{L}.*\s\(?\d{1,3}[.)]\s*\p{L}/u.test(l) ? l.split(/\s+(?=\(?\d{1,3}[.)]\s*\p{L})/u) : [l]).map(l => l.trim()).filter(Boolean);
-  const found = [], skipped = []; let title = '';
+  const sourceLines = [];
+  const lines = src.split('\n').flatMap((l, index) => {
+    const pieces = /(?:^|\s)\(?\d{1,3}[.)]\s*\p{L}.*\s\(?\d{1,3}[.)]\s*\p{L}/u.test(l) ? l.split(/\s+(?=\(?\d{1,3}[.)]\s*\p{L})/u) : [l];
+    return pieces.map(p => p.trim()).filter(p => {
+      if (!p) return false;
+      sourceLines.push(index);
+      return true;
+    });
+  });
+  const found = [], skipped = [], skippedLines = []; let title = '';
   for (const [n, raw] of lines.entries()) {
+    const collect = (...items) => { for (const item of items) found.push({ ...item, line: sourceLines[n] }); };
     const numbered = BULLET.test(raw), line = raw.replace(BULLET, '').trim(); if (!line) continue;
     const heading = n === 0 && lines.length > 1 && !numbered && (/:$/.test(line) || (/\b(?:spelling|words|list|week|unit|lesson)\b/i.test(line) && count(line) > 1 && !/[,;\t]/.test(line) && !DASH.test(line)));
     if (heading) { title = line.replace(/[:\s]+$/, '').slice(0, 60); continue; }
@@ -44,23 +53,24 @@ export function parse(text, { spaces = 'auto', lower = false } = {}) {
     const several = /[,;\t]\s*[\p{L}\p{M}'-]+(?: [\p{L}\p{M}'-]+)?\s+[-\u2013\u2014:=]\s+/u.test(line);
     if (lead && !several && isWord(tidy(lead[1])) && !DASH.test(lead[1]) && count(lead[1]) < 4) {
       const next = cells(lead[2], ',;\t')[0] ?? '';
-      if (count(next) >= 3 && !DASH.test(next)) { found.push({ w: tidy(lead[1]), s: tidyNote(lead[2]) }); continue; }
+      if (count(next) >= 3 && !DASH.test(next)) { collect({ w: tidy(lead[1]), s: tidyNote(lead[2]) }); continue; }
     }
     const beforeDash = dash ? line.slice(0, dash.index) : '';
-    if (dash && !several && !/[,;\t]/.test(beforeDash) && isWord(tidy(beforeDash))) { found.push(...entry(line)); continue; }
+    if (dash && !several && !/[,;\t]/.test(beforeDash) && isWord(tidy(beforeDash))) { collect(...entry(line)); continue; }
     const sep = line.includes(';') && several ? ';\t' : ',;\t', parts = cells(line, sep);
     for (const p of parts) {
       const c = count(p), plain = !DASH.test(p) && !/[()]/.test(p) && !/^".*"$/.test(p);
       const split = plain && c > 1 && (spaces === 'yes' || (spaces === 'auto' && parts.length === 1 && !/[.!?]$/.test(p) && (c > 3 || (c > 2 && lines.length === 1))));
-      if (split) found.push(...p.split(/\s+/).map(w => ({ w: tidy(w), s: '' }))); else found.push(...entry(p));
+      if (split) collect(...p.split(/\s+/).map(w => ({ w: tidy(w), s: '' }))); else collect(...entry(p));
     }
   }
   const seen = new Map(); let repeats = 0;
   for (const x of found) {
     if (!x.w) continue; if (lower) x.w = x.w === 'I' || /^I'/.test(x.w) ? x.w : x.w.toLowerCase();
-    if (!isWord(x.w)) { skipped.push(x.w.slice(0, 60)); continue; }
+    if (!isWord(x.w)) { skippedLines.push(x.line); skipped.push(x.w.slice(0, 60)); continue; }
+    delete x.line;
     const k = x.w.toLowerCase(), old = seen.get(k); if (old) { repeats++; if (!old.s) old.s = x.s; } else seen.set(k, x);
   }
-  const words = [...seen.values()]; return { words: words.slice(0, MAX_WORDS), skipped, repeats, title, tooMany: words.length > MAX_WORDS };
+  const words = [...seen.values()]; return { words: words.slice(0, MAX_WORDS), skipped, skippedLines, repeats, title, tooMany: words.length > MAX_WORDS };
 }
 export const allCaps = words => words.length > 1 && words.every(x => x.w === x.w.toUpperCase()) && words.some(x => x.w.length > 2);

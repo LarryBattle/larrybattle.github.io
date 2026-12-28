@@ -38,12 +38,16 @@ export const DigitsView = {
     const key = e => { if (stage.value !== 'enter' || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return; if (/^\d$/.test(e.key)) { put(e.key); e.preventDefault(); } else if (e.key === 'Backspace') { back(); e.preventDefault(); } else if (e.key === 'Enter' && !e.target.closest?.('button,a')) { e.preventDefault(); answer(); } };
     const hidden = () => { if (document.hidden && stage.value === 'show') { stop(); stage.value = 'ready'; trouble.value = 'The page was hidden, so that list was dropped. The next one is new.'; } };
     onMounted(() => { addEventListener('keydown', key); document.addEventListener('visibilitychange', hidden); }); onBeforeUnmount(() => { stop(); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); });
-    return { p, round, stage, show, at, typed, told, last, trouble, pad, head, readyBtn, daily, kind, start, play, put, back, answer, quit, swap, trail, own, now, canSpeak: canSpeak(), go: x => emit('go', x), again: () => { stage.value = 'setup'; told.value = null; focus(head); } };
+    return { demo: ref(''), p, round, stage, show, at, typed, told, last, trouble, pad, head, readyBtn, daily, kind, start, play, put, back, answer, quit, swap, trail, own, now, canSpeak: canSpeak(), go: x => emit('go', x), again: () => { stage.value = 'setup'; told.value = null; focus(head); } };
   },
   template: `<h2 ref="head" tabindex="-1">{{stage==='done'?(last.span?'Your longest list was '+last.span+' digits.':'No full list this time.'):'Digit recall'}}</h2>
   <div class="cols even"><div class="big">
   <form v-if="stage==='setup'" class="sheet" @submit.prevent="start"><p>{{daily?'You have done today’s digits. This is practice with new lists.':'Today’s round uses the same digits for everyone.'}} Each right answer adds one digit. Two misses at the same length end the round.</p>
     <fieldset><legend>Repeat the digits</legend><div class="picks two"><label class="pick"><input type="radio" value="back" v-model="p.dir" name="dir"><span><strong>Backward</strong><small>4 7 2 becomes 2 7 4</small></span></label><label class="pick"><input type="radio" value="forward" v-model="p.dir" name="dir"><span><strong>Forward</strong><small>4 7 2 stays 4 7 2</small></span></label></div></fieldset>
+    <details v-if="p.dir==='back'"><summary>Try backward recall without scoring</summary>
+      <label>Type 8 5 3 backward <input inputmode="numeric" maxlength="3" autocomplete="off" v-model="demo" @keydown.enter.prevent></label>
+      <p role="status">{{demo.length===3?(demo==='358'?'Correct! Start the round when ready.':'Start at the right. Try 3, then 5, then 8.'):'Enter three digits.'}}</p>
+    </details>
     <fieldset><legend>Take them in</legend><div class="picks two"><label class="pick"><input type="radio" value="see" v-model="p.how" name="how"><span><strong>By sight</strong><small>One at a time on a lantern</small></span></label><label class="pick"><input type="radio" value="hear" v-model="p.how" name="how" :disabled="!canSpeak"><span><strong>By ear</strong><small>{{canSpeak?'Spoken only, never shown':'This browser cannot speak'}}</small></span></label></div></fieldset>
     <button type="submit" class="pri big-btn">{{daily?'Start practice':'Start today’s digits'}}</button></form>
   <div v-else class="stage" :class="stage">

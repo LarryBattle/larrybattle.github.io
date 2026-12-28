@@ -1,6 +1,7 @@
-import { ref, computed, watch, nextTick, onMounted } from '../../../shared/vue.js';
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from '../../../shared/vue.js';
 import { D, ui, addSet, addTask, toggleSkip, tick, itemsOn, tasksOn, nextColor, say, addDays, shownSets } from '../state.js';
 import { addMonths, range } from '../../../shared/dates.js';
+import { animate } from '../../../shared/motion.js';
 import { copy } from '../../../shared/share.js';
 import { parseQuick } from '../logic/quick.js';
 import { describe, nextDays, countDays, show, showLong, showYear, showMonth, showTime, LOCALE } from '../logic/rules.js';
@@ -15,18 +16,43 @@ const EXAMPLES = ['Soccer every Tuesday at 4pm until June', 'First Monday of eve
 const QuickEntry = {
   components: { ShapeMark },
   setup() {
-    const text = computed({ get: () => D.draft.quick, set: v => { D.draft.quick = v; } }), got = ref({ empty: true }), named = ref(''); let timer = 0;
-    const read = () => { const r = parseQuick(text.value, { now: ui.today, dmy, wkst: D.settings.first === 1 ? 1 : 0 }); if (r.set) r.clean = cleanSet({ ...r.set, color: nextColor() }); got.value = r; ui.preview = r.clean ? nextDays(r.clean, addDays(ui.month + '-01', -31), 200, addMonths(ui.month + '-01', D.settings.months + 1)) : null; };
-    watch(text, () => { clearTimeout(timer); timer = setTimeout(read, 200); }); watch(() => [ui.month, ui.today], read); onMounted(read);
+    const example = ref(null), skipped = ref([]), skipDay = ref('');
+    const text = computed({ get: () => example.value ?? D.draft.quick, set: v => {
+      skipped.value = []; skipDay.value = '';
+      if (example.value !== null) example.value = v; else D.draft.quick = v;
+    } }), got = ref({ empty: true }), named = ref(''); let timer = 0;
+    const read = () => { const r = parseQuick(text.value, { now: ui.today, dmy, wkst: D.settings.first === 1 ? 1 : 0 }); if (r.set && skipped.value.length) r.set.skip = [...(r.set.skip || []), ...skipped.value]; if (r.set) r.clean = cleanSet({ ...r.set, color: nextColor() }); got.value = r; ui.preview = r.clean ? nextDays(r.clean, addDays(ui.month + '-01', -31), 200, addMonths(ui.month + '-01', D.settings.months + 1)) : null; };
+    onBeforeUnmount(() => { clearTimeout(timer); ui.preview = null; });
+    watch(text, () => { clearTimeout(timer); timer = setTimeout(read, 200); }); watch(() => [ui.month, ui.today], read); onMounted(() => {
+      if (ui.soccer) { ui.soccer = false; use(EXAMPLES[0]); } else read();
+    });
     const dates = computed(() => got.value.clean ? nextDays(got.value.clean, [got.value.clean.rule?.start, ...got.value.clean.extra].filter(Boolean).sort()[0], 4) : []);
-    const finish = () => { text.value = ''; named.value = ''; clearTimeout(timer); got.value = { empty: true }; ui.preview = null; };
+    const count = computed(() => got.value.clean ? countDays(got.value.clean) : 0);
+    const last = computed(() => count.value && dates.value.length ? nextDays(got.value.clean, dates.value[0], count.value).at(-1) : null);
+    async function use(e) {
+      example.value = e; skipped.value = []; read();
+      if (dates.value.length) ui.month = dates.value[0].slice(0, 7);
+      await nextTick();
+      document.getElementById('quick')?.focus();
+      const cells = [...document.querySelectorAll('.board .day.preview')];
+      const column = cells[0]?.closest('td')?.cellIndex;
+      animate(document.querySelectorAll('.board th')[column], [{ backgroundColor: 'var(--accent)' }, { backgroundColor: 'transparent' }], 300);
+      cells.forEach((cell, i) => animate(cell, [{opacity:.2}, {opacity:1}], { duration:220, delay:140 + Math.min(i,12)*50, fill:'backwards' }));
+    }
+    const finish = () => { text.value = ''; example.value = null; named.value = ''; clearTimeout(timer); got.value = { empty: true }; ui.preview = null; if (text.value) read(); };
     return {
-      text, got, dates, named, EXAMPLES, describe, show, showYear, count: computed(() => got.value.clean ? countDays(got.value.clean) : 0), use(e) { text.value = e; read(); document.getElementById('quick').focus(); },
+      text, got, dates, named, EXAMPLES, describe, show, showYear, count, last, use, example, finish, skipped, skipDay,
+      skip(d) {
+        if (skipped.value.includes(d)) skipped.value = skipped.value.filter(x => x !== d);
+        else if (dates.value.length > 1 && d && nextDays(got.value.clean, d, 1)[0] === d) skipped.value.push(d);
+        else return say('Pick a matching date and leave at least one occurrence.');
+        skipDay.value = ''; read();
+      },
       jump() { ui.month = dates.value[0].slice(0, 7); },
       save() {
         clearTimeout(timer); read(); const r = got.value; if (r.empty) return document.getElementById('quick').focus();
         if (r.task) { const t = addTask(r.task); finish(); return say(`Task added${t.day ? ' for ' + show(t.day) : ''}.`, () => D.tasks.splice(D.tasks.findIndex(x => x.id === t.id), 1)); }
-        if (!r.clean) return; const name = r.set.name || named.value.trim(); if (!name) return document.getElementById('quick-name')?.focus();
+        if (!r.clean || !dates.value.length) return; const name = r.set.name || named.value.trim(); if (!name) return document.getElementById('quick-name')?.focus();
         const s = addSet({ ...r.set, name }), first = dates.value[0]; finish(); ui.month = first.slice(0, 7); ui.active = first; say(`${s.name} saved.`, () => D.sets.splice(D.sets.findIndex(x => x.id === s.id), 1));
       },
       change() { const r = got.value; openEditor({ ...r.clean, id: '', name: r.set.name || named.value }); finish(); },
@@ -34,15 +60,22 @@ const QuickEntry = {
   },
   template: `<form class="quick" @submit.prevent="save"><label for="quick">Type dates the way you would say them</label>
     <div class="say"><input id="quick" v-model="text" maxlength="300" autocomplete="off" enterkeyhint="done" placeholder="Soccer every Tuesday at 4pm until June" aria-describedby="quick-out"><button class="main" :disabled="!text.trim()">Save</button></div>
+    <button v-if="example!==null" type="button" class="text" @click="finish">Close example and return to my draft</button>
     <div id="quick-out" aria-live="polite">
-      <div v-if="got.set&&got.clean" class="heard"><p><shape-mark :c="got.clean.color"/> <b>{{got.set.name||'No name yet'}}.</b> {{describe(got.clean)}}. {{count===null?'No end date.':count+(count===1?' date.':' dates.')}} <button type="button" class="text" @click="jump">Starts {{showYear(dates[0])}}</button></p>
+      <div v-if="got.set&&got.clean" class="heard"><p><shape-mark :c="got.clean.color"/> Preview only · <b>{{got.set.name||'No name yet'}}.</b> {{describe(got.clean)}}. {{count===null?'No end date.':count+(count===1?' date.':' dates.')}} <button type="button" class="text" v-if="dates.length" @click="jump">Starts {{showYear(dates[0])}}</button> <span v-if="last && count>1">through {{showYear(last)}}</span></p>
+        <p>{{dates.map(d=>showYear(d)).join(' · ')}}</p>
+        <details v-if="got.clean.rule && (dates.length>1 || skipped.length)"><summary>Skip a date</summary>
+          <label>Holiday or other exception <input type="date" v-model="skipDay"/></label>
+          <button type="button" :disabled="!skipDay" @click="skip(skipDay)">Exclude</button>
+          <button type="button" v-for="d in skipped" :key="d" @click="skip(d)">Restore {{showYear(d)}}</button>
+        </details>
         <p v-for="n in got.notes" :key="n" class="note">{{n}}</p>
         <label v-if="!got.set.name" class="field" for="quick-name">What is it?<input id="quick-name" v-model="named" maxlength="80" placeholder="Give it a name to save it"></label>
         <button type="button" class="text" @click="change">Change details before saving</button></div>
       <p v-else-if="got.task" class="heard"><b>Task:</b> {{got.task.text}}{{got.task.day?', for '+showYear(got.task.day):', this month'}}.</p>
       <p v-else-if="got.error" class="heard note">{{got.error}}</p>
     </div>
-    <p v-if="got.empty" class="examples"><span>Try:</span> <button v-for="e in EXAMPLES" :key="e" type="button" @click="use(e)">{{e}}</button></p></form>`,
+    <p v-if="got.empty" class="examples"><span>Preview dates before saving. Try</span> <button v-for="e in EXAMPLES" :key="e" type="button" @click="use(e)">{{e}}</button></p></form>`,
 };
 
 export const SetList = {

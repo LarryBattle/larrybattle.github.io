@@ -91,3 +91,14 @@ body.testing #guide { display:none }
 .sheet { display:none } .lb-toast { width:max-content }
 @media print { body.printing { background:#fff; display:block } body.printing>*:not(.sheet) { display:none!important } body.printing .sheet { display:block; color:#000; font-size:13pt }
   .sheet .who { display:flex; gap:10px } .who i { flex:1; border-bottom:1px solid #000 } .sheet table { background:none } .sheet th { background:none; color:#000 } .sheet th,.sheet td { border:1px solid #777; height:34pt; width:25% } .sheet tr,.sheet li { break-inside:avoid } .blanks li { height:32pt; padding-top:12pt } .blanks li i { display:block; border-bottom:1px solid #000; height:14pt; max-width:320pt } .key li { margin-bottom:7pt } .src { font-size:9pt; color:#444 } }
+
+.word-paper { margin:16px 0; padding:12px; background:repeating-linear-gradient(white 0 27px,#dce6ef 27px 28px); border-left:3px solid #dc8677 }
+.word-paper summary { cursor:pointer; font-weight:bold }
+.word-cards { display:flex; gap:6px; margin-bottom:16px }
+.word-cards input { min-width:0; width:32%; text-align:center; box-shadow:0 3px #deb770 }
+@media (prefers-reduced-motion:no-preference) {
+  .letters i.inserted { animation:spell-insert .7s ease-out }
+  @keyframes spell-insert { 0%,40% {color:transparent; box-shadow:inset 3px 0 #683d75} }
+  .word-paper[open] input { animation:spread-cards .35s ease-out }
+  @keyframes spread-cards { from {transform:translateY(-12px) rotate(-4deg);opacity:0} }
+}

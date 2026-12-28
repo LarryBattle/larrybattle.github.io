@@ -1,5 +1,7 @@
 // The quick setup: what the app is, then a few short questions. Every answer takes effect at once.
 import { D, S, plan, setAudience, setPart, partNow, setView, setStyle, PARTS, minutesOf, saveRoutine } from '../store.js';
+import { guess } from '../parse.js';
+import { animate } from '../../../shared/motion.js';
 import { PEOPLE, person, presetsFor } from '../presets.js';
 import { VIEWS } from '../views/index.js';
 import { STYLES } from '../styles/index.js';
@@ -9,7 +11,24 @@ export default {
   template: `
 <section class="setup"><div class="top pad" style="padding-bottom:0"><button v-if="step" class="txt" @click="step--">Back</button><div v-if="step" class="pips" :aria-label="'Step '+step+' of 6'"><i v-for="i in 6" :class="{on:i<=step}"></i></div><span v-else></span><button class="txt" @click="finish">Skip</button></div>
   <transition name="swap" mode="out-in"><div :key="step" class="pad gap">
-    <template v-if="step===0"><div class="hello"><div v-html="kidFig({neat:true,bag:true})"></div></div><h1>Get through the day without being reminded</h1><p>Daily Tasks holds what has to happen every morning, daytime and evening. It shows you the next thing, you do it, you get a star.</p><button class="go xl" @click="step=1">Set it up</button></template>
+    <template v-if="step===0"><div class="hello"><div v-html="kidFig({neat:true,bag:true})"></div></div><h1>Get through the day without being reminded</h1><p>Daily Tasks holds what has to happen every morning, daytime and evening. It shows you the next thing, you do it, you get a star.</p><button class="go xl" @click="step=1">Set it up</button>
+      <template v-if="first">
+        <div class="gap"><button v-for="sample in samples" :key="sample.id" class="choice" :aria-pressed="trial?.id===sample.id" @click="trial=sample; progress=0">Try {{sample.title}}</button></div>
+        <section v-if="trial" class="gap">
+          <p>Practice only. Choose how to see the steps. List adds a timer in your routine. Change the view later in Settings.</p>
+          <div class="seg full"><button :aria-pressed="!single" @click="single=false">List</button><button :aria-pressed="single" @click="single=true">One at a time</button></div>
+          <div style="display:flex;justify-content:space-around" aria-hidden="true"><span class="ic" v-for="(task,i) in trial.tasks" :key="task.name" :style="{opacity:i < progress ? .35 : 1}" v-html="icon(task.icon)"></span></div>
+          <div ref="demo" class="gap" aria-live="polite">
+            <template v-for="(task,i) in trial.tasks" :key="task.name"><button class="choice" v-if="!single || progress===i" :disabled="i!==progress" @click="complete">
+              <span class="ic" v-html="icon(task.icon)"></span>{{i<progress?'✓ ':''}}{{task.name}}{{i===progress?' · Done':''}}
+            </button></template>
+            <b v-if="progress===3">All three done!</b>
+          </div>
+          <button class="txt" :disabled="!progress" @click="progress--">Undo</button>
+          <template v-if="progress"><p>This replaces your starter {{trial.part}} steps. Practice ticks won’t carry over.</p>
+            <button class="go" @click="adopt">Use this routine</button><button class="txt" @click="step=1">Make my own</button></template>
+        </section>
+      </template></template>
     <template v-else-if="step===1"><h1>Who’s it for?</h1><div class="people"><button v-for="p in PEOPLE" :key="p.id" :aria-pressed="D.persona[D.aud]===p.id" class="choice" @click="choose(p)"><span class="ic" v-html="icon(p.icon)"></span><span><b>{{p.name}}</b>{{p.who}}</span></button></div><label for="w-name">First name<input id="w-name" v-model="D.name" maxlength="20" autocomplete="off" placeholder="Optional"></label><button class="go xl" @click="step=2">Next</button></template>
     <template v-else-if="step===2"><h1>Pick a routine for each</h1><p>These are starting points. You can change every step later.</p><div class="seg full" role="group" aria-label="Part of the day"><button v-for="(n,p) in PARTS" :key="p" :aria-pressed="part===p" @click="part=p">{{n}}</button></div>
       <preset-cards :person="D.persona[D.aud]" :part="part" :chosen="picks[part]" @pick="r=>{picks[part]=r.name;moveOn()}"></preset-cards><button class="choice" :aria-pressed="!picks[part]" @click="picks[part]='';moveOn()">{{first?'Use the starter list':'Keep what I have'}}</button>
@@ -21,6 +40,27 @@ export default {
   </div></transition>
 </section>`,
   setup() {
+    const samples = [
+      { id: 'elementary', title: 'a school morning', part: 'morning', tasks: [
+        {name:'Brush teeth', icon:'brush', min:3}, {name:'Get dressed', icon:'shirt', min:6}, {name:'Pack school bag', icon:'bag', min:5}] },
+      { id: 'busy', title: 'an adult evening', part: 'evening', tasks: [
+        {name:'Pack tomorrow’s bag', icon:'bag', min:5}, {name:'Lay out clothes', icon:'shirt', min:3}, {name:'Brush teeth', icon:'brush', min:3}] }
+    ];
+    const trial = Vue.shallowRef(null), progress = ref(0), single = ref(false), demo = ref(null);
+    async function complete() {
+      progress.value++;
+      await Vue.nextTick();
+      const next = demo.value?.querySelector('button:enabled, b');
+      next?.focus({preventScroll:true});
+      animate(next, [{opacity:.4, transform:'translateY(5px)'}, {opacity:1, transform:'none'}], 180);
+    }
+    function adopt() {
+      const { id, part, tasks } = trial.value, who = person(id);
+      setAudience(who.aud); D.persona[D.aud] = id;
+      const end = minutesOf(who.ends[part === 'morning' ? 0 : 2]);
+      saveRoutine(part, {goal:plan.value.goals[part], start:end-tasks.reduce((n,t)=>n+t.min,0), end, list:tasks.map(t=>({...guess(t.name),...t}))});
+      setView(single.value?'one':'clock'); D.seen = true; setPart(part,true); S.tab = 'today';
+    }
     const step = ref(0), problem = ref(''), part = ref('morning'), first = !D.seen, picks = Vue.reactive({ morning: '', day: '', evening: '' });
     // What was there before setup began, so going back and choosing again never builds on a half-finished answer.
     const original = JSON.stringify(D.plans);
@@ -28,7 +68,7 @@ export default {
     suggest();
     const top = () => Vue.nextTick(() => document.querySelector('main')?.scrollTo(0, 0));
     Vue.watch(step, top);
-    return { step, problem, part, picks, first, PEOPLE,
+    return { samples, trial, progress, single, complete, adopt, demo, step, problem, part, picks, first, PEOPLE,
       choose(p) { setAudience(p.aud); D.persona[p.aud] = p.id; part.value = 'morning'; suggest(); },
       moveOn() { const o = Object.keys(PARTS), n = o[o.indexOf(part.value) + 1]; if (n) { part.value = n; top(); } },
       apply() {

@@ -16,7 +16,13 @@ Plain ES modules used by the apps in `p/`. There is no build step. Vue 3.5.13 co
 | `speech.js` | Built-in voices and speech recognition |
 | `motion.js` | Animation that respects reduced motion |
 | `files.js` | Saving a file |
+| `figures.js` | Pause button for the moving pictures in the guides |
+| `tools/diagrams/` | Draws those pictures. See below |
 | `sw-retire.js` | Removes the old offline copies of `math` and `memory` |
 | `redirect.html` | Template for merged apps |
 
 Run the logic tests with `node p/shared/tests/logic.test.mjs America/Chicago`, and repeat with other time zones.
+
+## Pictures in the guides
+
+The pictures under each app are SVG files in `p/<app>/figures/`. Do not edit them or their `<figure>` tags by hand. Change `tools/diagrams/<app>.mjs`, then run `node p/shared/tools/diagrams/build.mjs <app>`. It redraws the files and puts each one next to its paragraph. It finds the paragraph by a few of its words, so if you reword that part of a guide, update the words there too.

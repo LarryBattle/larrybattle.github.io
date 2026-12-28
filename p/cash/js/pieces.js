@@ -76,10 +76,24 @@ export const MoneyTill = {
     const root = ref(null), note = ref(''), total = computed(() => props.start + sum(props.set, props.placed)), tray = computed(() => ordered(props.set, props.on));
     const showing = computed(() => data.settings.running && !props.hideTotal);
     const tell = text => { note.value = text + (showing.value ? ` ${money(props.set, total.value)}.` : ''); };
-    function add(id) { if (props.locked) return; if (props.placed.length >= MAX_PLACED) return say(`The counter is full. ${MAX_PLACED} is the most it holds.`); props.placed.push(id); emit('change'); tell(`${piece(props.set, id).name} added.`); nextTick(() => animate(root.value?.querySelector('.loose li:last-child'), [{ transform: 'translateY(26px) scale(1.12)' }, { transform: 'none' }], 200)); }
-    async function remove(i) { if (props.locked) return; const [id] = props.placed.splice(i, 1); emit('change'); tell(`${piece(props.set, id).name} taken back.`); const had = document.activeElement?.closest?.('.pile') || document.activeElement === document.body; await nextTick(); if (had) { const all = root.value?.querySelectorAll('.take') ?? []; (all[Math.min(i, all.length - 1)] ?? root.value?.querySelector('[data-id]'))?.focus({ preventScroll: true }); } }
+    function travel(id, index, back) {
+      if (reduced()) return;
+      const coin = root.value?.querySelector('[data-from="'+index+'"] .money');
+      const slot = root.value?.querySelector('[data-id="'+id+'"] .money');
+      if (!coin || !slot) return;
+      const a = coin.getBoundingClientRect(), b = slot.getBoundingClientRect();
+      const frames = [{ transform: 'translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px)' }, { transform: 'none' }];
+      if (!back) return animate(coin, frames, 230);
+      const copy = coin.cloneNode(true);
+      copy.classList.add('ghost');
+      Object.assign(copy.style, { left: a.left+'px', top: a.top+'px', width: a.width+'px' });
+      document.body.append(copy);
+      animate(copy, frames.reverse(), 230).finally(() => copy.remove());
+    }
+    function add(id, dragged = false) { if (props.locked) return; if (props.placed.length >= MAX_PLACED) return say(`The counter is full. ${MAX_PLACED} is the most it holds.`); props.placed.push(id); emit('change'); tell(`${piece(props.set, id).name} added.`); const i = props.placed.length - 1; if (!dragged) nextTick(() => travel(id, i, false)); }
+    async function remove(i, dragged = false) { if (props.locked) return; if (!dragged) travel(props.placed[i], i, true); const [id] = props.placed.splice(i, 1); emit('change'); tell(`${piece(props.set, id).name} taken back.`); const had = document.activeElement?.closest?.('.pile') || document.activeElement === document.body; await nextTick(); if (had) { const all = root.value?.querySelectorAll('.take') ?? []; (all[Math.min(i, all.length - 1)] ?? root.value?.querySelector('[data-id]'))?.focus({ preventScroll: true }); } }
     function clear() { const was = [...props.placed]; props.placed.splice(0); emit('change'); tell('All taken back.'); say('All taken back.', () => { if (!props.placed.length && !props.locked) { props.placed.push(...was); emit('change'); } }); nextTick(() => root.value?.querySelector('[data-id]')?.focus({ preventScroll: true })); }
-    const drag = useDrag(root, (el, on) => { if (el.dataset.id && on) add(el.dataset.id); else if (el.dataset.from && !on) remove(+el.dataset.from); });
+    const drag = useDrag(root, (el, on) => { if (el.dataset.id && on) add(el.dataset.id, true); else if (el.dataset.from && !on) remove(+el.dataset.from, true); });
     const count = id => props.placed.filter(x => x === id).length;
     return { root, note, total, tray, showing, add, remove, clear, drag, count, money, piece, data, low };
   },

@@ -14,8 +14,47 @@ const go = hash => { location.hash = hash; };
 const when = (d, t) => { const n = diffDays(t, d); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : fmt(d, { weekday: 'long', month: 'short', day: 'numeric' }); };
 const nextDue = () => { const list = Object.values(data.cards).map(c => c.due).filter(d => d > clock.today).sort(); return list[0] ?? ''; };
 
+const WeatherPractice = {
+  components: { Listen },
+  setup() {
+    const reverse = ref(false), count = ref(0), clue = ref(''), ready = ref(false), pinyin = ref(false), step = ref(-1);
+    const tiles = computed(() => reverse.value ? ['昨天','比','今天','冷'] : ['今天','比','昨天','热']);
+    const sound = { 今天:'jīntiān', 昨天:'zuótiān', 比:'bǐ', 热:'rè', 冷:'lěng' };
+    function choose(day) {
+      ready.value = day === 'Today';
+      clue.value = ready.value ? 'Yes. Build the sentence one tile at a time.' : 'Compare the temperatures. Which number is larger?';
+    }
+    function place(word) {
+      const i = count.value;
+      if (word !== tiles.value[i]) {
+        clue.value = ['Start with the day the sentence describes.', '比 goes between the two days.', 'Now name the other day.', 'Finish with the temperature word.'][i];
+        return;
+      }
+      count.value++;
+      clue.value = count.value === 4 ? 'Correct! Tap each word to hear it slowly.' : '';
+    }
+    function flip() { reverse.value = !reverse.value; count.value = 0; clue.value = ''; step.value = -1; }
+    function replay(i) { step.value = i; say(tiles.value[i], true); }
+    return { reverse, tiles, count, sound, clue, pinyin, step, ready, choose, place, flip, replay };
+  },
+  template: `<details class="weather"><summary>Compare two things with 比 · Try the weather</summary>
+    <div class="lb-row"><div v-for="(day,i) in ['Yesterday','Today']" :key="day">
+      <svg width="80" height="50" viewBox="0 0 80 50" aria-hidden="true"><rect width="80" height="50" rx="10" fill="#e3f3fd"/><circle cx="48" cy="20" r="13" fill="#f6ad2f"/><path v-if="!i" d="M14 39a9 9 0 0 1 0-18 14 14 0 0 1 27 1 9 9 0 0 1 0 17Z" fill="white" stroke="#567997"/></svg>
+      <div>{{day}} · {{i?30:18}}°C</div></div></div>
+    <p>{{reverse?'Yesterday was colder than today.':'Today is hotter than yesterday.'}}</p>
+    <listen :text="tiles.join('')" big/>
+    <div v-if="!ready"><p>Which day is hotter?</p><button v-for="day in ['Yesterday','Today']" type="button" @click="choose(day)">{{day}}</button></div>
+    <template v-else>
+      <label><input type="checkbox" v-model="pinyin"> Show pinyin</label>
+      <div class="lb-row" lang="zh-CN"><button v-for="(word,i) in tiles.slice(0,count)" type="button" class="placed" :class="{speaking:step===i}" @click="replay(i)">{{word}}<small v-if="pinyin">{{sound[word]}}</small></button></div>
+      <div v-if="count<4" class="lb-row" lang="zh-CN"><button v-for="i in [2,3,0,1]" type="button" :disabled="i<count" @click="place(tiles[i])">{{tiles[i]}}<small v-if="pinyin">{{sound[tiles[i]]}}</small></button></div>
+      <div v-else class="lb-row"><button type="button" @click="flip">Reverse the comparison</button><a href="#lesson-2">Continue to the lesson</a></div>
+      <details><summary>Show the pattern</summary><p>First day + 比 + other day + adjective</p></details>
+    </template>
+    <p role="status">{{clue}}</p></details>`
+};
 export const TodayView = {
-  components: { OrderQ, Session, Scroll, Icon, Rich, Han },
+  components: { WeatherPractice, OrderQ, Session, Scroll, Icon, Rich, Han },
   setup() {
     const first = computed(() => !data.welcomed), q = computed(() => item(FIRST[data.level])), s = computed(() => data.sessions.review), active = computed(() => !!s.value && s.value.step < s.value.queue.length), ended = computed(() => !!s.value && !active.value && s.value.day === clock.today);
     const plan = computed(() => planReview(data, clock.today)), next = computed(() => nextPattern(data, clock.today)), weak = computed(() => weakPatterns(data));
@@ -23,7 +62,7 @@ export const TodayView = {
     const drill = l => { start('weak-' + l.id, planWeak(l.id)); go('weak-' + l.id); };
     return { data, first, q, active, ended, plan, next, weak, learn, drill, dueCount, begin: () => start('review', planReview(data, clock.today)), graded: ok => record(data, q.value.id, ok, clock.today), when: d => when(d, clock.today), nextDue, l1: level(1), l2: level(2), hasFresh: computed(() => plan.value.length > Math.min(12, dueCount.value)) };
   },
-  template: `<div v-if="first" class="cols"><section class="sheet main"><h2 tabindex="-1" class="vh">Build your first sentence</h2><fieldset class="switch wide2"><legend>Start with</legend><label><input type="radio" name="lv" :value="1" v-model="data.level"><span>Level 1 <small>everyday patterns</small></span></label><label><input type="radio" name="lv" :value="2" v-model="data.level"><span>Level 2 <small>finer points, idioms</small></span></label></fieldset><order-q :key="q.id" :q="q" dkey="first" next="See the pattern behind it" @graded="graded" @next="learn"/></section>
+  template: `<div v-if="first" class="cols"><section class="sheet main"><h2 tabindex="-1" class="vh">Build your first sentence</h2><fieldset class="switch wide2"><legend>Start with</legend><label><input type="radio" name="lv" :value="1" v-model="data.level"><span>Level 1 <small>everyday patterns</small></span></label><label><input type="radio" name="lv" :value="2" v-model="data.level"><span>Level 2 <small>finer points, idioms</small></span></label></fieldset><weather-practice/><order-q :key="q.id" :q="q" dkey="first" next="See the pattern behind it" @graded="graded" @next="learn"/></section>
     <aside class="side"><p class="plainp">The crane up there is Yun. Listen to the sentence, then build it. It comes back in a day or so, just before you’d forget it.</p><p class="plainp">Already know your way around? Open <a href="#level-1">Level 1</a> or <a href="#level-2">Level 2</a> and pick any pattern. Nothing is locked.</p></aside></div>
   <div v-else class="cols"><div class="main"><section v-if="active||ended" class="sheet"><session skey="review" title="Today’s review"><button v-if="plan.length&&dueCount" type="button" class="lb-main" @click="begin">Review {{dueCount}} more</button></session><p v-if="ended" class="after">{{dueCount?'':'That’s everything due today. '}}<template v-if="nextDue()">Next review: {{when(nextDue())}}.</template></p></section>
     <section v-else class="sheet"><h2 tabindex="-1">Today</h2><p class="duebig"><b>{{dueCount}}</b> <span>{{dueCount===1?'item is':'items are'}} due for review</span></p><template v-if="plan.length"><p>{{dueCount?'Words and patterns first'+(dueCount>12?', 12 at a time':'')+(hasFresh?', then one new sentence.':'.'):'Nothing is due, but there’s one new sentence ready.'}}</p><button type="button" class="lb-main wide" @click="begin">{{dueCount?'Start the review':'Try the new sentence'}}</button></template><p v-else>Finish a pattern and its words and sentences come back here from the next day.<template v-if="nextDue()"> Next review: {{when(nextDue())}}.</template></p></section></div>

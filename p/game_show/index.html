@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Bowlby+One&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Bowlby+One&display=swap"></noscript>
 <link rel="stylesheet" href="../shared/base.css">
+<script type="module" src="../shared/figures.js"></script>
 <link rel="stylesheet" href="css/app.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"WebApplication","name":"Slightly Richer","url":"https://larrybattle.me/p/game_show/","description":"A quiz game to play alone or host for teams, with checked questions and your own question packs.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Larry Battle","url":"https://larrybattle.me"}},
@@ -43,17 +44,20 @@
 </main>
 <article class="about"><div class="about-in">
 <h2>How to host a trivia night in five steps</h2>
-<ol>
+<div class="lb-show"><ol>
 <li><b>Pick the questions.</b> Use the kids, family or adult set, or a pack you wrote. Ten questions make a good first round.</li>
 <li><b>Name the teams.</b> Two to six teams can play. Mix ages, so every team has someone who knows cartoons and someone who knows capitals.</li>
 <li><b>Test the buzzers.</b> Each team gets one key on the same keyboard. With no keyboard, the host taps the first team to raise a hand.</li>
 <li><b>Open the big screen.</b> A second window hides the answers. Put it on the projector and keep the host window on your laptop.</li>
 <li><b>Look back at the misses.</b> The game ends with every question nobody got, the right answer and a short reason. You can print it.</li>
 </ol>
+<figure class="lb-fig lb-side" data-moves><img src="figures/host-in-five-steps.svg" width="400" height="225" loading="lazy" decoding="async" alt="Five steps: pick questions, name teams, test buzzers, open the big screen, look back at the misses."></figure></div>
 <h2>How to make a quiz game from a spreadsheet</h2>
-<p>Put one question on each row, with the columns in this order. Copy the cells, open a pack and paste. The app points out empty answers, repeated answers and repeated questions by line number before anything is added.</p>
+<div class="lb-show"><p>Put one question on each row, with the columns in this order. Copy the cells, open a pack and paste. The app points out empty answers, repeated answers and repeated questions by line number before anything is added.</p>
+<figure class="lb-fig lb-side" data-moves><img src="figures/spreadsheet-to-question.svg" width="400" height="235" loading="lazy" decoding="async" alt="One spreadsheet row turns into a question card. The first answer column is the right answer, and the card mixes the four answers."></figure></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Spreadsheet columns"><table><thead><tr><th scope="col">Question</th><th scope="col">Right answer</th><th scope="col">Wrong</th><th scope="col">Wrong</th><th scope="col">Wrong</th><th scope="col">Explanation (optional)</th></tr></thead><tbody><tr><td>Which part of a plant takes in water?</td><td>Roots</td><td>Petals</td><td>Leaves</td><td>Seeds</td><td>Roots pull water out of the soil.</td></tr></tbody></table></div>
 <h2>Trivia questions and answers to try</h2>
+<figure class="lb-fig"><img src="figures/trivia-pictures.svg" width="400" height="170" loading="lazy" decoding="async" alt="Three facts from the questions: an octopus has 3 hearts, a spider has 8 legs, and Venus is hotter than Mercury."></figure>
 <div class="scroll" tabindex="0" role="region" aria-label="Sample questions"><table><thead><tr><th scope="col">For</th><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Why</th></tr></thead><tbody>
 <tr><td>Kids</td><td>Which fruit is dried to make raisins?</td><td>Grapes</td><td>Dried plums are called prunes.</td></tr>
 <tr><td>Kids</td><td>How many legs does a spider have?</td><td>8</td><td>Insects such as ants have six.</td></tr>
@@ -66,20 +70,24 @@
 <tr><td>Adults</td><td>What word describes animals most active at dawn and dusk?</td><td>Crepuscular</td><td>It comes from the Latin word for twilight.</td></tr>
 </tbody></table></div>
 <h2>Writing good multiple-choice questions</h2>
-<ul>
+<div class="lb-show"><ul>
 <li>Ask about one thing. If a question needs "and", split it.</li>
 <li>Make the wrong answers believable. For a class, use mistakes students really make.</li>
 <li>Keep all four answers about the same length. A long, careful answer gives itself away.</li>
 <li>Avoid facts that change, such as records and officeholders, or add the year.</li>
 <li>Add a one-line explanation. That is the part people remember from a question they missed.</li>
 </ul>
+<figure class="lb-fig lb-side"><img src="figures/answers-the-same-length.svg" width="400" height="190" loading="lazy" decoding="async" alt="Two sets of four answers. In the first, one long answer gives itself away. In the second all four are about the same length."></figure></div>
 <h2>Common questions</h2>
 <h3>How is it scored?</h3>
-<p>Alone, a right answer earns 10, 20 or 30 coins depending on difficulty. A wrong one costs up to 5, and the game carries on. Each help works once: remove two answers, get a hint or swap the question. In a hosted game you decide what a wrong answer costs, and any score can be undone.</p>
+<div class="lb-show"><p>Alone, a right answer earns 10, 20 or 30 coins depending on difficulty. A wrong one costs up to 5, and the game carries on. Each help works once: remove two answers, get a hint or swap the question. In a hosted game you decide what a wrong answer costs, and any score can be undone.</p>
+<figure class="lb-fig lb-side"><img src="figures/coins-and-helps.svg" width="400" height="190" loading="lazy" decoding="async" alt="Right answers earn 10, 20 or 30 coins for easy, medium and hard questions. A wrong one costs up to 5. Three helps work once each: remove two, hint and swap."></figure></div>
 <h3>Are answers in a shared link secret?</h3>
-<p>No. They are only lightly hidden, and someone who decodes the link can read them. Links are fine for review games and friendly challenges, not for graded tests.</p>
+<div class="lb-show"><p>No. They are only lightly hidden, and someone who decodes the link can read them. Links are fine for review games and friendly challenges, not for graded tests.</p>
+<figure class="lb-fig lb-side"><img src="figures/links-are-not-secret.svg" width="400" height="150" loading="lazy" decoding="async" alt="A shared link can be decoded by someone curious, which shows the answers. Good for review games, not for graded tests."></figure></div>
 <h3>Where are my packs kept?</h3>
-<p>In your browser, on your device. There is no account. Export a backup from the Results page to move them to another device.</p>
+<div class="lb-show"><p>In your browser, on your device. There is no account. Export a backup from the Results page to move them to another device.</p>
+<figure class="lb-fig lb-side"><img src="figures/packs-stay-here.svg" width="400" height="145" loading="lazy" decoding="async" alt="Packs stay in this browser. Export a backup and open it on another device to move them."></figure></div>
 </div></article>
 <footer class="lb-noprint"><p class="lb-creator">Made by <a href="https://larrybattle.me">Larry Battle, Software Engineer</a>. For more information, or to say hello, get in touch at larrybattle.me. <a href="../../privacy.html">Privacy</a></p></footer>
 </body>

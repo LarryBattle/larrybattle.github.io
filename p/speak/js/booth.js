@@ -52,7 +52,18 @@ export const Booth = {
       drop(); Object.assign(s, { error: '', url: '', rating: false, rated: '', shaky: [], word: -1 }); const r = await record(); if (!r) return; if (r.error) { s.error = r.error; return; }
       blob = r.blob; s.url = URL.createObjectURL(blob); s.rating = true;
     }
-    const both = async () => { if (await say(item.value.text, voiceOptions()) !== 'stopped') await play(s.url); };
+    const comparing = ref('');
+    const both = async () => {
+      if (comparing.value) return;
+      const clip = s.url;
+      comparing.value = 'voice';
+      try {
+        if (await say(item.value.text, voiceOptions()) !== 'done' || clip !== s.url) return;
+        comparing.value = 'me';
+        await play(clip);
+      } finally { comparing.value = ''; }
+    };
+    const missedIndex = computed(() => s.result?.words?.findIndex(w => !w.ok) ?? -1);
     const keep = () => saveFile(`${bare(item.value.text).replace(/[\\/:*?"<>|.]+/g, '').slice(0, 40) || 'recording'}.${/mp4/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm'}`, blob, blob.type);
     async function startShadow() {
       Object.assign(s, { error: '', rating: false, rated: '', shaky: [], round: 0 }); const r = await loop(item.value.text, { ...voiceOptions(data.shadowRate), onWord }, ROUNDS, i => { s.round = i; s.word = -1; });
@@ -91,7 +102,7 @@ export const Booth = {
     const state = (i) => { const w = s.result?.words[i]; return w ? (w.ok ? 'ok' : 'miss') : ''; };
     const mood = computed(() => s.rated === 'good' ? 'glad' : 'rest');
     const setMode = m => { data.mode = m; };
-    return { s, item, studio, data, lang, tag, language, mode, voiceList, onDevice, maker, asking, main, busy, label, verdict, last, mood, state, hear, hearWord, press, allow, without, misheard, play, both, keep, rate, next, go, setMode, say, voiceOptions, bare, canListen: canListen(), canRecord: canRecord(), SLOW,
+    return { comparing, missedIndex, s, item, studio, data, lang, tag, language, mode, voiceList, onDevice, maker, asking, main, busy, label, verdict, last, mood, state, hear, hearWord, press, allow, without, misheard, play, both, keep, rate, next, go, setMode, say, voiceOptions, bare, canListen: canListen(), canRecord: canRecord(), SLOW,
       dotName: id => ({ ok: 'said well', shaky: 'shaky', skip: 'skipped' })[props.done[id]] ?? 'not done yet' };
   },
   template: `<div class="booth">
@@ -100,6 +111,10 @@ export const Booth = {
     <header class="cue-head"><div><h2 id="cue-h" tabindex="-1">{{title}}</h2><p v-if="sub">{{sub}}</p></div><p class="count">{{at+1}} of {{items.length}}</p></header>
     <ol v-if="items.length<=10" class="dial" :class="{many:items.length>6}" aria-label="Phrases in this set"><li v-for="(p,i) in items" :key="p.id"><button type="button" :class="done[p.id]" :aria-current="i===at?'step':null" :aria-label="'Phrase '+(i+1)+', '+dotName(p.id)" @click="go(i)"><i aria-hidden="true"></i><svg v-if="done[p.id]==='ok'" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.500l3.500 3.500L13 4.500"/></svg><svg v-else-if="done[p.id]==='shaky'" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 9q2-5 4 0t4 0 4-1"/></svg><span v-else aria-hidden="true">{{i+1}}</span></button></li></ol>
 
+    <fieldset class="modes"><legend>Way to practice</legend>
+      <label v-if="canListen"><input type="radio" name="mode" :checked="mode==='check'" @change="setMode('check')"><span>Check my words<small>See what was heard</small></span></label>
+      <label><input type="radio" name="mode" :checked="mode==='ear'" @change="setMode('ear')"><span>By ear<small>{{canRecord?'Record and compare':'Listen and repeat'}}</small></span></label>
+      <label><input type="radio" name="mode" :checked="mode==='shadow'" @change="setMode('shadow')"><span>Shadow<small>Speak along, mic off</small></span></label></fieldset>
     <div class="phrase-box">
       <p class="mean">{{item.mean||'Say this aloud'}}</p>
       <p class="lb-sr" :lang="tag">{{item.text}}</p>
@@ -124,13 +139,11 @@ export const Booth = {
 
     <p class="verdict" :class="s.error?'bad':s.result?.pass||s.rated==='good'?'good':''" role="status">{{verdict}}</p>
     <p v-if="s.result&&!s.result.own&&!s.result.pass" class="heard">Heard: <b :lang="tag">{{s.result.said}}</b></p>
-    <div v-if="s.url" class="compare" role="group" aria-label="Compare"><button type="button" :disabled="busy||!voiceList?.length" @click="say(item.text,voiceOptions())">Voice</button><button type="button" :disabled="busy" @click="play(s.url)">Me</button><button type="button" :disabled="busy||!voiceList?.length" @click="both">Both in a row</button><button type="button" class="link" @click="keep">Download my recording</button></div>
+    <p v-if="missedIndex >= 0 && !s.result.own" class="hint">Recognition can miss clear speech.
+      <button type="button" class="link" :disabled="busy || !voiceList?.length" @click="hearWord(item.tokens[missedIndex],missedIndex)">Hear “{{item.tokens[missedIndex].text}}” slowly</button>, then try the full phrase again.</p>
+    <div v-if="s.url" class="compare" :data-playing="comparing" role="group" aria-label="Compare"><button type="button" :disabled="busy||!voiceList?.length" @click="say(item.text,voiceOptions())">Voice</button><button type="button" :disabled="busy" @click="play(s.url)">Me</button><button type="button" :disabled="busy||!voiceList?.length" @click="both">Both in a row</button><button type="button" class="link" @click="keep">Download my recording</button></div>
     <div v-if="s.rating" class="rate"><fieldset v-if="item.tokens.length>1"><legend>Which words felt shaky? Leave them all empty if none did.</legend><label v-for="(t,i) in item.tokens" :key="i"><input type="checkbox" :value="i" v-model="s.shaky"><span :lang="tag">{{bare(t.text)||t.text}}</span></label></fieldset><p v-else>How did it go?</p><div class="lb-row"><button type="button" @click="rate(true)" :disabled="!!s.shaky.length">Sounded good</button><button type="button" @click="rate(false)">Still shaky</button></div></div>
     <div class="lb-row step"><button v-if="s.error&&mode==='check'" type="button" @click="setMode('ear')">Practice by ear instead</button><button v-if="s.result&&s.result.missed&&!s.result.own" type="button" @click="misheard">I said it right</button><button type="button" :class="{'lb-main':s.rated==='good'}" class="next" @click="next">{{last?'Finish':s.rated?'Next phrase':'Skip'}}</button></div>
-    <fieldset class="modes"><legend>Way to practice</legend>
-      <label v-if="canListen"><input type="radio" name="mode" :checked="mode==='check'" @change="setMode('check')"><span>Check my words</span></label>
-      <label><input type="radio" name="mode" :checked="mode==='ear'" @change="setMode('ear')"><span>By ear</span></label>
-      <label><input type="radio" name="mode" :checked="mode==='shadow'" @change="setMode('shadow')"><span>Shadow</span></label></fieldset>
     <p class="keys">Space bar: {{mode==='shadow'?'start or stop':'microphone'}}. Arrow keys: other phrases.</p>
   </section>
   <modal-box v-model:open="asking" title="Before the microphone goes on"><p>To check your words, your browser may send the sound of your voice to {{maker?maker+'’s':'its maker’s'}} speech service. That company turns it into text under its own privacy policy. This page only gets the text and never stores your voice.</p><p>You can also practice without it. You record yourself and compare by ear, and your voice stays on this device.</p><div class="lb-row"><button type="button" class="lb-main" @click="allow">Check my words</button><button type="button" @click="without">Practice by ear</button></div><p class="lb-small">You can change this later in Settings.</p></modal-box>

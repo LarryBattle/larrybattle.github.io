@@ -27,6 +27,14 @@ input:not([type=checkbox],[type=radio],[type=file]),textarea,select { width:100%
 .lb-bad { margin-top:8px } details summary { min-height:44px; display:flex; align-items:center; gap:10px; font-weight:700 } details summary::before { content:'+'; font:400 1.2rem var(--show); width:1em; flex:none; text-align:center } details[open]>summary::before { content:'−' } summary::-webkit-details-marker { display:none }
 .lb-dialog { border:4px solid var(--ink); box-shadow:none }
 /* home */
+.rehearsal { margin:1rem 0; padding:1rem; background:#fff6d6; color:#261937; border-radius:12px }
+.rehearsal summary { cursor:pointer; font-weight:bold }
+@media (prefers-reduced-motion:no-preference) {
+  .plate[data-on] { animation:buzz-ring .25s ease-out }
+  .points-enter-active { animation:score-up .28s ease-out }
+  @keyframes buzz-ring { from { outline-offset:-20px;outline-width:1px } }
+  @keyframes score-up { 45% { transform:translateY(-3px) scale(1.18) } }
+}
 .home { display:grid; gap:0 34px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch } .doors { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-right:7px }
 .hero { display:flex; flex-direction:column; justify-content:flex-end; position:relative; isolation:isolate; margin-bottom:26px } .hero::before { content:''; position:absolute; inset:12% 0 0; z-index:-1; background:radial-gradient(circle,#e07a00 34%,transparent 37%) 0 0/20px 20px; -webkit-mask:radial-gradient(closest-side,#000 40%,transparent); mask:radial-gradient(closest-side,#000 40%,transparent) }
 .speech { position:relative; background:#fff; border:4px solid var(--ink); padding:18px 22px } .speech::after { content:''; position:absolute; left:56%; bottom:-28px; width:34px; height:28px; background:var(--ink); clip-path:polygon(0 0,100% 0,20% 100%) } .speech::before { content:''; position:absolute; z-index:1; left:calc(56% + 5px); bottom:-19px; width:23px; height:23px; background:#fff; clip-path:polygon(0 0,100% 0,20% 100%) } .speech p { margin:0 }

@@ -2,8 +2,8 @@
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from '../../../shared/vue.js';
 import { d, voice, tell, quiet, spoken, masked, lookUp, tricky, go, list, planOf, today } from '../state.js';
 import { word, answer, writeAgain, next, useMethod, usePen, markInk, missedIds, start } from '../run.js';
-import { tipFor, soundsLike } from '../words.js';
-import { straight } from '../check.js';
+import { tipFor, vowelWords, soundsLike } from '../words.js';
+import { straight, mark } from '../check.js';
 import { when } from '../plan.js';
 import { burst } from '../../../shared/motion.js';
 import { Letters, Pad } from './bits.js';
@@ -44,7 +44,10 @@ export const PracticeView = {
     watch(() => voice.state, s => { if (s === 'no' && r.value?.method === 'hear') { useMethod('look'); arrive(); } });
     const done = computed(() => { if (r.value?.phase !== 'done') return null; const ids = Object.keys(r.value.results), miss = missedIds(r.value).map(id => ({ ...lookUp(id, r.value.listId), spots: r.value.kind === 'test' ? r.value.answers.find(a => a.id === id)?.missed ?? [] : tricky(id), a: r.value.answers.find(a => a.id === id) })); return { total: ids.length, right: ids.length - miss.length, miss, pages: r.value.pages.map(id => lookUp(id, r.value.listId)) }; });
     const upNext = computed(() => { const p = r.value?.listId && r.value.listId === list.value?.id ? planOf(list.value) : null, n = p?.days.find(x => !x.done); return n ? `${when(n.date, today.value)}: ${n.kind === 'test' ? 'test day' : n.kind === 'rehearse' ? 'a practice test' : n.fresh.length ? `${n.fresh.length} new word${n.fresh.length === 1 ? '' : 's'}` : 'go over the words'}.` : ''; });
-    return { d, r, x, box, hearBtn, root, hear, cover, again, check, skip, marked, onward, retry, swap, usePen, inking, empty, voice, masked, tricky, tipFor, straight, go, done, upNext, start, alike, move,
+    const silent = new Set([...'aeiou'].flatMap(v => vowelWords(v, 'long')).filter(w => /[aeiou][^aeiou]e$/.test(w)));
+    const pattern = computed(() => (done.value?.miss ?? []).filter(m => silent.has(m.w.toLowerCase())).map(m => m.w));
+    const missing = (typed, word) => typed ? mark(typed, word).steps.filter(s => s.type === 'missing').map(s => s.index) : [];
+    return { pattern, missing, d, r, x, box, hearBtn, root, hear, cover, again, check, skip, marked, onward, retry, swap, usePen, inking, empty, voice, masked, tricky, tipFor, straight, go, done, upNext, start, alike, move,
       isTest: computed(() => r.value?.kind === 'test'), markWord: computed(() => r.value?.phase === 'mark' ? lookUp(r.value.answers[r.value.marking].id, r.value.listId) : null), markDone: m => { markInk(m); arrive(); },
       missedAgain: () => { const ids = missedIds(r.value), l = d.lists.find(l => l.id === r.value.listId); start(l ? 'practice' : 'review', l ?? null, ids).then(arrive); }, quit: () => { quiet(); go('today'); } };
   },
@@ -72,7 +75,7 @@ export const PracticeView = {
 <div v-else-if="r.phase==='shown'" class="result" :class="r.last.right?'yes':'no'">
 <h2>{{r.last.right?'Correct':'Not quite'}}</h2>
 <p v-if="!r.last.right&&r.last.typed.length" class="wrote"><span>You wrote</span> <span class="lb-sr">{{r.last.typed.map(t=>t.ch).join('')}}</span><span aria-hidden="true"><i v-for="(t,i) in r.last.typed" :key="i" :class="{x:!t.ok}">{{t.ch}}</i></span></p>
-<p class="shown"><letters :word="x.w" :missed="r.last.missed" :rise="r.last.right" note="Missed"></letters><svg v-if="r.last.right" class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+<p class="shown"><letters :word="x.w" :insertions="missing(r.typed,x.w)" :missed="r.last.missed" :rise="r.last.right" note="Missed"></letters><svg v-if="r.last.right" class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
 <div role="status"><p v-if="r.last.why" class="why">{{r.last.why}}</p><p v-if="r.last.note" class="why">{{r.last.note}}</p><p v-if="r.pages.includes(x.id)&&r.last.right&&!r.retry" class="why">New page for your spellbook!</p></div>
 <p v-if="tipFor(x.w)" class="tip">{{tipFor(x.w)}}</p><p v-if="x.s" class="sent">{{x.s}}</p>
 <div class="lb-row center"><button v-if="!r.last.right" type="button" class="lb-main big" data-next @click="retry">Write it again</button><button type="button" :class="r.last.right?'lb-main big':''" :data-next="r.last.right?'':null" @click="onward">{{r.at+1<r.q.length?'Next word':'Finish'}}</button></div>
@@ -82,7 +85,8 @@ export const PracticeView = {
 
 <div v-else-if="done" class="finish"><orla :mood="done.miss.length?'hello':'cheer'"></orla><div><h2 tabindex="-1">{{isTest?done.right+' of '+done.total+' correct':done.miss.length?done.right+' of '+done.total+' right first time':'All '+done.total+' right first time'}}</h2>
 <p v-if="done.pages.length">New in your spellbook: {{done.pages.map(p=>p.w).join(', ')}}.</p><p v-if="upNext"><b>Next:</b> {{upNext}}</p>
-<template v-if="done.miss.length"><h3>Words to go over</h3><ul class="misslist"><li v-for="m in done.miss" :key="m.id"><letters :word="m.w" :missed="m.spots" note="Missed"></letters><span v-if="isTest&&m.a?.typed">You wrote “{{m.a.typed}}”. {{m.a.why}}</span><span v-else-if="isTest&&m.a&&!m.a.hasInk">No answer.</span><span v-if="tipFor(m.w)">Tip: {{tipFor(m.w)}}</span></li></ul></template>
+<template v-if="done.miss.length"><h3>Words to go over</h3><ul class="misslist"><li v-for="m in done.miss" :key="m.id"><letters :word="m.w" :insertions="isTest?missing(m.a?.typed,m.w):[]" :missed="m.spots" note="Missed"></letters><span v-if="isTest&&m.a?.typed">You wrote “{{m.a.typed}}”. {{m.a.why}}</span><span v-else-if="isTest&&m.a&&!m.a.hasInk">No answer.</span><span v-if="tipFor(m.w)">Tip: {{tipFor(m.w)}}</span></li></ul></template>
+<p v-if="pattern.length>1" class="note">{{pattern.length}} words end in a silent e — {{pattern.join(', ')}}.</p>
 <div class="lb-row"><button v-if="done.miss.length" type="button" class="lb-main" @click="missedAgain">Practice the ones I missed</button><button type="button" :class="{'lb-main':!done.miss.length}" @click="go('today')">Back to today</button><button type="button" @click="go('book')">Open my spellbook</button></div></div></div>
 </section></div>`,
 };

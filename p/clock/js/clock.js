@@ -7,7 +7,7 @@ const TICKS = Array.from({ length: 60 }, (_, i) => ({ i, big: i % 5 === 0, a: at
 const NUMBERS = Array.from({ length: 12 }, (_, i) => ({ n: i + 1, p: at((i + 1) * 30, 79) }));
 const FIVES = Array.from({ length: 12 }, (_, i) => ({ n: (i + 1) * 5, p: at((i + 1) * 30, 116) }));
 export const ClockFace = {
-  props: { t: { type: Number, default: 0 }, live: Boolean, grain: { type: Number, default: 5 }, labels: Boolean, colors: { type: Boolean, default: true }, names: Boolean, halves: Boolean, blank: Boolean, still: Boolean, hidden: Boolean },
+  props: { t: { type: Number, default: 0 }, live: Boolean, grain: { type: Number, default: 5 }, labels: Boolean, colors: { type: Boolean, default: true }, names: Boolean, halves: Boolean, blank: Boolean, still: Boolean, hidden: Boolean, trace: Boolean },
   emits: ['update:t'],
   setup(props, { emit }) {
     const svg = ref(null), shown = ref(props.t), held = ref(''); let frame = 0, last = props.t;
@@ -47,7 +47,7 @@ export const ClockFace = {
       const tag = (deg, r, s, half, clear) => { const [x, y] = at(deg, r), [ox, oy] = at(deg + 90 * s, 1), far = clear + Math.abs(ox) * half + Math.abs(oy) * 8; return [x + ox * far, y + oy * far]; };
       return { hour: tag(hour, 28, -side, 17, 7), minute: tag(minute, 50, side, 21, 5) };
     });
-    return { svg, a, TICKS, NUMBERS, FIVES, hold, down, move, up, key, tags, held, text: computed(() => digital(props.t)), told: computed(() => describe(props.t)), m: computed(() => minuteOf(props.t)), h: computed(() => hourOf(props.t)) };
+    return { svg, shown, a, TICKS, NUMBERS, FIVES, hold, down, move, up, key, tags, held, text: computed(() => digital(props.t)), told: computed(() => describe(props.t)), m: computed(() => minuteOf(props.t)), h: computed(() => hourOf(props.t)) };
   },
   template: `<svg ref="svg" class="clock" :class="{live, plain:!colors, held}" viewBox="-130 -130 260 260" :role="hidden?null:live?'group':'img'" :aria-hidden="hidden||null" :aria-label="hidden?null:live?'Clock with hands you can move':blank?'Clock face with no hands':told">
   <circle r="129" class="c-edge"/><circle r="126" class="c-rim"/><circle r="107.5" class="c-lip"/><circle r="106" class="c-face"/>
@@ -56,6 +56,7 @@ export const ClockFace = {
   <text v-for="k in NUMBERS" :key="k.n" :x="k.p[0]" :y="k.p[1]" class="c-num">{{k.n}}</text>
   <template v-if="labels"><text v-for="k in FIVES" :key="k.n" :x="k.p[0]" :y="k.p[1]" class="c-five">{{k.n}}</text></template>
   <template v-else><circle v-for="k in FIVES" :key="k.n" :cx="k.p[0]" :cy="k.p[1]" r="2.6" class="c-stud"/></template>
+  <path v-if="trace" d="M-55.43 32A64 64 0 0 1-61.82 16.56" fill="none" stroke="#b8321f" stroke-width="5" stroke-linecap="round" pathLength="30" :stroke-dasharray="(shown-480)+' 30'"/>
   <template v-if="!blank">
   <g class="c-hand minute" :transform="'rotate('+a.minute+')'" :tabindex="live?0:null" :role="live?'slider':null" :aria-label="live?'Minute hand':null" :aria-valuemin="live?0:null" :aria-valuemax="live?59:null" :aria-valuenow="live?m:null" :aria-valuetext="live?text:null" @keydown="live&&key('minute',$event)" @touchstart="hold" @pointerdown="down('minute',$event)" @pointermove="move" @pointerup="up" @pointercancel="up" @lostpointercapture="up">
     <path class="c-shape" d="M-3 20L-2.6-84L0-96L2.6-84L3 20Z"/><circle v-if="live" class="c-grip" cy="-56" r="7"/><line v-if="live" class="c-hit" y1="-8" y2="-110"/></g>

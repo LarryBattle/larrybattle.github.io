@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@500;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="../shared/base.css">
+<script type="module" src="../shared/figures.js"></script>
 <link rel="stylesheet" href="css/bakery.css">
 <script type="module" src="js/app.js"></script>
 <script type="application/ld+json">
@@ -44,23 +45,28 @@
 </header>
 <main id="main" tabindex="-1">
   <div id="app">
-    <div class="loading"><p><b>First order: cut 3/4 of a chocolate bar.</b></p><p>Cut it into 4 equal pieces and take 3. Opening the bakery…</p></div>
+    <div class="loading"><p><b>First order: take 3/4 of a chocolate bar.</b></p><p>Take 3 of the 4 equal pieces. Opening the bakery…</p></div>
   </div>
   <noscript><p class="strip bad">The bakery needs JavaScript to move pieces around. The guide below works without it.</p></noscript>
   <article class="guide">
     <h2>What a fraction means</h2>
     <p>A fraction has two numbers with two jobs. The <strong>bottom number</strong> (the denominator) says how many equal pieces make one whole. The <strong>top number</strong> (the numerator) says how many of those pieces you have. So 3/4 of a chocolate bar means: cut the bar into 4 equal pieces and take 3.</p>
+<figure class="lb-fig" data-moves><img src="figures/parts-of-a-whole.svg" width="400" height="160" loading="lazy" decoding="async" alt="A bar cut into 4 equal pieces with 3 colored in. In 3/4 the top number, 3, is the pieces you have and the bottom number, 4, is the pieces in the whole."></figure>
     <p>A bigger bottom number means more cuts, so each piece is smaller. That is why 1/8 is less than 1/3, even though 8 is more than 3.</p>
+<figure class="lb-fig"><img src="figures/more-cuts-smaller-pieces.svg" width="400" height="145" loading="lazy" decoding="async" alt="Two bars of the same length. One third of the first is much longer than one eighth of the second."></figure>
     <h2>What are equivalent fractions?</h2>
     <p>They are fractions that look different but are the same amount, such as 1/2 and 2/4. Cut every piece in two and you have twice as many pieces, each half the size. The amount has not changed. To find an equal fraction, multiply or divide the top and the bottom by the same number.</p>
+<figure class="lb-fig" data-moves><img src="figures/equivalent-fractions.svg" width="400" height="200" loading="lazy" decoding="async" alt="The same half of a bar shown three times. Cutting every piece in two turns 1/2 into 2/4 and then 4/8. The colored amount never changes."></figure>
     <div class="scroll" tabindex="0" role="region" aria-label="Table of equal fractions"><table>
       <thead><tr><th scope="col">Fraction</th><th scope="col">Cut in 2</th><th scope="col">Cut in 3</th><th scope="col">Cut in 4</th></tr></thead>
       <tbody><tr><th scope="row">1/2</th><td>2/4</td><td>3/6</td><td>4/8</td></tr><tr><th scope="row">1/3</th><td>2/6</td><td>3/9</td><td>4/12</td></tr><tr><th scope="row">2/3</th><td>4/6</td><td>6/9</td><td>8/12</td></tr><tr><th scope="row">3/4</th><td>6/8</td><td>9/12</td><td>12/16</td></tr></tbody>
     </table></div>
     <h2>How to simplify a fraction</h2>
     <p>Divide the top and the bottom by the same number, and keep going until nothing but 1 divides both. For 12/18, divide both by 2 to get 6/9, then both by 3 to get 2/3. Dividing by 6 at the start gets there in one step, because 6 is the biggest number that goes into both. The amount never changes. The pieces are just bigger, and there are fewer of them.</p>
+<figure class="lb-fig" data-moves><img src="figures/simplify.svg" width="400" height="200" loading="lazy" decoding="async" alt="Twelve eighteenths, six ninths and two thirds cover the same length of the bar. Each has fewer, bigger pieces than the one before."></figure>
     <h2>Mixed numbers and improper fractions</h2>
     <p>Seven thirds, 7/3, is more than one whole. Three thirds fill a bar, so seven thirds fill two bars with one third left over: 2 1/3. The two are the same amount, and either is a correct answer here. So is 14/6.</p>
+<figure class="lb-fig" data-moves><img src="figures/mixed-numbers.svg" width="400" height="150" loading="lazy" decoding="async" alt="Seven thirds laid into bars of three. Two bars are full and one third is left over, so 7/3 is 2 1/3."></figure>
     <ul>
       <li><strong>7/3 to a mixed number:</strong> 7 ÷ 3 = 2 with 1 left over, so 2 1/3.</li>
       <li><strong>2 1/4 to one fraction:</strong> 2 × 4 = 8, and 8 + 1 = 9, so 9/4.</li>
@@ -68,8 +74,10 @@
     </ul>
     <h2>How to add fractions with different denominators</h2>
     <p>The denominator is the bottom number. Pieces can only be counted together when they are the same size. For 1/3 + 1/4, cut the thirds into 4 and the fourths into 3. Now every piece is a twelfth: 4/12 + 3/12 = 7/12. The bottom number stays 12, because joining pieces does not change their size. Taking away works the same way.</p>
+<figure class="lb-fig" data-moves><img src="figures/add-fractions.svg" width="400" height="225" loading="lazy" decoding="async" alt="One third and one fourth are cut into twelfths, which makes 4 twelfths and 3 twelfths. Joined together they are 7 twelfths."></figure>
     <h2>For parents and teachers</h2>
     <p>The lessons run from parts of a whole to adding and taking away. Daily orders bring back the skills that need practice, and the progress page says when a topic is finished. The fraction board is a blank workspace for a classroom screen, and “Make an order” builds a set of up to six puzzles you can send as a link. There are no accounts or ads. Progress is saved only in the browser on this device.</p>
+<figure class="lb-fig"><img src="figures/bakery-path.svg" width="400" height="145" loading="lazy" decoding="async" alt="Three steps: a lesson, daily orders that bring back what needs practice, and a progress page that says when a topic is done."></figure>
     <p>For more on arithmetic, visit <a href="../math/">Sum Dojo</a>.</p>
   </article>
 </main>

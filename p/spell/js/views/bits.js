@@ -3,9 +3,9 @@ import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from '../.
 
 /** A word with its missed letters marked by a gold block and a thick underline. */
 export const Letters = {
-  props: { word: String, missed: { type: Array, default: () => [] }, rise: Boolean, note: { type: String, default: 'Tricky' } },
+  props: { insertions: { type: Array, default: () => [] }, word: String, missed: { type: Array, default: () => [] }, rise: Boolean, note: { type: String, default: 'Tricky' } },
   setup: p => ({ chars: computed(() => [...p.word]), label: computed(() => { const c = [...p.word], m = p.missed.filter(i => c[i]); return p.word + (m.length ? `. ${p.note} letters: ${m.map(i => c[i]).join(', ')}` : ''); }) }),
-  template: `<span class="letters" :class="{rise}"><span class="lb-sr">{{label}}</span><span aria-hidden="true"><i v-for="(ch,i) in chars" :key="i" :class="{hot:missed.includes(i)}" :style="{'--i':i}">{{ch===' '?'\u00a0':ch}}</i></span></span>`,
+  template: `<span class="letters" :class="{rise}"><span class="lb-sr">{{label}}</span><span aria-hidden="true"><i v-for="(ch,i) in chars" :key="i" :class="{hot:missed.includes(i),inserted:insertions.includes(i)}" :style="{'--i':i}">{{ch===' '?'\u00a0':ch}}</i></span></span>`,
 };
 /** Strokes are lists of whole numbers on a 1000-wide page, so they survive refresh and resizing. */
 export const Pad = {

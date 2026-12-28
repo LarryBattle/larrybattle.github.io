@@ -16,7 +16,7 @@ async function place() {
   if (hash !== location.hash) return;
   if (r?.error) next.error = r.error;
   else if (r) { const p = r.payload && typeof r.payload === 'object' ? r.payload : {}, s = story(clean.str(p.id, 40)); if (s && (r.kind === 'line' || r.kind === 'story')) Object.assign(next, { view: 'read', id: s.id, shared: { line: r.kind === 'line', n: r.kind === 'line' ? clean.int(p.n, 0, s.lines.length - 1) : 0 } }); else next.error = 'This link does not match a story here. It may be damaged.'; }
-  else { const m = /^#read\/([a-z0-9]{1,40})$/.exec(hash); if (m) { if (textById(m[1])) Object.assign(next, { view: 'read', id: m[1] }); else next.error = lostText; } else if (hash === '#words' || hash === '#paste') next.view = hash.slice(1); }
+  else { const m = /^#read\/([a-z0-9]{1,40})(?:\/(\d{1,5}))?$/.exec(hash); if (m) { if (textById(m[1])) Object.assign(next, { view: 'read', id: m[1], shared: m[2] ? { n: +m[2], savedWord: true } : null }); else next.error = lostText; } else if (hash === '#words' || hash === '#paste') next.view = hash.slice(1); }
   return next;
 }
 let first = true;
@@ -33,7 +33,7 @@ const root = {
     const current = computed(() => at.view === 'read' ? textById(at.id) : null);
     // The text being read can vanish: erased data, an import, or another tab.
     watch(current, c => { if (at.view === 'read' && !c) { history.replaceState(null, '', '#home'); Object.assign(at, { view: 'home', id: '', error: lostText }); document.body.dataset.view = 'home'; } }, { flush: 'sync' });
-    const settle = () => { if (location.hash.startsWith('#s=')) history.replaceState(null, '', '#read/' + at.id); };
+    const settle = () => { if (location.hash.startsWith('#s=') || at.shared?.savedWord) history.replaceState(null, '', '#read/' + at.id); };
     return { at, ui, store, current, settle };
   },
   template: `<p v-if="!store.status.ok||store.status.message" class="banner err" role="alert">{{store.status.message}}</p>

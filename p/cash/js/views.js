@@ -9,8 +9,28 @@ import { ShareBox, DataBox, say } from '../../shared/ui.js';
 import { burst, reveal } from '../../shared/motion.js';
 
 const levelLine = n => n === 7 ? 'You have passed all six levels. Now try it in a real shop.' : `New level: ${levels(setId())[n - 1].name.toLowerCase()}.`;
+const PencilDemo = {
+  components: { MoneyTill, Thing, MoneyPiece },
+  setup() {
+    const set = setId(), on = onNow(), placed = ref([]);
+    const pair = set === 'usd' && on.includes('c25') && on.includes('c10') ? ['c25','c10'] : [on[0], on[1] ?? on[0]];
+    const price = sum(set, pair), left = computed(() => price - sum(set, placed.value));
+    const m = n => money(set, n);
+    return { set, on, pair, price, left, m, placed };
+  },
+  template: `<details class="pencil-demo"><summary>Try buying a pencil · no score</summary>
+    <div class="lb-row"><thing art="pencil"/><strong class="price">{{m(price)}}</strong>
+      <template v-if="placed.length<=2">
+        <span v-for="(id,i) in pair" :key="i" class="coin-slot" aria-hidden="true"><money-piece v-if="placed[i]" :set="set" :id="placed[i]"/></span>
+      </template>
+      <span v-else>{{placed.length}} pieces on the counter</span>
+    </div>
+    <p role="status">{{m(price-left)}} paid · {{left>0?m(left)+' left. Tap money below to pay.':left<0?m(-left)+' too much. Tap money on the counter to take it back.':'Exact payment! Take money back to try another way.'}}</p>
+    <money-till :set="set" :on="on" :placed="placed"/>
+  </details>`,
+};
 export const TodayView = {
-  components: { TaskCard, Tanpo, Customer },
+  components: { TaskCard, Tanpo, Customer, PencilDemo },
   setup() {
     openShop(); const t = computed(() => data.today[setId()]), q = computed(() => t.value.list[t.value.at]), end = ref(null);
     async function next() { data.served++; t.value.at++; if (now.levelUp) { say(levelLine(now.levelUp)); now.levelUp = 0; } if (!q.value) { await nextTick(); end.value?.focus({ preventScroll: true }); const e = end.value?.closest('section'); if (e?.getBoundingClientRect().top < 0) reveal(e, 'start'); burst(end.value, { count: 18, colors: ['#c33a2d', '#e0a52f', '#1f6f69'] }); } }
@@ -24,7 +44,8 @@ export const TodayView = {
       <ol><li v-for="(c,i) in t.list" :key="i"><span>{{what(c)}}</span><b>{{c.missed?'with help':'first try'}}</b></li></ol>
       <p>Customers now bring: <b>{{level.name.toLowerCase()}}</b> (level {{level.n}} of 6).</p>
       <p v-if="missed.length">{{missed.length===1?'One kind of sale you missed':missed.length+' kinds of sale you missed'}} will come back on another day.</p>
-      <p>New customers come tomorrow.</p><div class="lb-row"><a class="btn main" href="#practice">Practice more</a><a class="btn" href="#shop">Buy something</a></div></div></div></section>`,
+      <p>New customers come tomorrow.</p><div class="lb-row"><a class="btn main" href="#practice">Practice more</a><a class="btn" href="#shop">Buy something</a></div></div></div>
+    <pencil-demo :key="setId()"/></section>`,
 };
 
 export const PracticeView = {

@@ -28,7 +28,7 @@ export const TodayView = {
   },
   template: `<div>
 <div v-if="d.notice==='damaged'" class="note big" role="status"><b>Your old list was damaged.</b> An earlier version of this page cut imported lists into single letters. That is fixed. Paste your list again, or use ten often misspelled words. <div class="lb-row"><button type="button" @click="starter">Use the ten words</button><button v-if="list" type="button" @click="go('new')">Paste my list</button><button type="button" class="lb-quiet" @click="dismiss">Hide this</button></div></div>
-<importer v-if="!list" first><template #empty><h2>No list to hand?</h2><p>Start with one of these. You can change the words later.</p><ready-picks short></ready-picks></template></importer>
+<importer v-if="!list" first><template #empty><h2 id="sample-lists" tabindex="-1">No list to hand?</h2><p>Start with one of these. You can change the words later.</p><ready-picks short></ready-picks></template></importer>
 <div v-else class="spread">
 <section class="leaf" aria-labelledby="t-h">
 <div class="pick"><label v-if="d.lists.length>1">List<select v-model="d.active"><option v-for="l in d.lists" :value="l.id">{{l.name}}</option></select></label><p v-else class="listname">{{list.name}}</p></div>

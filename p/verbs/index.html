@@ -25,6 +25,7 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Dela+Gothic+One&display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Dela+Gothic+One&display=swap"></noscript>
 <link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="css/app.css">
+<script type="module" src="../shared/figures.js"></script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.esm-browser.prod.js">
 <link rel="modulepreload" href="js/verb-data-1.js"><link rel="modulepreload" href="js/verb-data-2.js"><link rel="modulepreload" href="js/verb-data-3.js"><link rel="modulepreload" href="js/verb-data-4.js">
 <link rel="modulepreload" href="../shared/store.js"><link rel="modulepreload" href="../shared/ui.js"><link rel="modulepreload" href="../shared/share.js">
@@ -37,7 +38,7 @@
 
 <a class="lb-skip" href="#main">Skip to the practice</a>
 <header class="top lb-noprint"><div class="wrap"><h1><a href="#practice">Tense Travelers</a></h1><p>English verbs, delivered in the right form.</p>
-<nav class="tabs" aria-label="Main"><a href="#practice">Practice</a><a href="#lookup">Look up</a><a href="#families">Families</a><a href="#sets">Sets</a><a href="#sheet">Sheet</a></nav></div></header>
+<nav class="tabs" aria-label="Main"><a href="#practice">Practice a sentence</a><a href="#lookup">Look up a verb</a><a href="#families">Families</a><a href="#sets">Sets</a><a href="#sheet">Sheet</a></nav></div></header>
 <main id="main" tabindex="-1">
 <div id="app" class="wrap lb-noprint"><div class="card first"><p class="soft">For example:</p><p class="big">Yesterday we <span class="gap"><span class="lb-sr">blank</span></span> to the lake. <span class="soft">(go)</span></p><p>Practice is loading. If it does not appear, the <a href="#table">verb table</a> below works without it.</p></div></div>
 <noscript><p class="wrap"><strong>Practice and lookup need JavaScript.</strong> The full verb table and the guide below work without it.</p></noscript>
@@ -212,21 +213,30 @@
 </section>
 <article class="wrap guide lb-noprint" aria-labelledby="guide-h">
 <h2 id="guide-h">How to choose the right verb form</h2>
-<p>Most English verb mistakes come from mixing up two forms: the <strong>past</strong> and the <strong>past participle</strong>. For regular verbs they look the same, as in <em>played</em> and <em>have played</em>. For many irregular verbs they are different.</p>
-<div class="guide-cols"><section><h3>What is an irregular verb?</h3><p>It is a verb that does not simply add <em>-ed</em> for the past. <em>Play</em> is regular: <em>play, played, played</em>. <em>Go</em> is irregular: <em>go, went, gone</em>. Some irregular verbs never change at all, such as <em>cut, cut, cut</em>. Many of the most common verbs in English are irregular, including <em>be, have, do</em> and <em>say</em>.</p></section>
-<section><h3>Past tense or past participle?</h3><p>The <strong>past tense</strong> works alone: <em>She <strong>ate</strong> lunch.</em> The <strong>past participle</strong> needs a helper. With <em>have</em> it tells what is already done: <em>She has <strong>eaten</strong>.</em> With <em>be</em> it tells what happened to something: <em>The cake was <strong>eaten</strong>.</em></p></section>
-<section><h3>“Went” or “gone”: which is correct?</h3><p>Both are, in different places. Say <strong>I went</strong> or <strong>I have gone</strong>, but never “I have went”. The past form, <em>went</em>, stands alone: <em>Yesterday I went home.</em> The past participle, <em>gone</em>, comes after <em>have, has</em> or <em>had</em>: <em>She has already gone home.</em> The same rule decides <em>saw</em> or <em>seen</em>, <em>did</em> or <em>done</em>, and <em>ran</em> or <em>run</em>.</p></section>
-<section><h3>“Sank” or “sunk”?</h3><p><em>The boat <strong>sank</strong> last night</em>, but <em>the boat <strong>has sunk</strong></em>. The same goes for <em>sang</em> and <em>sung</em>, <em>rang</em> and <em>rung</em>, and <em>drank</em> and <em>drunk</em>. Some American dictionaries also allow <em>sunk</em> as the past. <em>Sank</em> is safe everywhere.</p></section>
-<section><h3>“Lie” or “lay”?</h3><p>You <strong>lie</strong> down. You <strong>lay</strong> something down. The trouble is that the past of <em>lie</em> is <em>lay</em>: <em>Yesterday I lay on the sofa.</em> The past of <em>lay</em> is <em>laid</em>: <em>Yesterday I laid the book on the desk.</em></p></section>
-<section><h3>“Learned” or “learnt”?</h3><p>Both are correct. American English uses <em>learned</em>, and British English uses both. <em>Burned</em> and <em>burnt</em>, <em>dreamed</em> and <em>dreamt</em>, and <em>gotten</em> and <em>got</em> also differ by place. Practice here accepts both forms.</p></section></div>
+<div class="lb-show"><p>Most English verb mistakes come from mixing up two forms: the <strong>past</strong> and the <strong>past participle</strong>. For regular verbs they look the same, as in <em>played</em> and <em>have played</em>. For many irregular verbs they are different.</p>
+<figure class="lb-fig lb-side"><img src="figures/past-and-participle.svg" width="400" height="165" loading="lazy" decoding="async" alt="For play, both forms are played. For go, the past is went and the participle after have is gone."></figure></div>
+<div class="guide-cols"><section><h3>What is an irregular verb?</h3><p>It is a verb that does not simply add <em>-ed</em> for the past. <em>Play</em> is regular: <em>play, played, played</em>. <em>Go</em> is irregular: <em>go, went, gone</em>. Some irregular verbs never change at all, such as <em>cut, cut, cut</em>. Many of the most common verbs in English are irregular, including <em>be, have, do</em> and <em>say</em>.</p>
+<figure class="lb-fig"><img src="figures/regular-or-irregular.svg" width="400" height="170" loading="lazy" decoding="async" alt="Play adds -ed: play, played, played. Go changes each time: go, went, gone. Cut never changes: cut, cut, cut."></figure></section>
+<section><h3>Past tense or past participle?</h3><p>The <strong>past tense</strong> works alone: <em>She <strong>ate</strong> lunch.</em> The <strong>past participle</strong> needs a helper. With <em>have</em> it tells what is already done: <em>She has <strong>eaten</strong>.</em> With <em>be</em> it tells what happened to something: <em>The cake was <strong>eaten</strong>.</em></p>
+<figure class="lb-fig" data-moves><img src="figures/past-alone-participle-helped.svg" width="400" height="165" loading="lazy" decoding="async" alt="Ate stands alone: she ate. Eaten needs a helper in front: has eaten or was eaten."></figure></section>
+<section><h3>“Went” or “gone”: which is correct?</h3><p>Both are, in different places. Say <strong>I went</strong> or <strong>I have gone</strong>, but never “I have went”. The past form, <em>went</em>, stands alone: <em>Yesterday I went home.</em> The past participle, <em>gone</em>, comes after <em>have, has</em> or <em>had</em>: <em>She has already gone home.</em> The same rule decides <em>saw</em> or <em>seen</em>, <em>did</em> or <em>done</em>, and <em>ran</em> or <em>run</em>.</p>
+<figure class="lb-fig"><img src="figures/went-or-gone.svg" width="400" height="165" loading="lazy" decoding="async" alt="I went and I have gone are right. I have went is wrong."></figure></section>
+<section><h3>“Sank” or “sunk”?</h3><p><em>The boat <strong>sank</strong> last night</em>, but <em>the boat <strong>has sunk</strong></em>. The same goes for <em>sang</em> and <em>sung</em>, <em>rang</em> and <em>rung</em>, and <em>drank</em> and <em>drunk</em>. Some American dictionaries also allow <em>sunk</em> as the past. <em>Sank</em> is safe everywhere.</p>
+<figure class="lb-fig" data-moves><img src="figures/sank-and-sunk.svg" width="400" height="190" loading="lazy" decoding="async" alt="A boat slides under the water: it sank. Then only its mast shows above the water: it has sunk."></figure></section>
+<section><h3>“Lie” or “lay”?</h3><p>You <strong>lie</strong> down. You <strong>lay</strong> something down. The trouble is that the past of <em>lie</em> is <em>lay</em>: <em>Yesterday I lay on the sofa.</em> The past of <em>lay</em> is <em>laid</em>: <em>Yesterday I laid the book on the desk.</em></p>
+<figure class="lb-fig"><img src="figures/lie-or-lay.svg" width="400" height="200" loading="lazy" decoding="async" alt="A person lies on a sofa by themselves. A hand lays a book on a desk. Lie, lay, lain is something you do. Lay, laid, laid is done to an object."></figure></section>
+<section><h3>“Learned” or “learnt”?</h3><p>Both are correct. American English uses <em>learned</em>, and British English uses both. <em>Burned</em> and <em>burnt</em>, <em>dreamed</em> and <em>dreamt</em>, and <em>gotten</em> and <em>got</em> also differ by place. Practice here accepts both forms.</p>
+<figure class="lb-fig"><img src="figures/learned-or-learnt.svg" width="400" height="165" loading="lazy" decoding="async" alt="An American speaker says learned. A British speaker says learnt or learned. Both are correct."></figure></section></div>
 <h3>Words that tell you the tense</h3>
+<figure class="lb-fig" data-moves><img src="figures/tense-timeline.svg" width="400" height="205" loading="lazy" decoding="async" alt="A time line. Yesterday points to the past: sank. Since and already link the past to now: have ridden. Right now: is coming. Will points to the future: will write."></figure>
 <table class="plain"><thead><tr><th scope="col">You see</th><th scope="col">Use</th><th scope="col">Example</th></tr></thead><tbody>
 <tr><th scope="row">yesterday, last week, two days ago, in 1912</th><td>past</td><td>The Titanic sank in 1912.</td></tr>
 <tr><th scope="row">have or has, with since, already, yet or ever</th><td>past participle</td><td>Have you ever ridden a camel?</td></tr>
 <tr><th scope="row">am, is or are, with right now or Look!</th><td>-ing form</td><td>Look! The bus is coming.</td></tr>
 <tr><th scope="row">these days, or doesn’t she? at the end</th><td>base or -s form</td><td>She speaks four languages, doesn’t she?</td></tr>
 <tr><th scope="row">will</th><td>base form</td><td>I will write to you tomorrow.</td></tr></tbody></table>
-<h3>Irregular verb patterns</h3><p>Learning verbs in families is easier than learning a list from A to Z.</p>
+<h3>Irregular verb patterns</h3><div class="lb-show"><p>Learning verbs in families is easier than learning a list from A to Z.</p>
+<figure class="lb-fig lb-side" data-moves><img src="figures/verb-family.svg" width="400" height="185" loading="lazy" decoding="async" alt="The family sing, sang, sung with ring and drink. The vowel steps from i to a to u in every row."></figure></div>
 <div class="scroller open" role="region" aria-label="Irregular verb patterns" tabindex="0"><table class="plain"><thead><tr><th scope="col">Pattern</th><th scope="col">How it works</th><th scope="col">Verbs</th></tr></thead><tbody>
 <!-- families:start -->
 <tr><th scope="row">go, went, gone</th><td>Every form is different and there is no pattern, so learn these one by one. They are among the most used verbs in English.</td><td><a href="#verb-be">be</a>, <a href="#verb-do">do</a>, <a href="#verb-go">go</a>, <a href="#verb-lie">lie</a>, <a href="#verb-see">see</a></td></tr>
@@ -251,7 +261,8 @@
 <tr><th scope="row">show, showed, shown</th><td>The past is regular. The participle often ends in -n, and the -ed form is also accepted.</td><td><a href="#verb-prove">prove</a>, <a href="#verb-sew">sew</a>, <a href="#verb-show">show</a></td></tr>
 <!-- families:end -->
 </tbody></table></div>
-<h3>How practice works</h3><p>Each sentence has one gap and enough clues for one tense. After you answer, the clue words are marked and explained. A form you miss returns the next day in a different sentence. Forms you know return after longer and longer breaks. You can stop whenever you like, and nothing is lost if you skip a week.</p>
+<h3>How practice works</h3><div class="lb-show"><p>Each sentence has one gap and enough clues for one tense. After you answer, the clue words are marked and explained. A form you miss returns the next day in a different sentence. Forms you know return after longer and longer breaks. You can stop whenever you like, and nothing is lost if you skip a week.</p>
+<figure class="lb-fig lb-side" data-moves><img src="figures/how-practice-works.svg" width="400" height="160" loading="lazy" decoding="async" alt="She has already ___ home. The clue words has already are marked and the gap fills with gone. A miss returns the next day."></figure></div>
 </article>
 </main>
 <footer class="lb-noprint"><div class="wrap lb-creator"><p>Made by <a href="https://larrybattle.me">Larry Battle, Software Engineer</a>. Questions, or a verb you would like added? Visit his site for more information and to get in touch. <a href="../../privacy.html">Privacy</a></p></div></footer>

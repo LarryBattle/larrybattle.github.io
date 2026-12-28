@@ -1,5 +1,16 @@
 /* Only the characters used in the lessons, so it is small. Source and license: ../fonts/NOTICE.txt */
 @font-face { font-family:"Noto Serif SC"; font-weight:600; font-display:swap; src:url(../fonts/noto-serif-sc-lessons.woff2) format("woff2") }
+.weather { padding:.8rem; background:var(--wash); margin:1rem 0; border-radius:.75rem }
+.weather summary { font-weight:600; cursor:pointer }
+.weather .lb-row { margin-block:.7rem }
+.weather small { display:block }
+.weather .placed { background:var(--good); color:white }
+.weather .speaking { outline:3px solid var(--red); outline-offset:2px }
+@media(prefers-reduced-motion:no-preference) {
+  .weather .placed { animation:tile-arrive .22s ease-out }
+  .weather .speaking { animation:tile-arrive .22s ease-out reverse }
+  @keyframes tile-arrive { from { transform:translateY(6px) } }
+}
 :root { --paper:#edf1ef; --sheet:#fbfcfb; --ink:#1d282d; --soft:#4a575c; --line:#c3cccb; --wash:#dfe6e4; --red:#b3261e; --good:#235c4a;
   --lb-bg:var(--sheet); --lb-ink:var(--ink); --lb-soft:var(--soft); --lb-line:#93a09f; --lb-accent:var(--ink); --lb-on-accent:#fff; --lb-danger:var(--red); --lb-radius:4px; --lb-focus:var(--red);
   --zh:"Noto Serif SC","Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif; --kai:"Kaiti SC",STKaiti,KaiTi,var(--zh); --en:"Alegreya Sans","Gill Sans","Segoe UI",system-ui,sans-serif }

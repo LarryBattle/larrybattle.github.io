@@ -1,4 +1,4 @@
-import { computed } from '../../../shared/vue.js';
+import { ref, computed } from '../../../shared/vue.js';
 import { data, today, begin, go } from '../state.js';
 import { byId, GRADES } from '../logic/skills.js';
 import { buildMix, firstFive, practice, status, LEVELS } from '../logic/sets.js';
@@ -15,14 +15,14 @@ export default {
     const busy = computed(() => data.session && !data.session.logged ? data.session : null), done = computed(() => data.mixDay === today.value), lastMix = computed(() => data.log.findLast(l => l.mode === 'mix' && l.d === today.value));
     const shaky = computed(() => weak(data.progress, Object.keys(data.progress).filter(id => byId[id]), 3));
     return {
-      data, byId, GRADES, SAMPLE, mix, plan, busy, done, lastMix, shaky, go, status, LEVELS, start: computed(() => byId[data.start]),
+      preview: ref(0), data, byId, GRADES, SAMPLE, mix, plan, busy, done, lastMix, shaky, go, status, LEVELS, start: computed(() => byId[data.start]),
       first(g) { data.grade = g; begin({ mode: 'first', title: `Grade ${g} first five`, refs: firstFive(g), grade: g, limit: 0 }); },
       startMix() { begin({ mode: 'mix', title: 'Daily mix', ...mix.value }); },
       drill(id) { begin({ title: byId[id].name, refs: practice(id, 10, data.progress, today.value) }); },
     };
   },
   template: `<section class="view home">
-<div v-if="!data.grade" class="hero"><speed-lines/><div class="hero-text"><h2 data-head tabindex="-1">Pick your grade</h2><p>Five quick questions, then see what you know. No sign-up.</p><div class="grades"><button v-for="g in GRADES" :key="g" type="button" class="grade" @click="first(g)"><b>{{g}}</b><span class="lb-sr">Grade {{g}}, like </span><m-text :t="SAMPLE[g]"/></button></div></div><kazu-fox pose="ready"/></div>
+<div v-if="!data.grade" class="hero"><speed-lines/><div class="hero-text"><h2 data-head tabindex="-1">Five questions for my grade</h2><p>Pick a grade to see an example, or <a href="#skills">practice one skill</a>.</p><div v-if="!preview" class="grades"><button v-for="g in GRADES" :key="g" type="button" class="grade" @click="preview=g"><b>{{g}}</b><span class="lb-sr">Grade {{g}}, like </span><m-text :t="SAMPLE[g]"/></button></div><div v-else><p>Grade {{preview}} example · <m-text :t="SAMPLE[preview]"/></p><div class="acts"><button type="button" class="btn main" @click="first(preview)">Start five questions</button><button type="button" class="btn" @click="preview=0">Change grade</button></div></div></div><kazu-fox pose="ready"/></div>
 <div v-else class="hero"><speed-lines/><div class="hero-text"><h2 data-head tabindex="-1">{{done?'Today’s mix is done':'Today’s mix'}}</h2>
 <p v-if="done">{{lastMix?lastMix.right+' of '+lastMix.n+' right. ':''}}What you missed comes back tomorrow. Anything more today is extra.</p>
 <template v-else><p>{{mix.refs.length}} questions, about {{Math.max(2,Math.round(mix.refs.length/2))}} minutes:</p><ul class="plan"><li v-for="p in plan" :key="p">{{p}}</li></ul></template>

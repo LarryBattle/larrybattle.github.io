@@ -22,6 +22,7 @@ const App = {
       if (name === 'phrases') { if (LANG_IDS.includes(a)) { if (a !== lang.value || guestLang.value) setLang(a); } return { name, sit: SITUATIONS.some(s => s.id === b) ? b : 'greet' }; }
       if (name === 'say') { const [l, s] = (a ?? '').split('-'); if (LANG_IDS.includes(l) && SITUATIONS.some(x => x.id === s)) { if (l !== lang.value) setLang(l); return { name, sit: s, key: 'say/' + a }; } }
       if (name === 'list') { const l = data.lists.find(x => x.id === a); if (l) { if (l.lang !== lang.value) setLang(l.lang); return { name, id: a, key: 'list/' + a }; } }
+      if (name === 'drink') return { name };
       if (['edit', 'tricky', 'drill', 'settings'].includes(name)) return { name }; return { name: 'today' };
     };
     const decode = s => { try { return decodeURIComponent(s); } catch { return ''; } };
@@ -41,6 +42,7 @@ const App = {
     const session = computed(() => {
       const r = route.value, L = language.value.name;
       if (r.name === 'today' && set.value) { const topic = SITUATIONS.find(s => s.id === set.value.topic); return { key: 'today' + lang.value + set.value.ids[0], title: 'Today’s six', sub: topic ? `${L}. New today: ${topic.name.toLowerCase()}.` : `${L}. All review today.`, items: set.value.ids.map(id => find(data, id)).filter(Boolean), at: set.value.at, done: set.value.done }; }
+      if (r.name === 'drink') return { key: 'drink-' + lang.value, title: 'Order a drink', sub: L, items: [phrasesOf(lang.value, 'food')[4]], at: 0, done: local.done };
       if (r.name === 'say') return { key: r.key, title: SITUATIONS.find(s => s.id === r.sit).name, sub: L, items: phrasesOf(lang.value, r.sit), at: data.at[r.key] ?? 0, done: local.done };
       if (r.name === 'list') { const l = data.lists.find(x => x.id === r.id); return l && { key: r.key, title: l.title, sub: L, items: l.items.map(i => own(i, l.lang)), at: data.at[r.key] ?? 0, done: local.done }; }
       if (r.name === 'shared') return { key: 'shared', title: shared.value.title, sub: L, items: shared.value.items.map(i => own(i, shared.value.lang)), at: local.at, done: local.done };
@@ -68,7 +70,9 @@ const App = {
   <p v-if="linkError" class="banner bad" role="alert">{{linkError}} <button type="button" class="link" @click="dropError">Close</button></p>
   <p v-if="!store.status.ok||store.status.message" class="banner bad" role="alert">{{store.status.message}}</p>
   <div v-if="shared" class="banner"><p>Someone shared this{{shared.from?' ('+shared.from+')':''}}: {{shared.items.length}} {{shared.items.length===1?'phrase':'phrases'}} in {{langOf(shared.lang).name}}. Nothing is saved until you keep it.</p><div class="lb-row"><button type="button" class="lb-main" @click="keepShared">Keep this list</button><button type="button" @click="closeShared">Close it</button></div></div>
-  <template v-if="ready"><div v-if="firstTime&&route.name==='today'" class="first"><p>Pick a language. You’ll start with “Hello”.</p><lang-pick @pick="pickFirst"></lang-pick></div>
+  <template v-if="ready"><div v-if="firstTime&&route.name==='today'" class="first"><p>Pick a language. You’ll start with “Hello”.</p><lang-pick @pick="pickFirst"></lang-pick>
+<a href="#drink" class="drink-demo"><svg width="80" height="58" viewBox="0 0 100 72" aria-hidden="true"><path d="M3 62h94" stroke="currentColor" stroke-width="5"/><path d="M11 14h41l-6 44H17z" fill="#effaff" stroke="#24415e" stroke-width="3"/><path d="M17 28q8 4 15 0t14 0l-4 26H21z" fill="#50b9da"/><path d="M58 5h31q8 0 8 8v13q0 8-8 8H75L60 45l3-11h-5q-6 0-6-8V13q0-8 6-8Z" fill="#ffe1a0" stroke="#24415e" stroke-width="3"/></svg>
+<span><strong>Order a drink</strong><br>Try one phrase in {{language.name}}</span></a></div>
   <section v-if="session&&ended" class="page end" aria-labelledby="end-h"><h2 id="end-h" tabindex="-1">{{route.name==='drill'?'Drill done':'That’s the set'}}</h2><p class="lead">{{said}} of {{session.items.length}} said well.</p>
     <ul class="recap"><li v-for="(p,i) in session.items" :key="p.id" :class="session.done[p.id]"><span :lang="p.lang">{{p.text}}</span><b>{{({ok:'Said well',shaky:'Shaky'})[session.done[p.id]]||'Skipped'}}</b></li></ul>
     <div class="lb-row"><button v-if="route.name==='shared'" type="button" class="lb-main" @click="keepShared">Keep this list</button><button v-if="route.name==='today'" type="button" class="lb-main" @click="more">Six more</button><a v-if="trickyCount&&route.name!=='shared'" class="btn" :href="route.name==='drill'?'#tricky':'#drill'">{{route.name==='drill'?'Tricky words':'Drill tricky words'}}</a><button type="button" @click="again">Go through again</button><a class="btn" href="#phrases">Browse phrases</a></div><p v-if="route.name==='today'" class="lead">Shaky phrases come back tomorrow. The ones you said well return later, at growing gaps.</p></section>

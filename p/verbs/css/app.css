@@ -76,3 +76,30 @@ table { border-collapse:collapse; width:100%; background:#fff } td,th { text-ali
 footer { background:var(--ink); color:#fff; padding:26px 0 } footer p { margin:0 } .print-only { display:none }
 @media (max-width:640px) { .top .wrap { grid-template-columns:1fr } .top p { display:none } .tabs { gap:0; margin-inline:-8px } .tabs a { padding:10px 9px; font-size:.97rem } .card { padding:16px } td,th { padding:8px 10px } .plain { font-size:.95rem } .choices { grid-template-columns:1fr 1fr } }
 @media print { @page { margin:12mm } body { background:#fff; font-size:10pt } .wrap { width:100% } .table-part { padding:0 } .print-only { display:block; font-size:10pt } #print-title { font:700 15pt 'Atkinson Hyperlegible',sans-serif; margin-bottom:8px } .scroller { max-height:none!important; overflow:visible; border:0 } td,th { padding:3.5pt 6pt; border:1px solid #777!important } thead th { background:#eee; color:#000; position:static!important } #verb-table tbody th { position:static } #verb-table a { color:#000; text-decoration:none; padding:0 } #verb-table td { color:#000 } #verb-table td:last-child { min-width:0 } tr { break-inside:avoid } }
+
+.lake { margin-top:12px }
+.lake summary { cursor:pointer; font-weight:bold; padding:10px 0 }
+.lake-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:480px }
+.lake-pair svg { display:block; width:100%; border-radius:8px }
+.lake b,.lake strong { background:#ffe4ac }
+.lake .trace { background:linear-gradient(var(--ink),var(--ink)) left bottom / 100% 3px no-repeat }
+@media (prefers-reduced-motion:no-preference) {
+  .lake .trace { animation:lake-trace .8s ease-out }
+  @keyframes lake-trace { from { background-size:0 3px } 45% { background-size:52% 3px } }
+}
+@media(max-width:640px) {
+  .tabs { margin-top:2px }
+  .tabs a { padding:10px 6px; font-size:.9rem }
+  .practice .stage { height:123px }
+  .practice .dot { width:48px; bottom:12px }
+  .practice .rail,.practice .trail { bottom:8px }
+  .practice .era b { font-size:.78rem; top:3px; padding:0 5px }
+  .practice .ticket { padding:9px 12px }
+  .practice .ask { margin:6px 0 }
+  .practice .big { font-size:1.3rem; margin-bottom:9px }
+}
+
+.save-warning { background:#ffe1d6; border-radius:6px; padding:0 8px; margin-bottom:4px }
+.save-warning summary { cursor:pointer; font-weight:bold; padding:9px 0 }
+.save-warning[open] { padding-bottom:8px }
+@media(max-width:640px) { #app { padding-top:6px } .top .wrap { padding-top:6px } .practice .choice { padding-block:5px } }

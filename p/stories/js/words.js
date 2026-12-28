@@ -28,6 +28,7 @@ export const WordCard = {
   },
   template: `<modal-box class="wordbox" :open="!!c" :title="c?c.t:''" @update:open="close"><template v-if="c">
     <p v-if="c.g" class="sayit">Say {{c.g.w===c.t?'it':'“'+c.g.w+'”'}}: <b>{{c.g.say}}</b></p>
+    <img v-if="c.w==='observatory'" src="pics/stars-6-720.webp" width="720" height="387" style="width:100%;height:auto;border-radius:12px" alt="Pria beside the telescope inside the observatory.">
     <p v-if="c.g" class="means">{{c.g.means}}</p><p v-else class="lb-small">There is no written meaning for this word. You can hear it and keep it, then add your own note.</p>
     <p v-if="talk.error" class="lb-bad" role="alert">{{talk.error}}</p>
     <label v-if="saved&&!c.g" class="field">Your note<input v-model="saved.note" maxlength="200" placeholder="What do you think it means?"></label>
@@ -62,7 +63,11 @@ export const WordsView = {
     const copyAll = async () => { note.value = await copy(data.words.map(w => w.w).join('\n')) === 'copied' ? 'Words copied.' : 'The words could not be copied.'; };
     const remove = w => { const undo = dropWord(w); say(`Removed “${w}”`, undo); focus('#view-h'); };
     onUnmounted(() => { hush(); talk.error = ''; });
-    return { data, q, row, g, opts, sentence, finished, waiting, fresh, start, answer, next, stop, back, entry, remove, send, openSend, url, error, note, copyAll, pub, priv, talk, level: w => level(data.cards['w:' + w]), title: w => textById(w.from)?.title ?? 'a text you removed', hear: w => sayAloud(w.w, { lang: w.lang, own: w.own }), hearLine: () => sayAloud(sentence.value.join(''), { lang: row.value.lang, own: !g.value && row.value.own }), n: (k, w) => `${k} ${w}${k === 1 ? '' : 's'}` };
+    const source = w => {
+      const n = textById(w.from)?.lines.findIndex(line => line.text === w.s);
+      return n >= 0 ? '#read/' + w.from + '/' + n : '';
+    };
+    return { source, data, q, row, g, opts, sentence, finished, waiting, fresh, start, answer, next, stop, back, entry, remove, send, openSend, url, error, note, copyAll, pub, priv, talk, level: w => level(data.cards['w:' + w]), title: w => textById(w.from)?.title ?? 'a text you removed', hear: w => sayAloud(w.w, { lang: w.lang, own: w.own }), hearLine: () => sayAloud(sentence.value.join(''), { lang: row.value.lang, own: !g.value && row.value.own }), n: (k, w) => `${k} ${w}${k === 1 ? '' : 's'}` };
   },
   template: `<div class="page words"><h1 id="view-h" tabindex="-1">Your words</h1>
     <p v-if="talk.error" class="lb-bad" role="alert">{{talk.error}}</p>
@@ -77,7 +82,7 @@ export const WordsView = {
     </section>
     <template v-else><p>{{waiting?n(waiting,'word')+' ready to go over.':fresh?n(fresh,'new word')+' to try.':'Nothing is due today. You can still practice.'}} Each word comes back in a new sentence.</p>
       <div class="lb-row"><button type="button" class="lb-main" @click="start">Go over my words</button><button type="button" @click="openSend">Practice spelling them</button></div>
-      <ul class="wordlist"><li v-for="w in data.words" :key="w.w"><div><h2 :lang="w.lang">{{w.w}}</h2><p v-if="w.lang.startsWith('en')&&entry(w.w)">{{entry(w.w).means}}</p><label v-else class="field"><span class="lb-sr">Your note for {{w.w}}</span><input v-model="w.note" maxlength="200" placeholder="Add your own note"></label><p class="lb-small">From {{title(w)}}. {{back(w.w)}}.</p></div><div class="lb-row"><button type="button" :aria-label="'Hear '+w.w" @click="hear(w)">Hear</button><button type="button" class="lb-quiet" :aria-label="'Remove '+w.w" @click="remove(w.w)">Remove</button></div></li></ul>
+      <ul class="wordlist"><li v-for="w in data.words" :key="w.w"><div><h2 :lang="w.lang">{{w.w}}</h2><p v-if="w.lang.startsWith('en')&&entry(w.w)">{{entry(w.w).means}}</p><label v-else class="field"><span class="lb-sr">Your note for {{w.w}}</span><input v-model="w.note" maxlength="200" placeholder="Add your own note"></label><p class="lb-small">From {{title(w)}}. <a v-if="source(w)" :href="source(w)">Read this sentence</a> {{back(w.w)}}.</p></div><div class="lb-row"><button type="button" :aria-label="'Hear '+w.w" @click="hear(w)">Hear</button><button type="button" class="lb-quiet" :aria-label="'Remove '+w.w" @click="remove(w.w)">Remove</button></div></li></ul>
       <modal-box v-model:open="send" title="Practice spelling"><p>This opens Spellbound, another free app on this site, with your words in the link.</p><p><b>In the link:</b> {{n(Math.min(60,pub.length),'word')}} from the stories, each with a sentence.</p><p v-if="priv.length"><b>Left out:</b> {{n(priv.length,'word')}} from your own text, and your progress. Copy the words and paste them there if you want them too.</p><p v-if="error" class="lb-bad" role="alert">{{error}}</p><div class="lb-row"><a v-if="url&&pub.length" class="btn main" :href="url">Open in Spellbound</a><button type="button" @click="copyAll">Copy my words</button></div><p role="status">{{note}}</p></modal-box>
     </template></div>`,
 };

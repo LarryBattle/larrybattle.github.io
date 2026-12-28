@@ -24,7 +24,7 @@ export function align(typed, word) {
     if (j && d[i][j] === d[i][j - 1] + GAP) {
       const k = j - 1, twin = y[k - 1] === y[k] ? k - 1 : y[k + 1] === y[k] ? k + 1 : -1;
       missed.add(k); if (twin >= 0) missed.add(twin);
-      steps.push({ type: 'missing', right: b[k], double: twin >= 0 }); j--; continue;
+      steps.push({ type: 'missing', index: k, right: b[k], double: twin >= 0 }); j--; continue;
     }
     steps.push({ type: 'extra', wrong: a[i - 1], double: x[i - 1] === x[i - 2] || x[i - 1] === x[i] }); marks[i - 1].ok = false;
     // An extra letter has no place of its own in the word, so point at the letter it doubled, or the one before it.

@@ -20,8 +20,39 @@ export function start({ key, name, source, tenses, seed }, { again = false, reme
 export const mix = opts => start({ key: 'mix', name: 'Your mix', source: { kind: 'mix' } }, opts);
 export const goPractice = () => { if (location.hash === '#practice') ui.view = 'practice'; else location.hash = '#practice'; };
 
+const LakeLesson = {
+  components: { TimeLine },
+  setup() {
+    const answer = ref(''), again = ref(false);
+    return { answer, again };
+  },
+  template: `<details class="lake">
+    <summary>Guided example · go → went → gone</summary>
+    <time-line base="go" :form="answer?'went':''" :era="answer?'past':''"/>
+    <p>Which form of “go” fits this sentence?</p>
+    <p class="big"><span :class="{trace:answer}"><b>Yesterday</b> we <strong>{{answer?'went':'___'}}</strong></span> to the {{again?'park':'lake'}}.</p>
+    <div class="row" v-if="!answer"><button type="button" class="btn" v-for="v in ['go','went','gone']" @click="answer=v">{{v}}</button></div>
+    <div role="status"><template v-if="answer">
+      <p>{{answer==='went'?'Correct!':'You chose “'+answer+'”.'}} Yesterday is over, so use the past form <b>went</b>.</p>
+      <div class="lake-pair"><div v-for="past in [true,false]">
+        <svg viewBox="0 0 144 66" aria-hidden="true">
+          <rect width="144" height="66" :fill="past?'#ffd399':'#bceaff'"/>
+          <circle :cx="past?110:34" :cy="past?36:17" r="11" fill="#fff8b7"/>
+          <path d="M0 41L34 20 62 38 89 24 144 44V66H0" fill="#487860"/>
+          <path d="M0 43H144V66H0" fill="#3887ac"/>
+          <path d="M10 52h18m60 6h27m-65 1h9" stroke="white" stroke-width="2"/>
+          <path :transform="past?'translate(94 0)':'translate(26 0)'" d="M0 44h34l-7 7H6z M16 42V17L1 42Z" fill="#fff" stroke="#222e49" stroke-width="2"/>
+        </svg>
+        {{past?'Yesterday we went':'Every week we go'}} to the lake.
+      </div></div>
+      <p>After <b>have</b>, use the participle. “We have gone to the lake before.”</p>
+      <button type="button" class="btn" @click="again=!again;answer=''">Try another sentence with go</button>
+    </template></div>
+  </details>`,
+};
+
 export const PracticeView = {
-  components: { TimeLine, DotFace, SentenceLine, HearButton, TensePicker, StarButton },
+  components: { LakeLesson, TimeLine, DotFace, SentenceLine, HearButton, TensePicker, StarButton },
   setup() {
     if (!data.runs[activeKey.value]) mix();
     const day = ref(today()), run = computed(() => data.runs[activeKey.value]), item = computed(() => run.value?.items[run.value.at]);
@@ -75,7 +106,7 @@ export const PracticeView = {
     <div class="feedback" role="status"><div v-if="done" :class="result.ok?'yes':'nope'"><h3><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path :d="result.ok?'M4 13l5 5L20 6':'M6 6l12 12M18 6L6 18'" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span v-if="result.ok">Right: {{result.right}}</span><span v-else>The answer is {{result.right}}</span></h3>
       <p v-if="result.slip">{{result.slip}}</p><p>{{result.why}}</p><p v-if="result.others.length">Also correct: {{result.others.join(' or ')}}.</p><p v-if="result.note" class="soft">{{result.note}}</p><p class="soft"><b>{{result.tense.name}}:</b> {{result.tense.use}}.</p></div></div>
     <div v-if="done" class="row"><button ref="nextBtn" type="button" class="btn main" @click="forward">{{run.at+1<run.items.length?'Next sentence':'See how it went'}}</button><hear-button :text="result.full" label="Hear the sentence"/><a class="btn" :href="'#verb-'+q.v.id">All forms of {{q.v.base}}</a></div>
-    <div class="ticket-foot"><fieldset class="switch"><legend>Answer by</legend><label><input type="radio" value="choose" v-model="data.settings.mode"><span>Choosing</span></label><label><input type="radio" value="type" v-model="data.settings.mode"><span>Typing</span></label></fieldset><button v-if="run.key!=='mix'&&!ui.shared" type="button" class="btn quiet" @click="toMix">Back to my mix</button></div>
+    <lake-lesson/><div class="ticket-foot"><fieldset class="switch"><legend>Answer by</legend><label><input type="radio" value="choose" v-model="data.settings.mode"><span>Choosing</span></label><label><input type="radio" value="type" v-model="data.settings.mode"><span>Typing</span></label></fieldset><button v-if="run.key!=='mix'&&!ui.shared" type="button" class="btn quiet" @click="toMix">Back to my mix</button></div>
   </div></div></template>
   <div v-else-if="finish" class="card done-card"><dot-face :mood="finish.missed.length?'ready':'happy'"/><div>
     <h3 ref="head" tabindex="-1">{{finish.right}} of {{finish.of}} right the first time</h3>

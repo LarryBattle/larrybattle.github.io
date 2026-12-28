@@ -142,3 +142,9 @@ footer { border-top:4px solid; padding:20px 0 28px } .fallback { padding:20px 0 
   .guide .wrap { columns:1 } footer { padding-bottom:100px } .lb-toast { bottom:76px }
 }
 @media (max-width:999px) { .sidebar .red { display:none } .viewing .sidebar .red { display:inline-flex } }
+
+.first-page,.milestones { margin:12px 0 }
+.sample-row { display:flex; align-items:center; gap:16px; margin-top:12px }
+.mini-sheet { flex:0 0 76px; height:96px; overflow:hidden; background:white; border:1px solid #8b8580 }
+.mini-sheet .r { width:700px; padding:30px; transform-origin:top left; transform:scale(.105) }
+.mini-sheet .r-experience .r-e:first-of-type,.mini-sheet .r-experience .r-h + .r-e { background:#ffdb93 }
