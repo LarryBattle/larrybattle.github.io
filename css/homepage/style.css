@@ -83,7 +83,7 @@ b {
 /* ---------- the game ---------- */
 .game {
   position: relative;
-  height: 100svh;
+  height: var(--game-height);
   min-height: 520px;
   overflow: hidden;
   background: #17132b;
@@ -883,7 +883,7 @@ h1 {
   font-size: clamp(32px, 3.7vw, 50px);
 }
 h1 span {
-  white-space: nowrap;
+  text-wrap: balance;
 }
 .cta {
   display: flex;
@@ -893,8 +893,10 @@ h1 span {
 }
 .cta a {
   min-height: 50px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 0 22px;
   border: 3px solid var(--ink);
   border-radius: 10px;
@@ -1086,6 +1088,9 @@ article h3 {
   font-size: 25px;
   margin-bottom: 8px;
 }
+.made li:first-child a {
+  color: var(--deep);
+}
 /* wins and goals sit either side of the net */
 .wins {
   background:
@@ -1175,8 +1180,25 @@ summary b {
 }
 
 .reach {
-  font: 400 clamp(23px, 4.6vw, 60px)/1.1 var(--df);
-  margin: 14px 0 30px;
+  justify-content: center;
+}
+.reach a {
+  background: var(--teal);
+  color: white;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 680px;
+  margin: 16px auto;
+  font-weight: 800;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-top: 2px solid #cfdcdc;
 }
 
 /* contact form */
@@ -1260,11 +1282,56 @@ summary b {
 
 /* Keep the renderer measurable underneath the loading screen. */
 .game-shell {
+  --game-height: calc(100svh - 64px);
   display: grid;
   isolation: isolate;
 }
-.game-shell > * {
-  grid-area: 1/1;
+.game-shell > :is(#game, .boot) {
+  grid-area: 2/1;
+}
+.portfolio-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 24px);
+  padding: 10px clamp(8px, 3vw, 48px);
+  background: var(--ink);
+  color: white;
+  font-size: clamp(14px, 2vw, 17px);
+  font-weight: 800;
+}
+.portfolio-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.portfolio-nav a:first-child {
+  margin-right: auto;
+  font-family: var(--df);
+  font-weight: 400;
+}
+.portfolio-nav .apps-link {
+  background: var(--sun);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 0 clamp(10px, 2vw, 20px);
+}
+.portfolio-nav a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 520px) {
+  .portfolio-nav a:first-child {
+    display: none;
+  }
+}
+/* Give the comic and gameplay the full viewport after leaving the cover. */
+.game-shell:has(.boot.ready):not(:has(.cover)) {
+  --game-height: 100svh;
+}
+.game-shell:has(.boot.ready):not(:has(.cover)) .portfolio-nav {
+  display: none;
 }
 .boot {
   position: relative;
@@ -1272,7 +1339,7 @@ summary b {
   align-content: center;
   justify-items: center;
   gap: 24px;
-  min-height: max(520px, 100svh);
+  min-height: max(520px, var(--game-height));
   padding: 30px 16px;
   text-align: center;
   color: white;

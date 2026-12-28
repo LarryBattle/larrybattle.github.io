@@ -4,8 +4,6 @@ import { Stage } from './engine.js';
 import { Monolith } from './monolith.js';
 import { CONFIG, ISF } from './tune.js';
 
-
-const LINKEDIN = 'https://linkedin.com/in/larry-battle';
 const HOW = [
   [
     'Aim',
@@ -265,7 +263,6 @@ export function mount(boot) {
         touch,
         tap,
         debug,
-        LINKEDIN,
         HOW,
         meterLabel: Vue.computed(() =>
           ui.armed

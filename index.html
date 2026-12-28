@@ -115,6 +115,17 @@
 </head>
   <body>
     <div class="game-shell">
+      <nav class="portfolio-nav" aria-label="Portfolio">
+        <a href="#about">Larry Battle</a>
+        <a class="apps-link" href="./p/">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <rect width="8" height="8" rx="2" /><rect x="10" width="8" height="8" rx="2" />
+            <rect y="10" width="8" height="8" rx="2" /><rect x="10" y="10" width="8" height="8" rx="2" />
+          </svg>
+          Browse 16 apps
+        </a>
+        <a href="#contact">Message Larry</a>
+      </nav>
       <div id="game" inert></div>
       <section id="boot" class="boot" aria-label="Monolith">
         <p class="name">MONOLITH</p>
@@ -133,8 +144,9 @@
           <div>
             <h1>Larry Battle, senior software engineer in <span>Dallas-Fort Worth</span></h1>
             <p class="cta">
-              <a class="main" href="https://linkedin.com/in/larry-battle">Message me on LinkedIn</a
-              ><a href="./pdf/larry_battle_resume.pdf">Resume (PDF)</a>
+              <a class="main" href="./p/">Browse all 16 apps <span aria-hidden="true">→</span></a>
+              <a href="#contact">Message Larry</a>
+              <a href="./pdf/larry_battle_resume.pdf">Resume (PDF)</a>
             </p>
           </div>
           <div>
@@ -345,6 +357,10 @@
           <h2>Things I've made</h2>
           <ul>
             <li>
+              <h3><a href="./p/">Explore all 16 apps →</a></h3>
+              <p>Practice fractions, learn Chinese, play a memory game or plan your week.</p>
+            </li>
+            <li>
               <h3><a href="https://github.com/LarryBattle/envtally">envtally</a></h3>
               <p>
                 An open-source Go command-line tool. It asks every running copy of an app for its health
@@ -357,10 +373,6 @@
                 An installable, mobile-first routine checklist with history and export. Angular 19 and
                 TypeScript.
               </p>
-            </li>
-            <li>
-              <h3><a href="./p/index.html">16 small apps</a></h3>
-              <p>Math, spelling, Chinese lessons and everyday tools, made for myself and my family.</p>
             </li>
           </ul>
         </div>
@@ -390,13 +402,15 @@
         </div>
       </section>
     </main>
-    <footer id="contact">
+    <footer id="contact" tabindex="-1" aria-labelledby="contact-heading">
       <div class="wrap">
-        <h2>Your serve</h2>
-        <p>Hiring in Dallas-Fort Worth? LinkedIn is the best way to reach me.</p>
-        <p class="reach"><a href="https://linkedin.com/in/larry-battle">Message me on LinkedIn</a></p>
+        <h2 id="contact-heading">Message Larry</h2>
+        <p class="cta reach">
+          <a href="https://linkedin.com/in/larry-battle">Message me on LinkedIn</a>
+        </p>
+        <p class="divider">or</p>
         <form id="write" action="https://api.web3forms.com/submit" method="POST">
-          <h3>Not on LinkedIn? Write here</h3>
+          <h3>Send me a message</h3>
           <input type="hidden" name="access_key" value="670c6458-a5a2-4636-be6d-d4c029025311" /><input
             type="hidden"
             name="subject"

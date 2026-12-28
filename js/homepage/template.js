@@ -140,7 +140,7 @@ export default /* HTML */ ` <div
       <p>{{ui.end.s}}</p>
       <template v-if="ui.end.win"
         ><p class="hire">Larry’s real, and he’s open to new roles in Dallas-Fort Worth.</p>
-        <a class="go" :href="LINKEDIN">Message him on LinkedIn</a>
+        <a class="go" href="#contact">Message Larry</a>
         <div class="two">
           <a href="#about">See his work</a><button @click="again">{{ui.end.b}}</button>
         </div></template
