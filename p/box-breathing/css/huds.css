@@ -1,0 +1,32 @@
+/* Text over the scenes. One block for each experience: delete the block when you delete the experience. */
+.hud { position:absolute; inset:0; pointer-events:none; text-shadow:0 0 18px #0009,0 1px 3px #0008; transition:opacity .4s }
+.hud.dim { opacity:0 }
+.hud p { margin:0 }
+.hud-word { font-size:clamp(1.9rem,5vw,3.6rem); font-weight:400; line-height:1.1; animation:word .7s }
+.hud-count { font-variant-numeric:tabular-nums; font-weight:300; line-height:1 }
+@keyframes word { from { opacity:0 } }
+
+/* Either side of the moonlight on the water. On a tall screen, in the sky above the moon. */
+.hud-tide { display:grid; grid-template-columns:1fr 1fr; gap:46vmin; align-items:center; padding-top:42vh }
+.hud-tide .hud-word { text-align:right }
+.hud-tide .hud-count { font-size:clamp(4rem,9vw,8rem) }
+@media (orientation:portrait) { .hud-tide { grid-template-columns:1fr; gap:4px; align-content:start; text-align:center; padding-top:12vh } .hud-tide .hud-word { text-align:center } }
+
+.hud-orbit { display:flex; align-items:flex-end; gap:22px; padding:0 clamp(20px,5vw,72px) max(110px,13vh) }
+.hud-orbit .hud-count { font-size:clamp(5rem,15vw,13rem); min-width:.62em }
+.hud-orbit .hud-word { padding-bottom:.5em }
+
+/* The square sits .05 of the shorter side above the middle: see UP in neon.js */
+.hud-neon { display:flex; align-items:center; justify-content:center }
+.neon-in { text-align:center; transform:translateY(-5vmin) }
+.neon-in .hud-count { font-size:26vmin }
+.neon-in .hud-word { font-size:max(1.4rem,5vmin) }
+.hud-tip { position:absolute; left:0; right:0; bottom:calc(50% - 41vmin); text-align:center; font-size:1.1rem }
+
+.hud-dawn { isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end; padding-bottom:max(112px,13vh) }
+.hud-dawn::before { content:""; position:absolute; z-index:-1; inset:auto 0 0; height:46%; background:linear-gradient(#0000,#10142ad9) }
+.hud-dawn .hud-word { padding-left:22%; margin-bottom:14px }
+.hud-dawn canvas { width:100%; height:92px }
+
+.hud-ember { display:flex; align-items:flex-end; justify-content:center; padding-bottom:max(120px,16vh) }
+.hud-ember .hud-word { font-size:1.5rem; color:#b98a72 }
