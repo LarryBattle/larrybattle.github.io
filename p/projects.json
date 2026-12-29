@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T02:06:26Z",
-  "total": 16,
+  "generated_at": "2026-12-29T06:55:09Z",
+  "total": 17,
   "projects": [
     {
       "name": "Charlie's Fraction Bakery",
@@ -13,6 +13,10 @@
     {
       "name": "Clocktower Station",
       "path": "clock"
+    },
+    {
+      "name": "Four Corners",
+      "path": "box-breathing"
     },
     {
       "name": "Full Bowl",
