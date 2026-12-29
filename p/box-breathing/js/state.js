@@ -15,7 +15,8 @@ export const store = createStore({
   key: 'lb.box-breathing', app: 'box-breathing', version: 1,
   defaults: {
     experience: EXPERIENCES[0].id, pattern: PATTERNS[0].id, minutes: 3,
-    cue: 'tone', vibrate: true, quality: 'auto',
+    cue: 'tone', vibrate: true, quality: 'auto', progress: true,
+    started: false, // a first session was started, so the three steps are not shown on arrival
     music: { id: 'match', volume: .6, breathes: true }, // 'match' | 'synth' | 'none' | a track id | an upload id
     patterns: [], history: [],
   },

@@ -85,6 +85,7 @@ const Hud = {
 };
 export default {
   id: 'dawn', name: 'Dawn', verb: 'Travel', track: 'dawn', color: '#1a1a30',
+  what: 'A flight over mountains',
   line: 'Fly from night to sunrise. Each breath in lifts you over the clouds, and the sun is up when you finish.',
   how: 'Breathe in to climb above the clouds. Breathe out to come down. No counting: follow the line.',
   scene: { frag, bloom: .55, exposure: 1.05 }, Hud,

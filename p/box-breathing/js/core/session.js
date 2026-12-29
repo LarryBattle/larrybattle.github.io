@@ -3,8 +3,8 @@ import { reactive } from '../../../shared/vue.js';
 import { locate, total, shift, label } from './breath.js';
 
 const SETTLE = 4; // seconds to breathe out before the first round
-/** For the interface. Changes at most a few times a second. */
-export const session = reactive({ status: 'idle', side: 'in', count: 1, rounds: 0, left: 0, seconds: 0, settle: 0, pattern: null, next: null });
+/** For the interface. `rounds` is how many are finished, `of` how many are planned (0 if open-ended). */
+export const session = reactive({ status: 'idle', side: 'in', count: 1, rounds: 0, of: 0, left: 0, seconds: 0, settle: 0, pattern: null, next: null });
 /** For drawing. Changes every frame, so it is deliberately not reactive. `journey` is 0..1 through the session. */
 export const now = { ...locate({ in: 4, hold: 4, out: 4, rest: 4 }, 0), journey: 0, t: 0 };
 /** Set by main.js. */
@@ -14,9 +14,10 @@ let elapsed = 0, target = 0, last = '';
 const set = status => { session.status = status; hooks.change(status); };
 export const active = () => ['settle', 'run', 'paused'].includes(session.status);
 
-export function start(pattern, minutes) {
+export function start(pattern, minutes, settle = SETTLE) {
   elapsed = 0; target = minutes * 60; last = ''; now.t = 0;
-  Object.assign(session, { pattern: { ...pattern }, next: null, rounds: 0, seconds: 0, settle: SETTLE, side: 'in', count: 1, left: plan() });
+  Object.assign(session, { pattern: { ...pattern }, next: null, rounds: 0, seconds: 0, settle, side: 'in', count: 1 });
+  session.left = plan(); session.of = Math.round(session.left / total(pattern));
   Object.assign(now, locate(pattern, 0), { journey: 0 });
   set('settle');
 }
@@ -52,6 +53,7 @@ export function tick(dt) {
   }
   Object.assign(now, locate(session.pattern, now.t));
   const end = plan(); now.journey = Math.min(1, elapsed / (end || 300));
+  session.of = end ? session.rounds + Math.round((end - elapsed + now.t) / T) : 0;
   session.side = now.side; session.count = now.count; session.left = end ? Math.max(0, Math.ceil(end - elapsed)) : 0;
   if (now.side !== last) { last = now.side; hooks.side(now.side, session.pattern[now.side]); }
 }

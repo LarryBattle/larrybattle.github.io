@@ -9,4 +9,10 @@ export const PATTERNS = [
 ];
 // Session lengths in minutes. 0 means "until I stop".
 export const LENGTHS = [1, 2, 3, 5, 10, 0];
+// The lengths newcomers choose from. Every one must also be in LENGTHS.
+export const FIRST_LENGTHS = [
+  { minutes: 1, note: 'Just try it' },
+  { minutes: 3, note: 'Good first pick', best: true },
+  { minutes: 5, note: 'Time to unwind' },
+];
 export const LIMITS = { in: [2, 12], hold: [0, 12], out: [2, 12], rest: [0, 12] };

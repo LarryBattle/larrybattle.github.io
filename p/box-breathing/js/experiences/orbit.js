@@ -49,6 +49,7 @@ const dots = `#version 300 es
 precision highp float; in vec3 vColor; out vec4 o; void main(){ vec2 p=gl_PointCoord*2.-1.; o=vec4(vColor*max(0.,1.-dot(p,p)*.8),1.); }`;
 export default {
   id: 'orbit', name: 'Orbit', verb: 'Steer', track: 'orbit', color: '#0b0714',
+  what: 'Glowing dust you can turn',
   line: 'Stardust gathers into a sphere, locks into a box and lets go. Drag to turn it, press to part it.',
   how: 'Breathe in as the dust gathers. Hold while it makes a box. Drag to look around.',
   scene: { frag, points: { vert, frag: dots }, bloom: .8, exposure: 1.1 },

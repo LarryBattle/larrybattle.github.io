@@ -30,3 +30,8 @@
 
 .hud-ember { display:flex; align-items:flex-end; justify-content:center; padding-bottom:max(120px,16vh) }
 .hud-ember .hud-word { font-size:1.5rem; color:#b98a72 }
+
+/* The count sits inside the circle, the word below it at its largest */
+.hud-circle { text-shadow:none }
+.hud-circle .hud-count { position:absolute; inset:0; display:grid; place-items:center; font-size:15vmin; font-weight:400; color:#0b1a1e }
+.hud-circle .hud-word { position:absolute; left:0; right:0; top:calc(50% + 30vmin); text-align:center }

@@ -1,7 +1,7 @@
-// The overview: all five experiences breathing together at the chosen pace, and the dock that starts a session.
+// The overview: all the experiences breathing together at the chosen pace, and the dock that starts a session.
 import { ref, onMounted, onUnmounted, computed } from '../../../shared/vue.js';
 import { EXPERIENCES } from '../experiences/index.js';
-import { data, pattern, lengthName } from '../state.js';
+import { data, pattern, experience, lengthName } from '../state.js';
 import { LENGTHS } from '../data/patterns.js';
 import { showTiles, gpu } from '../core/painter.js';
 import { session, active } from '../core/session.js';
@@ -13,7 +13,7 @@ export const Overview = {
     onMounted(() => { if (gpu.ok) stop = showTiles(host.value, EXPERIENCES.map((exp, i) => ({ exp, canvas: host.value.querySelectorAll('canvas')[i] })), () => ({ pattern: pattern.value, selected: data.experience })); });
     onUnmounted(() => stop?.());
     const held = computed(() => active());
-    return { host, EXPERIENCES, LENGTHS, data, pattern, lengthName, label, clock, session, held };
+    return { host, EXPERIENCES, LENGTHS, data, pattern, experience, lengthName, label, clock, session, held };
   },
   template: `<section class="overview" aria-label="Choose an experience">
   <div class="tiles" ref="host">
@@ -28,7 +28,7 @@ export const Overview = {
     <button type="button" class="pick" @click="$emit('panel','sound')"><small>Sound</small><b>{{sound}}</b></button>
     <button type="button" class="pick pick-small" @click="$emit('panel','settings')"><small>More</small><b>Settings</b></button>
     <div v-if="held" class="go-two"><button type="button" class="end" @click="$emit('end')">End</button><button type="button" class="go" @click="$emit('resume')">Resume<small v-if="session.left">{{clock(session.left)}} left</small></button></div>
-    <button v-else type="button" class="go" @click="$emit('start')">Start</button>
+    <button v-else type="button" class="go" @click="$emit('start')">Start<small>{{experience.name}}, {{lengthName(data.minutes)}}</small></button>
   </div>
 </section>`,
 };

@@ -23,6 +23,7 @@ void main(){
 }`;
 export default {
   id: 'ember', name: 'Ember', verb: 'Listen', track: 'ember', color: '#080302', tap: 'pause', sound: true,
+  what: 'A dim glow, for closed eyes',
   line: 'For closed eyes. Soft chimes lead, and the screen stays nearly dark.',
   how: 'Close your eyes. Two chimes going up mean in, one means hold, two coming down mean out. Tap to pause.',
   scene: { frag, bloom: .7, exposure: .8 },

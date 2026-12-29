@@ -70,6 +70,7 @@ const Hud = {
 };
 export default {
   id: 'neon', name: 'Neon', verb: 'Trace', track: 'neon', color: '#0a0b12',
+  what: 'A light going round a square',
   line: 'A light runs round a square, one side for each part of the breath. Follow it with a finger.',
   how: 'Up the side, breathe in. Over the top, hold. Down, breathe out. Back along the bottom, hold.',
   scene: { frag, bloom: .8, exposure: 1.2 }, Hud,

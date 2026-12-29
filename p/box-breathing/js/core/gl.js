@@ -41,12 +41,12 @@ void main(){ vec2 u=gl_FragCoord.xy*uPx; vec3 c=(texture(uTex,u).rgb+texture(uBl
 
 export function createRenderer() {
   const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false });
   if (!gl) return null;
-  let programs, targets, noise, half, vao, par;
+  let programs, targets, noise, half, vao, par, timer, query = null, spent = 0;
 
   function setup() {
-    programs = new Map(); targets = null;
+    programs = new Map(); targets = null; query = null; timer = gl.getExtension('EXT_disjoint_timer_query_webgl2');
     half = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
     par = gl.getExtension('KHR_parallel_shader_compile');
     vao = gl.createVertexArray(); gl.bindVertexArray(vao);
@@ -96,14 +96,24 @@ export function createRenderer() {
     if (targets?.[0].w === w && targets[0].h === h) return;
     targets?.forEach(t => { gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fbo); });
     gl.activeTexture(gl.TEXTURE0); targets = [target(w, h)];
-    while (targets.length < 8 && Math.min(w, h) > 12) targets.push(target(w = Math.max(1, w >> 1), h = Math.max(1, h >> 1)));
+    while (targets.length < 2 || (targets.length < 8 && Math.min(w, h) > 12)) // the last pass always needs a second one
+      targets.push(target(w = Math.max(1, w >> 1), h = Math.max(1, h >> 1)));
   }
   const bind = (unit, tex) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); };
   const into = t => { gl.bindFramebuffer(gl.FRAMEBUFFER, t?.fbo ?? null); gl.viewport(0, 0, t?.w ?? canvas.width, t?.h ?? canvas.height); };
   const pass = (frag, to, from, more) => { const p = program(FULL, frag); if (!p) return false; into(to); bind(0, from.tex); use(p, { uTex: 0, uPx: [1 / (to?.w ?? canvas.width), 1 / (to?.h ?? canvas.height)], ...more }); gl.drawArrays(gl.TRIANGLES, 0, 3); return true; };
 
+  // How long the graphics card spends on a frame, where the browser can tell. One frame is timed at a time.
+  function readTimer() {
+    if (!query || !gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE)) return;
+    if (!gl.getParameter(timer.GPU_DISJOINT_EXT)) { const ms = gl.getQueryParameter(query, gl.QUERY_RESULT) / 1e6; spent = spent ? spent * .8 + ms * .2 : ms; }
+    gl.deleteQuery(query); query = null;
+  }
+
   return {
     canvas,
+    /** Milliseconds a frame takes on the graphics card, or 0 if unknown. */
+    cost: () => spent, forgetCost() { spent = 0; },
     name() { const x = gl.getExtension('WEBGL_debug_renderer_info'); return String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); },
     /** Draws one frame. Returns false while the shaders are still compiling. */
     draw(scene, values, w, h, points = 0) {
@@ -112,6 +122,7 @@ export function createRenderer() {
       const post = [DOWN, UP, FINISH].map(f => program(FULL, f));
       if (!back || (scene.points && !dots) || post.includes(null)) return false;
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      if (timer) readTimer(); const timed = timer && !query; if (timed) gl.beginQuery(timer.TIME_ELAPSED_EXT, query = gl.createQuery());
       resize(w, h); gl.disable(gl.BLEND); values = { ...values, uRes: [w, h], uNoise: 2 };
       into(targets[0]); bind(2, noise); use(back, values); gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (dots) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); use(dots, { ...values, uCount: points }); gl.drawArrays(gl.POINTS, 0, points); gl.disable(gl.BLEND); }
@@ -119,7 +130,9 @@ export function createRenderer() {
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       for (let i = targets.length - 1; i > 1; i--) pass(UP, targets[i - 1], targets[i]);
       gl.disable(gl.BLEND);
-      return pass(FINISH, null, targets[0], { uBloom: (bind(1, targets[1].tex), 1), uAmt: (scene.bloom ?? .5) / targets.length, uExp: scene.exposure ?? 1, uSeed: (values.uTime * 60) % 997 });
+      pass(FINISH, null, targets[0], { uBloom: (bind(1, targets[1].tex), 1), uAmt: (scene.bloom ?? .5) / targets.length, uExp: scene.exposure ?? 1, uSeed: (values.uTime * 60) % 997 });
+      if (timed) gl.endQuery(timer.TIME_ELAPSED_EXT);
+      return true;
     },
   };
 }

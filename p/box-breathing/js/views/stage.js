@@ -8,7 +8,7 @@ import { WORDS, label, clock } from '../core/breath.js';
 export const Stage = {
   props: { busy: Boolean }, emits: ['overview', 'again', 'panel', 'felt'],
   setup(props, { emit }) {
-    const root = ref(null), orb = ref(null), shown = ref(true), felt = ref(''); let stop = [], timer = 0, down = null;
+    const root = ref(null), orb = ref(null), bar = ref(null), shown = ref(true), felt = ref(''); let stop = [], timer = 0, down = null;
     const show = (ms = 3500) => { shown.value = true; clearTimeout(timer); timer = setTimeout(() => { if (session.status === 'run' && !root.value?.querySelector('.controls:focus-within :focus-visible')) shown.value = false; }, ms); };
     const toggle = () => session.status === 'paused' ? resume() : pause();
     function step(by) { const i = EXPERIENCES.indexOf(experience.value); data.experience = EXPERIENCES[(i + by + EXPERIENCES.length) % EXPERIENCES.length].id; show(); }
@@ -34,17 +34,21 @@ export const Stage = {
     }
     const canFull = !!document.documentElement.requestFullscreen;
     function full() { if (!canFull) return; document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }); }
-    onMounted(() => { stop = [showStage(root.value, () => experience.value), gpu.ok ? () => { } : onFrame(() => { if (orb.value) orb.value.style.transform = `scale(${.4 + .6 * now.level})`; })]; addEventListener('keydown', keys); show(); root.value.focus({ preventScroll: true }); });
+    onMounted(() => { stop = [onFrame(() => { if (bar.value) bar.value.style.transform = `scaleX(${now.journey})`; }), showStage(root.value, () => experience.value), onFrame(() => { if (orb.value) orb.value.style.transform = `scale(${.4 + .6 * now.level})`; })]; addEventListener('keydown', keys); show(); root.value.focus({ preventScroll: true }); });
     onUnmounted(() => { stop.forEach(f => f()); clearTimeout(timer); removeEventListener('keydown', keys); if (document.fullscreenElement) document.exitFullscreen(); });
     watch(() => session.status, s => { if (s === 'settle') felt.value = ''; show(s === 'settle' ? 6000 : 3500); });
+    const ready = computed(() => Math.ceil(session.settle));
     const word = computed(() => WORDS[session.side]);
-    return { root, orb, shown, felt, gpu, exp: experience, EXPERIENCES, data, session, word, label, clock, touch, toggle, step, nudge, show, full, canFull, choose(f) { felt.value = f; emit('felt', f); } };
+    return { root, orb, bar, ready, shown, felt, gpu, exp: experience, EXPERIENCES, data, session, word, label, clock, touch, toggle, step, nudge, show, full, canFull, choose(f) { felt.value = f; emit('felt', f); } };
   },
-  template: `<section ref="root" class="stage" tabindex="-1" :aria-label="exp.name" :class="{quiet:!shown}" :style="{background:exp.color}">
-  <div v-if="!gpu.ok" class="plain-orb" ref="orb" aria-hidden="true"></div>
+  template: `<section ref="root" class="stage" tabindex="-1" :aria-label="exp.name" :class="{quiet:!shown,plain:exp.plain}" :style="{background:exp.color}">
+  <div v-if="gpu.plain||exp.plain" class="plain-orb" ref="orb" aria-hidden="true"></div>
   <div class="touch" @pointerdown="touch.down" @pointermove="touch.move" @pointerup="touch.up" @pointercancel="touch.up" @wheel.passive="touch.wheel"></div>
   <component :is="exp.Hud" v-if="session.status==='run'||session.status==='paused'" :key="exp.id" :session="session" :word="word" :class="{dim:session.status==='paused'}"></component>
-  <div v-if="session.status==='settle'" class="settle" role="status"><h2>Breathe all the way out</h2><p>{{exp.how}}</p></div>
+  <div v-if="data.progress&&(session.status==='run'||session.status==='paused')" class="progress" :class="{faint:exp.sound}">
+    <div v-if="session.of" class="track" role="progressbar" aria-label="Session progress" aria-valuemin="0" :aria-valuemax="session.of" :aria-valuenow="session.rounds" :style="session.of<=40?{'--n':session.of}:null" :class="{ticks:session.of<=40}"><i ref="bar"></i></div>
+    <p>Round {{session.rounds+1}}<template v-if="session.of"> of {{session.of}}</template></p></div>
+  <div v-if="session.status==='settle'" class="settle" role="status"><h2>Breathe all the way out</h2><p>{{exp.how}}</p><p aria-hidden="true">Starting in {{ready}}</p></div>
   <div v-if="session.status==='paused'" class="settle" role="status"><h2>Paused</h2></div>
   <div v-if="session.status==='done'" class="finish">
     <h2 role="status">{{session.rounds}} {{session.rounds===1?'round':'rounds'}}, {{clock(session.seconds)}}</h2>

@@ -7,7 +7,8 @@ h1,h2,h3 { font-weight:500; line-height:1.15; text-wrap:balance }
 .first { display:flex; flex-direction:column; height:100dvh; min-height:560px }
 .top { flex:none; display:flex; align-items:baseline; gap:4px 16px; flex-wrap:wrap; padding:10px max(18px,env(safe-area-inset-left)) }
 .top h1 { margin:0; font-size:1.5rem }
-.top p { margin:0; color:#b5bfc2 }
+.top p { margin:0; color:#c3cccf }
+.top a { margin-left:auto; color:#fff; text-underline-offset:4px; padding:6px 0 }
 #app { flex:1; min-height:0; display:flex; --lb-focus:#fff }
 #app dialog { --lb-focus:#0b6bcb }
 .loading { margin:auto; padding:24px; max-width:44ch }
@@ -42,9 +43,43 @@ h1,h2,h3 { font-weight:500; line-height:1.15; text-wrap:balance }
 .go small { display:block; font-size:.9rem }
 .go-two { display:flex }.end { min-width:0; font-size:1.15rem; background:none }
 
+/* Three steps for newcomers. The chosen tile grows to fill the space behind steps 2 and 3. */
+.ask { flex:none; padding:0 max(18px,env(safe-area-inset-left)) 14px }
+.ask p { margin:0 }
+.ask-bar { display:flex; align-items:center; gap:16px; min-height:44px }
+.ask-bar button { min-height:44px; padding:4px 0; border:0; background:none; text-decoration:underline; text-underline-offset:4px }
+.ask-bar .ask-skip { margin-left:auto }
+.ask-track { display:flex; gap:4px }
+.ask-track i { flex:1; height:5px; background:#39434a; transition:background .4s }.ask-track .on { background:var(--mark) }
+.ask h2 { margin:14px 0 2px; font-size:clamp(1.5rem,3.4vw,2.4rem); outline:0 }
+.ask-more { color:#c3cccf; font-size:1.1rem; line-height:1.4 }
+.steps-body { flex:1; min-height:0; position:relative; display:flex }
+.steps .tile.on::before { display:none }
+.first:has(.steps) .top p { display:none } /* step 1 says it */
+.step-1 .tile.on { flex-grow:1 }
+.step-1 .tile canvas[data-on] { opacity:.85 }.step-1 .tile:hover canvas[data-on] { opacity:1 }
+.steps .tile-name { font-size:clamp(1.5rem,2.4vw,2.4rem) }
+.tile-what { line-height:1.3 }
+.tile .first-pick { width:max-content; max-width:100%; margin-top:8px; padding:2px 10px; background:var(--mark); color:var(--ink); font-weight:500; text-shadow:none }
+.step-2 .tiles,.step-3 .tiles { gap:0 }
+.step-2 .tile:not(.on),.step-3 .tile:not(.on) { flex-grow:0 }
+.step-2 .tile-text,.step-3 .tile-text { visibility:hidden }
+.over { position:absolute; inset:0; display:flex; overflow:auto; padding:16px; background:#000a; animation:word .5s }
+.over>* { margin:auto }
+.lengths { display:flex; gap:14px; width:min(760px,100%) }
+.lengths button { flex:1; min-height:150px; padding:16px; border:0; border-radius:6px; background:var(--paper); color:var(--ink); line-height:1.25 }
+.lengths b,.lengths span { display:block }.lengths b { font-size:2rem; font-weight:500 }
+.lengths .best { background:var(--mark) }.lengths button:hover { background:#fff }.lengths .best:hover { background:#ffd685 }
+.ready { width:min(420px,100%); text-align:center }
+.ready .demo { width:min(100%,380px) }
+.ready .demo text,.ready .demo g .on { fill:#fff }
+.ready .go { width:100%; min-height:68px; margin:8px 0 12px; border-radius:6px }
+.ready p { margin:2px 0; line-height:1.35 }
+
 /* Session */
 .stage { position:fixed; inset:0; z-index:20; overflow:hidden; color:#fff; outline:0; user-select:none; -webkit-user-select:none }
 .stage>canvas { position:absolute; inset:0; width:100%; height:100% }
+.stage.plain>canvas { display:none }
 .touch { position:absolute; inset:0; touch-action:none }
 .quiet .touch { cursor:none }
 .plain-orb { position:absolute; inset:0; margin:auto; width:56vmin; height:56vmin; border-radius:50%; background:radial-gradient(#bfe6e4,#2f7f86); will-change:transform }
@@ -56,6 +91,13 @@ h1,h2,h3 { font-weight:500; line-height:1.15; text-wrap:balance }
 .feel button { min-height:48px; padding:8px 22px; border:1.5px solid #fff; border-radius:4px; background:#0008; color:#fff }
 .feel button:hover { background:#fff; color:var(--ink) }
 .feel .main { background:var(--mark); border-color:var(--mark); color:var(--ink) }
+/* A quiet bar along the top edge, with a notch for each round */
+.progress { position:absolute; inset:0 0 auto; pointer-events:none; text-align:center; text-shadow:0 1px 4px #000a }
+.progress p { margin:10px 0 0; padding-top:env(safe-area-inset-top); font-variant-numeric:tabular-nums }
+.track { height:6px; background:#0007; overflow:hidden; position:relative }
+.track i { display:block; height:100%; background:var(--mark); transform-origin:0 0; transform:scaleX(0) }
+.ticks::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg,#0000 0 calc(100%/var(--n) - 2px),#000b 0 calc(100%/var(--n))) }
+.faint { opacity:.4 }
 .controls { position:absolute; left:50%; bottom:max(16px,env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; width:max-content; max-width:calc(100vw - 16px); background:var(--paper); color:var(--ink); border-radius:6px; overflow:hidden; transition:opacity .5s; --lb-focus:#0b6bcb }
 .quiet .controls:not(:has(:focus-visible)) { opacity:0; pointer-events:none }
 .controls :focus-visible { outline-offset:-4px }
@@ -114,6 +156,14 @@ input[type=radio],input[type=checkbox] { width:20px; height:20px; flex:none; acc
 .sq button:hover:enabled { background:#fff }.sq button:disabled { opacity:.35 }
 .sq-mid { grid-area:m; text-align:center; line-height:1.2 }
 
+/* Introduction */
+.intro h3 { margin:18px 0 4px; font-size:1.2rem }
+.intro ol { margin:6px 0 20px; padding-left:22px }
+.intro li { margin:4px 0 }
+.demo { display:block; width:min(100%,340px); margin:4px auto }
+.demo text { fill:var(--ink) }.demo g text { fill:var(--lb-soft) }.demo g .on { fill:var(--ink); font-weight:600; text-decoration:underline }
+.demo circle { fill:var(--mark); stroke:var(--ink); stroke-width:2.5 }
+
 /* Guide */
 .guide { background:var(--paper); color:var(--ink); padding:56px 20px 64px }
 .guide>* { max-width:66ch; margin-inline:auto }
@@ -125,7 +175,7 @@ input[type=radio],input[type=checkbox] { width:20px; height:20px; flex:none; acc
 .foot a { color:inherit }
 
 @media (max-width:760px) {
-  .top { padding-block:6px } .top h1 { font-size:1.3rem } .top p { display:none }
+  .top { padding-block:2px 8px; row-gap:0 } .top h1 { font-size:1.3rem } .top p { order:3; width:100%; line-height:1.35; font-size:1rem }
   .tiles { flex-direction:column }
   .tile.on { flex-grow:2.6 }
   .tile-text { left:16px; right:16px; bottom:10px }
@@ -136,6 +186,16 @@ input[type=radio],input[type=checkbox] { width:20px; height:20px; flex:none; acc
   .tile::before { width:5px; height:auto!important; inset:0 auto 0 0!important }
   .tile::after { background:linear-gradient(90deg,#0008,#0000 65%) }
   .tile.on::after { background:linear-gradient(#0000 25%,#000b) }
+  .first:has(.steps) { min-height:650px }
+  .steps .tile .tile-text { left:16px; right:16px; top:50%; bottom:auto; transform:translateY(-50%); display:grid; grid-template-columns:1fr auto; align-items:center; gap:0 10px }
+  .steps .tile-what { grid-column:1/3; font-size:1rem }
+  .steps .tile-name { font-size:1.3rem }
+  .ready .demo { max-height:26vh }
+  .tile .first-pick { margin:0; padding:0 8px; grid-column:2; grid-row:1; font-size:.95rem }
+  .steps .tile::after { background:linear-gradient(90deg,#000b,#0000 80%)!important }
+  .lengths { flex-direction:column; max-width:420px }
+  .lengths button { flex:none; min-height:76px; padding:10px }
+  .lengths b { font-size:1.5rem }
   .dock { flex-wrap:wrap }
   .pick { min-height:58px; padding:6px 10px }
   .pick b,.pick select { font-size:1.02rem }
@@ -149,4 +209,4 @@ input[type=radio],input[type=checkbox] { width:20px; height:20px; flex:none; acc
   .settle,.finish { padding-bottom:150px }
 }
 @media (max-width:1040px) { .c-exp,.c-full { display:none } .c-now { display:block } }
-@media (max-height:600px) and (min-width:761px) { .first { min-height:300px } .top { padding-block:4px } .top h1 { font-size:1.2rem } .top p { display:none } .pick { min-height:52px; padding-block:4px } .tile-text { bottom:10px } }
+@media (max-height:600px) and (min-width:761px) { .first { min-height:300px } .top { padding-block:4px } .top h1 { font-size:1.2rem } .top p { display:none } .pick { min-height:52px; padding-block:4px } .tile-text { bottom:10px } .ask { padding-bottom:6px } .ask h2 { margin-top:4px; font-size:1.3rem } .ask-more { font-size:1rem } .lengths button { min-height:90px } .ready { width:min(720px,100%); display:flex; align-items:center; gap:24px } .ready>* { flex:1; min-width:0 } .ready .demo { max-height:150px } }

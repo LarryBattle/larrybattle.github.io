@@ -49,6 +49,7 @@ void main(){
 }`;
 export default {
   id: 'tide', name: 'Tide', verb: 'Watch', track: 'tide', color: '#07181d',
+  what: 'The moon over the sea',
   line: 'The moon rises as you breathe in and sets as you breathe out. Nothing to do but watch.',
   how: 'Breathe in as the moon rises. Hold while it hangs. Breathe out as it sets.',
   scene: { frag, bloom: .5, exposure: 1.1 },

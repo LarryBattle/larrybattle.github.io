@@ -12,6 +12,8 @@ A Vue 3 app with no build step. Run `python -m http.server 8000` in the reposito
 | Which experiences exist, and their order | `js/experiences/index.js` |
 | What happens on start, side change, finish | `js/main.js` |
 | Overview, session controls, panels | `js/views/` |
+| The three steps newcomers see first | `js/views/steps.js`, its lengths in `js/data/patterns.js` |
+| "How it works" | `js/views/intro.js`, and the guide in `index.html` |
 | Breathing maths (tested) | `js/core/breath.js` |
 | Session clock | `js/core/session.js` |
 | Cues, built-in sound, music playback | `js/core/audio.js` |
@@ -20,7 +22,7 @@ A Vue 3 app with no build step. Run `python -m http.server 8000` in the reposito
 | WebGL, bloom, tone mapping | `js/core/gl.js` |
 | What is saved, and defaults | `js/state.js` |
 
-## The five experiences
+## The six experiences
 
 Each one asks for something different, not just a different picture.
 
@@ -31,6 +33,7 @@ Each one asks for something different, not just a different picture.
 | Neon | Trace | Follow the light with a finger and see how close you stayed |
 | Dawn | Travel | No numbers. A line shows the next breaths, and the sunrise shows how far along you are |
 | Ember | Listen | Closed eyes. Cues always play, and a tap anywhere pauses |
+| Circle | Keep it simple | One CSS circle, almost no work for the computer |
 
 ## Add, change or remove an experience
 
@@ -44,8 +47,8 @@ People can add, change and delete their own paces, music and past sessions in th
 
 These were settled before building, and all ten are in the app.
 
-1. **Choose by seeing.** The overview shows all five breathing together, at the pace you picked.
-2. **One tap to start.** Your last experience, pace, length and sound are remembered.
+1. **Choose by seeing.** The overview shows them all, with the chosen one breathing at your pace. On High and Ultra they all move.
+2. **One tap to start.** Newcomers get three steps with one tap each: look, length, start. After a first session the app opens on the overview instead, where your last experience, pace, length and sound are remembered.
 3. **Settle in first.** Four seconds to breathe out, with one sentence on what to do.
 4. **Controls get out of the way.** They fade while you breathe and return with a tap, a key or the mouse near the bottom.
 5. **More than one signal.** Word, count, shape, sound and vibration, so nobody depends on colour or on looking.
@@ -57,7 +60,9 @@ These were settled before building, and all ten are in the app.
 
 ## Graphics
 
-Automatic picks a level from the graphics card's name: Ultra for RTX 40 and 50 cards (up to 4K, 2 million particles), Medium for phones. It draws fewer pixels if frames come late. Levels are in `QUALITY` in `js/core/painter.js`. Without WebGL 2 a plain circle is shown.
+Levels are in `QUALITY` in `js/core/painter.js`, from Simple circle to Ultra. Automatic never picks Ultra. It uses High for the strongest desktop cards, Medium for other graphics cards, Apple chips and phones, Low power for built-in graphics, and the circle if there is no graphics card. It goes one level lower on battery, and draws fewer pixels if the card is busy more than 40% of the time.
+
+To stay cool, the app draws 30 or 60 frames a second at most, draws nothing new while paused or finished, keeps most previews still, and lets the overview rest after 30 seconds without input.
 
 ## Test
 
